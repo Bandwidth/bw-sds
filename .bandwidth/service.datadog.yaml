@@ -1,0 +1,17 @@
+apiVersion: v3
+kind: service
+metadata:
+  name: bw-sds
+  description: Forked from https://github.com/figma/sds
+  owner: band-forge
+  tags:
+    - team:band-forge
+    - service:bw-sds
+  links:
+    - name: GitHub repository
+      type: repo
+      provider: github
+      url: https://github.com/Bandwidth/bw-sds
+datadog:
+  codeLocations:
+    - repositoryURL: github.com/Bandwidth/bw-sds
