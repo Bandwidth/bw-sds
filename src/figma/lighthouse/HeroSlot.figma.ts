@@ -1,5 +1,5 @@
 // url=<FIGMA_SECTIONS_HERO_SLOT>
-// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/compositions/Sections/Sections.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/compositions/Sections/Heroes.tsx
 // component=Hero
 
 import figma from "figma";

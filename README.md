@@ -65,9 +65,36 @@ With the above in mind, a fresh clone of the Simple Design System Figma file sho
 - Duplicate the [Figma Community File](https://www.figma.com/community/file/1380235722331273046/simple-design-system)
 - Clone this repo
 - Update urls in [figma.config.json](./figma.config.json) to point to your Figma file
-  - Note: the file keys (eg. `J0KLPKXiONDRssXD1AX9Oi`) should be the only change in the urls unless you're creating new components, detaching and recreating.
+  - Note: the file keys (eg. `SUjVLIdLVkZthMguGrGMBL`) should be the only change in the urls unless you're creating new components, detaching and recreating.
 - Create and set your [Figma Auth Token](#figma-auth)
 - At that point, `npx figma connect publish` should work and your new file should have Code Connect.
+
+## Bandwidth: keeping Figma and code in sync
+
+This repo is connected to the Bandwidth copy of the SDS Figma file (file key `SUjVLIdLVkZthMguGrGMBL`). Figma is the source of truth for tokens and for what a component looks like.
+
+### Atomic structure
+
+The Atomic page of the Figma file is organized into Atoms, Molecules, Organisms, Templates and Pages. Storybook uses the same levels as its top-level groups (see `storySort` in [.storybook/preview.tsx](./.storybook/preview.tsx)). Every story title starts with its level, for example `Atoms/Buttons` or `Templates/Lighthouse`. The folders under [src/ui](./src/ui) still follow the original SDS layout: atoms are in `primitives`, larger pieces are in `compositions`.
+
+### When a token (Figma variable) changes
+
+1. In Figma, run the plugin in [scripts/tokens/figma-plugin-token-json](./scripts/tokens/figma-plugin-token-json) and paste its output over [scripts/tokens/tokens.json](./scripts/tokens/tokens.json). If text or effect styles changed, do the same with the styles plugin and `styles.json`.
+2. Run `npm run script:tokens`. It regenerates [src/theme.css](./src/theme.css).
+3. Commit both files. Components pick the change up through the `--sds-*` CSS variables.
+
+The Variables REST API route (`npm run script:tokens:rest`) only works on a Figma Enterprise plan.
+
+### When a component changes in Figma
+
+1. Update the React component in [src/ui](./src/ui) and its story in [src/stories](./src/stories).
+2. If a property was added, renamed or removed in Figma, update the matching Code Connect file in [src/figma](./src/figma). Property names in those files must match Figma exactly.
+3. For a new Figma component, add a url entry to [figma.config.json](./figma.config.json) and a new `.figma.ts` file. Publish the Figma library first, because only published components can be connected.
+4. Run `npm run figma:parse` to check the files, then merge. The [Publish Code Connect](./.github/workflows/code-connect.yml) workflow publishes to Figma on every merge to main once the `FIGMA_ACCESS_TOKEN` secret is set. To publish by hand, set the token in `.env` and run `npm run figma:publish`.
+
+### Components built from Figma that still need design review
+
+Files that start with a `BUILT FROM FIGMA: NEEDS DESIGN REVIEW` comment were written from the Figma component without a design pass. The Figma side of each one is collected in the orange "Built by Claude: check these" section on the Atomic page. When one is approved, delete its card in that section and remove the comment.
 
 ## Structure
 

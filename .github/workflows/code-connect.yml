@@ -1,0 +1,38 @@
+name: Publish Code Connect
+
+# Publishes every Code Connect file in src/figma to the SDS Figma file, so
+# Dev Mode always shows the code that is on main.
+# Needs a repository secret named FIGMA_ACCESS_TOKEN: a Figma personal access
+# token with the "Code Connect: Write" and "File content: Read" scopes, from
+# someone who can edit the SDS Figma file.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/figma/**"
+      - "figma.config.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Publish Code Connect
+        env:
+          FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$FIGMA_ACCESS_TOKEN" ]; then
+            echo "::warning::FIGMA_ACCESS_TOKEN is not set, skipping Code Connect publish."
+            exit 0
+          fi
+          npx figma connect publish
