@@ -1,0 +1,21 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  schemaVersion: v1.0.0
+  name: bw-sds
+  description: Forked from https://github.com/figma/sds
+  annotations:
+    github.com/project-slug: Bandwidth/bw-sds
+    bandwidth.com/environment: non-production
+  organization: BW
+  costCenter: UNKNOWN
+  platformType:
+    - N/A
+  buildPlatform: GitHub Actions
+spec:
+  type: Library
+  owner: github/band-forge
+  lifecycle: Prototype
+  dependsOn:
+    - resource:platform/GitHub Actions
+    - resource:cost-center/UNKNOWN
