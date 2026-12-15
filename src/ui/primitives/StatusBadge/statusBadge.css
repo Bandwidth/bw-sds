@@ -1,0 +1,37 @@
+.status-badge {
+  align-items: center;
+  background: var(--status-badge-background);
+  border-radius: var(--sds-size-radius-full);
+  color: var(--status-badge-color);
+  display: inline-flex;
+  font: var(--sds-font-body-small-strong);
+  gap: var(--sds-size-space-100);
+  line-height: var(--global-line-height-paragraph);
+  padding: var(--sds-size-space-100) var(--sds-size-space-200);
+  white-space: nowrap;
+
+  .icon {
+    --icon-color: var(--status-badge-color);
+  }
+}
+.status-badge-active {
+  --status-badge-background: var(--sds-color-background-positive-tertiary);
+  --status-badge-color: var(--sds-color-text-positive-default);
+}
+.status-badge-ready-to-activate,
+.status-badge-provisioning {
+  --status-badge-background: var(--sds-color-background-brand-tertiary);
+  --status-badge-color: var(--sds-color-text-brand-default);
+}
+.status-badge-pending {
+  --status-badge-background: var(--sds-color-background-warning-tertiary);
+  --status-badge-color: var(--sds-color-text-warning-default);
+}
+.status-badge-failed {
+  --status-badge-background: var(--sds-color-background-danger-tertiary);
+  --status-badge-color: var(--sds-color-text-danger-default);
+}
+.status-badge-not-available {
+  --status-badge-background: var(--sds-color-background-neutral-tertiary);
+  --status-badge-color: var(--sds-color-text-neutral-default);
+}

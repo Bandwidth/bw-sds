@@ -1,0 +1,5 @@
+.identifier {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--sds-size-space-400);
+}

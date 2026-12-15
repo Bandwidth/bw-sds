@@ -1,0 +1,51 @@
+.step-indicator {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--sds-size-space-200);
+  line-height: var(--global-line-height-paragraph);
+}
+.step-indicator-marker {
+  align-items: center;
+  border-radius: var(--sds-size-radius-full);
+  box-sizing: border-box;
+  display: inline-flex;
+  font: var(--sds-font-body-small-strong);
+  height: 1.75rem;
+  justify-content: center;
+  line-height: 1;
+  width: 1.75rem;
+}
+.step-indicator-label {
+  font: var(--sds-font-body-small);
+  line-height: inherit;
+}
+.step-indicator-complete {
+  .step-indicator-marker {
+    background: var(--sds-color-background-positive-default);
+    --icon-color: var(--sds-color-icon-positive-on-positive);
+  }
+  .step-indicator-label {
+    color: var(--sds-color-text-default-default);
+  }
+}
+.step-indicator-current {
+  .step-indicator-marker {
+    background: var(--sds-color-background-brand-default);
+    color: var(--sds-color-text-brand-on-brand);
+  }
+  .step-indicator-label {
+    color: var(--sds-color-text-default-default);
+    font: var(--sds-font-body-small-strong);
+    line-height: inherit;
+  }
+}
+.step-indicator-upcoming {
+  .step-indicator-marker {
+    border: var(--sds-size-stroke-border) solid
+      var(--sds-color-border-default-default);
+    color: var(--sds-color-text-default-secondary);
+  }
+  .step-indicator-label {
+    color: var(--sds-color-text-default-secondary);
+  }
+}

@@ -1,0 +1,25 @@
+.country {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--sds-size-space-200);
+}
+.country-flag {
+  align-items: center;
+  background: var(--sds-color-background-neutral-tertiary);
+  border: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+  border-radius: var(--sds-size-radius-100);
+  box-sizing: border-box;
+  color: var(--sds-color-text-neutral-default);
+  display: inline-flex;
+  font: var(--sds-font-body-small-strong);
+  height: 1.25rem;
+  justify-content: center;
+  line-height: 1;
+  width: 1.75rem;
+}
+.country-name {
+  color: var(--sds-color-text-default-default);
+  font: var(--sds-font-single-line-body-base);
+  line-height: 1;
+}

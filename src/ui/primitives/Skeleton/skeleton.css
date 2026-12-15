@@ -1,0 +1,18 @@
+.skeleton {
+  background: var(--sds-color-background-neutral-tertiary);
+  border-radius: var(--sds-size-radius-full);
+  display: block;
+}
+.skeleton-text {
+  height: 0.75rem;
+  width: 15rem;
+}
+.skeleton-block {
+  border-radius: var(--sds-size-radius-200);
+  height: 5rem;
+  width: 15rem;
+}
+.skeleton-circle {
+  height: 2.5rem;
+  width: 2.5rem;
+}
