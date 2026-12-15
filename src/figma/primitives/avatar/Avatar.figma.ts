@@ -1,5 +1,5 @@
 // url=<FIGMA_AVATARS_AVATAR>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Avatar/Avatar.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Avatar/Avatar.tsx
 // component=Avatar
 
 import figma from "figma";
