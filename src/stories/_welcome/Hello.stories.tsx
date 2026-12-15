@@ -10,7 +10,7 @@ import {
 } from "primitives";
 
 const meta: Meta<typeof HTMLIFrameElement> = {
-  title: "SDS/Hello",
+  title: "Overview/Hello",
   parameters: { layout: "centered" },
 };
 export default meta;

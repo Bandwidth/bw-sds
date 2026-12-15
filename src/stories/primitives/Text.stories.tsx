@@ -21,7 +21,7 @@ import {
 
 const meta: Meta<typeof Text> = {
   component: Text,
-  title: "SDS Primitives/Text",
+  title: "Atoms/Text",
 };
 export default meta;
 type Story = StoryObj<typeof Text>;

@@ -16,7 +16,7 @@ import {
 
 const meta: Meta<typeof Tooltip> = {
   component: Tooltip,
-  title: "SDS Primitives/Tooltip",
+  title: "Atoms/Tooltip",
   parameters: { layout: "centered" },
 };
 

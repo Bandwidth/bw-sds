@@ -8,6 +8,21 @@ const preview: Preview = {
     docs: {
       theme: theme,
     },
+    options: {
+      // Mirrors the atomic sections of the SDS Figma file.
+      storySort: {
+        order: [
+          "Overview",
+          "Foundations",
+          "Atoms",
+          "Molecules",
+          "Organisms",
+          "Templates",
+          "Pages",
+          "Utilities",
+        ],
+      },
+    },
   },
 
   tags: [],

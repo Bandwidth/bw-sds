@@ -3,7 +3,7 @@ import { Flex, FlexItem } from "layout";
 
 const meta: Meta<typeof Flex> = {
   component: Flex,
-  title: "SDS Layout/Flex",
+  title: "Atoms/Layout/Flex",
   parameters: { layout: "centered" },
 };
 export default meta;
