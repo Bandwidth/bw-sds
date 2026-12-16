@@ -7,7 +7,7 @@
  * section on the Atomic page, then remove this notice.
  */
 import clsx from "clsx";
-import { IconChevronDown } from "icons";
+import { IconArrowDown, IconArrowUp, IconChevronDown } from "icons";
 import {
   ListBox,
   TextContentHeading,
@@ -293,5 +293,37 @@ export function FilterDropdown<T extends object>({
         <ListBox items={items}>{children}</ListBox>
       </RACPopover>
     </RACSelect>
+  );
+}
+
+/**
+ * Figma: "Column header" (5152:15224). Label for a table column with its sort
+ * state. Unsorted shows a faint down arrow, Ascending an up arrow, Descending a
+ * down arrow, and None (not sortable) shows the label only.
+ */
+export type ColumnHeaderSort = "unsorted" | "ascending" | "descending" | "none";
+export type ColumnHeaderProps = Omit<ComponentPropsWithoutRef<"span">, "children"> & {
+  sort?: ColumnHeaderSort;
+  /** The column label. */
+  children: ReactNode;
+};
+export function ColumnHeader({
+  sort = "unsorted",
+  className,
+  children,
+  ...props
+}: ColumnHeaderProps) {
+  return (
+    <span
+      {...props}
+      className={clsx(className, "column-header", `column-header-${sort}`)}
+    >
+      <TextSmall elementType="span">{children}</TextSmall>
+      {sort !== "none" && (
+        <span aria-hidden="true" className="column-header-arrow">
+          {sort === "ascending" ? <IconArrowUp /> : <IconArrowDown />}
+        </span>
+      )}
+    </span>
   );
 }

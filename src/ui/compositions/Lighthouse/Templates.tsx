@@ -62,6 +62,8 @@ export type TemplateObjectCollectionProps = TemplateBase & {
   filters?: ReactNode;
   /** BulkActionBar, shown while rows are selected. */
   bulkActions?: ReactNode;
+  /** Reserved slot for a way to switch views. Not designed yet, so templates leave it empty. */
+  viewSwitcher?: ReactNode;
   /** DataTable, or an EmptyState when there is nothing to list. */
   children: ReactNode;
   /** TableFooter. */
@@ -72,6 +74,7 @@ export function TemplateObjectCollection({
   widgets,
   filters,
   bulkActions,
+  viewSwitcher,
   tableFooter,
   children,
   className,
@@ -86,6 +89,14 @@ export function TemplateObjectCollection({
       {widgets && <div className="template-widgets">{widgets}</div>}
       {filters}
       {bulkActions}
+      <div
+        aria-label="View switcher slot"
+        className="template-view-switcher"
+        data-slot="view-switcher"
+        role="group"
+      >
+        {viewSwitcher}
+      </div>
       <div className="template-table">
         {children}
         {tableFooter}

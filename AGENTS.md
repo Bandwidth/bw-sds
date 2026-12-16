@@ -102,6 +102,8 @@ When a Figma component is renamed, moved, detached or deleted, update the placeh
 
 Mapped: the original SDS set plus Fieldset, List Box and Table, the atoms added for the Lighthouse work (Status badge, Country, Tag key:value, Linked indicator, Property field, Media chip, Account path, Skeleton, Progress bar, Step indicator, Identifier, Date Input Field), and the Calendar group (Calendar Button, Date Picker Field, Calendar Month Field, Calendar Year Field, Calendar Select Group, Calendar).
 
+Also mapped: Column header (`ColumnHeader`, used by `DataTableColumn` in the Data table, with the optional extra column passed as `width={120}`).
+
 Not yet built as separate components with stories, so not mappable: the template molecules (page header, section header, action bar, empty state, stepper, bulk action bar, table footer, drop zone, list row, table row, filter dropdown, Form Address), organisms (Suite nav, App nav, Object header, Filter bar, Section card, Overlay panel, Data table, Dashboard widget, AI chat set), all Templates, and the Pages. Don't create a mapping for a component that has no code. Build the code first.
 
 ## Working with the Figma MCP

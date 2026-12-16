@@ -8,9 +8,13 @@
  */
 import clsx from "clsx";
 import { Skeleton, Table, type TableProps } from "primitives";
+import {
+  Column as RACColumn,
+  type ColumnProps as RACColumnProps,
+} from "react-aria-components";
 import { ComponentPropsWithoutRef, ReactNode } from "react";
 import "./lighthouse.css";
-import { SectionHeader } from "./Molecules";
+import { ColumnHeader, SectionHeader } from "./Molecules";
 
 type DivProps = ComponentPropsWithoutRef<"div">;
 
@@ -112,10 +116,13 @@ export type DataTableProps = TableProps & {
   isLoading?: boolean;
   /** Number of skeleton rows shown while loading. */
   loadingRows?: number;
+  /** Number of skeleton cells per loading row. Add one for the extra column. */
+  loadingColumns?: number;
 };
 export function DataTable({
   isLoading,
   loadingRows = 5,
+  loadingColumns = 3,
   className,
   ...props
 }: DataTableProps) {
@@ -125,9 +132,9 @@ export function DataTable({
         <div className="data-table-loading">
           {Array.from({ length: loadingRows }, (_, i) => (
             <div key={i} className="data-table-loading-row">
-              <Skeleton />
-              <Skeleton />
-              <Skeleton />
+              {Array.from({ length: loadingColumns }, (_, j) => (
+                <Skeleton key={j} />
+              ))}
             </div>
           ))}
         </div>
@@ -135,5 +142,43 @@ export function DataTable({
         <Table {...props} />
       )}
     </div>
+  );
+}
+
+/**
+ * Header cell for a DataTable. Shows a ColumnHeader (Figma "Column header")
+ * whose sort state follows the table's sort descriptor. Set allowsSorting to
+ * make the column sortable. For the optional extra column, pass width={120}.
+ */
+export type DataTableColumnProps = Omit<
+  RACColumnProps,
+  "children" | "width"
+> & {
+  children: ReactNode;
+  /** Fixed width in pixels, e.g. 120 for the extra column. */
+  width?: number;
+};
+export function DataTableColumn({
+  width,
+  className,
+  children,
+  ...props
+}: DataTableColumnProps) {
+  return (
+    <RACColumn
+      {...props}
+      style={width ? { width, minWidth: width } : undefined}
+      className={clsx(className, "table-column", "table-align-start")}
+    >
+      {({ allowsSorting, sortDirection }) => (
+        <ColumnHeader
+          sort={
+            !allowsSorting ? "none" : (sortDirection ?? "unsorted")
+          }
+        >
+          {children}
+        </ColumnHeader>
+      )}
+    </RACColumn>
   );
 }

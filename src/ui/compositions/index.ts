@@ -1,3 +1,6 @@
+// Load primitives before icons: icons import primitives, and StatusBadge reads
+// icons while it loads, so the other order fails with a circular import error.
+import "primitives";
 export * from "./Cards/Cards";
 export * from "./Footers/Footers";
 export * from "./Forms/Forms";
