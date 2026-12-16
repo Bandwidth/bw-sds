@@ -4,7 +4,8 @@ import { ListBoxItem, Search, Tag } from "primitives";
 
 /**
  * Organism. Composed of molecules and atoms: `FilterDropdown`, `Search`,
- * `TagKeyValue` chips and `Link`/`Button` for the actions. The default mode is
+ * `TagKeyValue` chips and `Link`/`Button` for the actions. The default mode
+ * is a Filters button that opens a `FilterPanel` sliding in from the left, with
  * a generic filter builder (Where column, condition, value). The quick mode is
  * the Search plus filter dropdowns layout. A link in each mode switches to the
  * other. Condition options and "+ New group" are placeholder guesses.
@@ -21,6 +22,12 @@ export default meta;
 
 export const StoryFilterBar: StoryObj<typeof FilterBar> = {
   name: "Filter Bar (builder, default)",
+  render: (args) => <FilterBar {...args} />,
+};
+
+export const StoryFilterBarPanelOpen: StoryObj<typeof FilterBar> = {
+  name: "Filter Bar (panel open)",
+  args: { defaultOpen: true },
   render: (args) => <FilterBar {...args} />,
 };
 
