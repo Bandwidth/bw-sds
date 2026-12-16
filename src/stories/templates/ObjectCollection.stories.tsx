@@ -6,26 +6,22 @@ import {
   DataTableColumn,
   EmptyState,
   FilterBar,
-  FilterDropdown,
   PageHeader,
   TableFooter,
   TemplateObjectCollection,
 } from "compositions";
 import {
   Button,
-  ListBoxItem,
   Pagination,
   PaginationList,
   PaginationNext,
   PaginationPage,
   PaginationPrevious,
-  Search,
   StatusBadge,
   TableBody,
   TableCell,
   TableHead,
   TableRow,
-  Tag,
 } from "primitives";
 import type { SortDescriptor } from "react-stately";
 
@@ -79,24 +75,7 @@ function ObjectCollectionExample({ state, extraColumn }: StoryArgs) {
         />
       }
       filters={
-        <FilterBar
-          defaultMode="quick"
-          appliedFilters={
-            <Tag scheme="neutral" variant="secondary" onRemove={() => {}}>
-              Filter: value
-            </Tag>
-          }
-        >
-          <Search aria-label="Search" placeholder="Search" />
-          <FilterDropdown label="Filter one">
-            <ListBoxItem id="a">Option A</ListBoxItem>
-            <ListBoxItem id="b">Option B</ListBoxItem>
-          </FilterDropdown>
-          <FilterDropdown label="Filter two">
-            <ListBoxItem id="a">Option A</ListBoxItem>
-            <ListBoxItem id="b">Option B</ListBoxItem>
-          </FilterDropdown>
-        </FilterBar>
+        <FilterBar />
       }
       bulkActions={
         state === "default" && (
