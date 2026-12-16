@@ -1,0 +1,32 @@
+.progress-bar {
+  --progress-bar-fill-color: var(--sds-color-background-default-default-hover);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-100);
+  width: 100%;
+
+  &.progress-bar-complete {
+    --progress-bar-fill-color: var(--sds-color-background-positive-default);
+  }
+  &.progress-bar-failed {
+    --progress-bar-fill-color: var(--sds-color-background-danger-default);
+  }
+}
+
+.progress-bar-track {
+  background-color: var(--sds-color-background-default-tertiary);
+  border-radius: var(--sds-size-radius-full);
+  height: var(--sds-size-space-100);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  background-color: var(--progress-bar-fill-color);
+  border-radius: inherit;
+  height: 100%;
+}
+
+.progress-bar-status {
+  color: var(--sds-color-text-default-secondary);
+  font: var(--sds-font-body-small);
+}

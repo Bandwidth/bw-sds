@@ -1,0 +1,115 @@
+.calendar {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-300);
+  width: fit-content;
+}
+
+.calendar-header {
+  align-items: center;
+  display: flex;
+  gap: var(--sds-size-space-200);
+}
+
+/* Visually hidden. Screen readers get the visible month announced. */
+.calendar-heading {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.calendar-select-group {
+  display: flex;
+  flex: 1;
+  gap: var(--sds-size-space-200);
+}
+
+.calendar-month-field {
+  flex: 2;
+}
+
+.calendar-year-field {
+  flex: 1;
+}
+
+.calendar-grid {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.calendar-header-cell {
+  color: var(--sds-color-text-default-secondary);
+  font: var(--sds-font-body-small);
+  padding-bottom: var(--sds-size-space-200);
+  text-align: center;
+}
+
+.calendar-button {
+  align-items: center;
+  border-radius: var(--sds-size-radius-200);
+  color: var(--sds-color-text-default-default);
+  cursor: pointer;
+  display: flex;
+  font: var(--sds-font-body-base);
+  height: var(--sds-size-space-800);
+  justify-content: center;
+  outline: none;
+  width: var(--sds-size-space-800);
+
+  &[data-hovered] {
+    background-color: var(--sds-color-background-default-default);
+    box-shadow: inset 0 0 0 var(--sds-size-stroke-border)
+      var(--sds-color-border-default-default);
+  }
+
+  &[data-selected] {
+    background-color: var(--sds-color-background-neutral-default);
+    box-shadow: none;
+    color: var(--sds-color-text-neutral-on-neutral);
+  }
+
+  &[data-focus-visible] {
+    outline: var(--sds-size-stroke-focus-ring) solid
+      var(--global-focus-ring-color);
+    outline-offset: var(--sds-size-stroke-border);
+  }
+
+  &[data-disabled],
+  &[data-unavailable] {
+    color: var(--sds-color-text-disabled-default);
+    cursor: default;
+  }
+
+  &[data-unavailable] {
+    text-decoration: line-through;
+  }
+
+  &[data-outside-month] {
+    visibility: hidden;
+  }
+}
+
+/* Range calendars: the days between the start and end dates. */
+.calendar-range .calendar-button {
+  &[data-selected]:not([data-selection-start]):not([data-selection-end]) {
+    background-color: var(--sds-color-background-default-tertiary);
+    border-radius: 0;
+    color: var(--sds-color-text-default-default);
+  }
+
+  &[data-selection-start] {
+    border-bottom-right-radius: 0;
+    border-top-right-radius: 0;
+  }
+
+  &[data-selection-end] {
+    border-bottom-left-radius: 0;
+    border-top-left-radius: 0;
+  }
+}

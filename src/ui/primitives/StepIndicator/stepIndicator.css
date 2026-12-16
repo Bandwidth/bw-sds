@@ -1,0 +1,43 @@
+.step-indicator {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--sds-size-space-200);
+}
+
+.step-indicator-marker {
+  align-items: center;
+  background-color: var(--sds-color-background-default-tertiary);
+  border-radius: var(--sds-size-radius-full);
+  color: var(--sds-color-text-default-secondary);
+  display: flex;
+  font: var(--sds-font-body-small-strong);
+  height: var(--sds-size-space-600);
+  justify-content: center;
+  width: var(--sds-size-space-600);
+}
+
+.step-indicator-label {
+  color: var(--sds-color-text-default-secondary);
+  font: var(--sds-font-body-small);
+}
+
+.step-indicator-current {
+  .step-indicator-marker {
+    background-color: var(--sds-color-background-neutral-default);
+    color: var(--sds-color-text-neutral-on-neutral);
+  }
+  .step-indicator-label {
+    color: var(--sds-color-text-default-default);
+    font: var(--sds-font-body-small-strong);
+  }
+}
+
+.step-indicator-complete {
+  .step-indicator-marker {
+    background-color: var(--sds-color-background-positive-default);
+    --icon-color: var(--sds-color-icon-positive-on-positive);
+  }
+  .step-indicator-label {
+    color: var(--sds-color-text-default-default);
+  }
+}

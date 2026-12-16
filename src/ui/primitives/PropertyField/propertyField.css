@@ -1,0 +1,26 @@
+.property-field {
+  display: flex;
+  gap: var(--sds-size-space-100);
+  margin: 0;
+
+  &.property-field-vertical {
+    flex-direction: column;
+  }
+
+  &.property-field-horizontal {
+    align-items: baseline;
+    flex-direction: row;
+    gap: var(--sds-size-space-400);
+  }
+}
+
+.property-field-label {
+  color: var(--sds-color-text-default-secondary);
+  font: var(--sds-font-body-small);
+}
+
+.property-field-value {
+  color: var(--sds-color-text-default-default);
+  font: var(--sds-font-body-base);
+  margin: 0;
+}

@@ -5,6 +5,19 @@ import theme from "./theme";
 
 const preview: Preview = {
   parameters: {
+    options: {
+      storySort: {
+        order: [
+          "SDS",
+          "Foundations",
+          "Atoms",
+          "Molecules",
+          "Organisms",
+          "Templates",
+          "Pages",
+        ],
+      },
+    },
     docs: {
       theme: theme,
     },

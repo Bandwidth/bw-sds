@@ -1,0 +1,20 @@
+.status-badge {
+  gap: var(--sds-size-space-100);
+  padding-inline: var(--sds-size-space-200);
+
+  &.status-badge-provisioning .icon {
+    animation: status-badge-spin 2s linear infinite;
+  }
+}
+
+@keyframes status-badge-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-badge.status-badge-provisioning .icon {
+    animation: none;
+  }
+}
