@@ -1,0 +1,35 @@
+.skeleton {
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  background-color: var(--sds-color-background-default-tertiary);
+  display: block;
+
+  &.skeleton-text-line {
+    border-radius: var(--sds-size-radius-100);
+    height: var(--sds-size-space-300);
+    width: 100%;
+  }
+
+  &.skeleton-block {
+    border-radius: var(--sds-size-radius-200);
+    height: var(--sds-size-space-1600);
+    width: 100%;
+  }
+
+  &.skeleton-circle {
+    border-radius: var(--sds-size-radius-full);
+    height: var(--sds-size-space-800);
+    width: var(--sds-size-space-800);
+  }
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

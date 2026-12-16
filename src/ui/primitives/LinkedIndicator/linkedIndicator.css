@@ -1,0 +1,22 @@
+.linked-indicator {
+  align-items: center;
+  color: var(--sds-color-text-default-default);
+  display: inline-flex;
+  font: var(--sds-font-body-small);
+  gap: var(--sds-size-space-100);
+
+  strong {
+    font: var(--sds-font-body-small-strong);
+  }
+
+  &.linked-indicator-overridden {
+    color: var(--sds-color-text-warning-default);
+    .icon {
+      --icon-color: var(--sds-color-icon-warning-default);
+    }
+  }
+
+  &.linked-indicator-none {
+    color: var(--sds-color-text-default-tertiary);
+  }
+}

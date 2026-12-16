@@ -1,0 +1,33 @@
+.date-input {
+  gap: 0;
+
+  &[data-focus-within] {
+    --input-border-color: var(--sds-color-border-brand-secondary);
+  }
+}
+
+.date-input-segment {
+  border-radius: var(--sds-size-radius-100);
+  caret-color: transparent;
+  padding-inline: var(--sds-size-space-050);
+
+  &[data-placeholder] {
+    color: var(--input-placeholder-color);
+  }
+
+  &[data-type="literal"] {
+    padding-inline: 0;
+  }
+
+  &[data-focused] {
+    background-color: var(--sds-color-background-brand-default);
+    color: var(--sds-color-text-brand-on-brand);
+    outline: none;
+  }
+}
+
+/* React Aria renders a hidden input for form submission. Global input styles
+   would otherwise make it visible. */
+.field input[hidden] {
+  display: none;
+}

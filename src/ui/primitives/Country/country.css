@@ -1,0 +1,15 @@
+.country {
+  align-items: center;
+  display: inline-flex;
+  font: var(--sds-font-body-base);
+  gap: var(--sds-size-space-200);
+}
+
+.country-code {
+  background-color: var(--sds-color-background-default-tertiary);
+  border-radius: var(--sds-size-radius-100);
+  color: var(--sds-color-text-default-default);
+  font: var(--sds-font-body-small-strong);
+  padding: var(--sds-size-space-050) var(--sds-size-space-100);
+  text-decoration: none;
+}

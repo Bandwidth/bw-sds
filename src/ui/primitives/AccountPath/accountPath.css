@@ -1,0 +1,21 @@
+.account-path-list {
+  align-items: center;
+  display: flex;
+  gap: var(--sds-size-space-100);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.account-path-level {
+  align-items: center;
+  color: var(--sds-color-text-default-secondary);
+  display: inline-flex;
+  font: var(--sds-font-body-small);
+  gap: var(--sds-size-space-100);
+
+  &[aria-current="location"] {
+    color: var(--sds-color-text-default-default);
+    font: var(--sds-font-body-small-strong);
+  }
+}

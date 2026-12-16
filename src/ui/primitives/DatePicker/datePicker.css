@@ -1,0 +1,29 @@
+.date-picker-group {
+  gap: var(--sds-size-space-200);
+  justify-content: space-between;
+  padding-block: var(--sds-size-space-100);
+
+  &[data-focus-within] {
+    --input-border-color: var(--sds-color-border-brand-secondary);
+  }
+}
+
+.date-picker-input {
+  box-shadow: none;
+  display: flex;
+  padding: 0;
+  width: auto;
+}
+
+.date-picker-popover {
+  background-color: var(--sds-color-background-default-default);
+  border-radius: var(--sds-size-radius-400);
+  box-shadow:
+    0 0 0 var(--sds-size-stroke-border) var(--sds-color-border-default-default),
+    0 8px 24px rgb(0 0 0 / 0.12);
+  padding: var(--sds-size-space-400);
+}
+
+.date-picker-dialog {
+  outline: none;
+}
