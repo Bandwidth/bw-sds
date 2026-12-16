@@ -31,7 +31,7 @@ Figma's **Atomic** page (file `SUjVLIdLVkZthMguGrGMBL`, "Simple Design System cl
 | Atoms | Atoms | `Atoms/…` | `primitives/` |
 | Molecules | Molecules | `Molecules/…` | `primitives/`, `compositions/` |
 | Organisms | Organisms | `Organisms/…` | `compositions/`, `primitives/Calendar` |
-| Templates | Templates | `Templates/…` | not built yet |
+| Templates | Templates | `Templates/…` | `compositions/Lighthouse/Templates.tsx` |
 | Pages | Pages | `Pages/…` | `src/examples/` today |
 
 Story files live in `src/stories/{foundations,atoms,molecules,organisms,templates,pages}/`. A story file has one title, so a component that spans two levels gets one file per level (for example `atoms/Avatar.stories.tsx` and `molecules/Avatar.stories.tsx`). The sidebar order is set in `.storybook/preview.tsx`.
@@ -102,7 +102,7 @@ When a Figma component is renamed, moved, detached or deleted, update the placeh
 
 Mapped: the original SDS set plus Fieldset, List Box and Table, the atoms added for the Lighthouse work (Status badge, Country, Tag key:value, Linked indicator, Property field, Media chip, Account path, Skeleton, Progress bar, Step indicator, Identifier, Date Input Field), and the Calendar group (Calendar Button, Date Picker Field, Calendar Month Field, Calendar Year Field, Calendar Select Group, Calendar).
 
-Not yet built, so not mappable: the template molecules (page header, section header, action bar, empty state, stepper, bulk action bar, table footer, drop zone, list row, table row, filter dropdown, Form Address), organisms (Suite nav, App nav, Object header, Filter bar, Section card, Overlay panel, Data table, Dashboard widget, AI chat set), all Templates, and the Pages. Don't create a mapping for a component that has no code. Build the code first.
+Not yet built as separate components with stories, so not mappable: the template molecules (page header, section header, action bar, empty state, stepper, bulk action bar, table footer, drop zone, list row, table row, filter dropdown, Form Address), organisms (Suite nav, App nav, Object header, Filter bar, Section card, Overlay panel, Data table, Dashboard widget, AI chat set), all Templates, and the Pages. Don't create a mapping for a component that has no code. Build the code first.
 
 ## Working with the Figma MCP
 
@@ -124,7 +124,15 @@ Not yet built, so not mappable: the template molecules (page header, section hea
 
 Keep this section current. After each set of changes, replace **Latest** with a summary of what just changed and move the previous summary into **History** as one or two lines. Record what changed, what is left, and anything the next person would trip over.
 
-### Latest (2026-12-16)
+### Latest (2026-12-16, templates)
+
+- **Templates built:** Object Collection and Object Details (`src/ui/compositions/Lighthouse/Templates.tsx`), with stories under `Templates/` and Code Connect in `src/figma/compositions/template/`. Both are checked against the Figma clone (file `SUjVLIdLVkZthMguGrGMBL`, nodes `5041:6552` and `5026:16779`); the `State` and `Property 1` variant names match.
+- **Top nav and left nav are undecided.** `AppShell` reserves them as empty slots (`topNav`, `leftNav`, dashed outlines). Fill them once the nav is decided.
+- **Object Details has `showRegions`**, which outlines and numbers the five regions (object header, status region, focused views, main column, right rail).
+- **Reused from the earlier branch `claude/project-thread-j8x0ce`:** the molecules and organisms the two templates need, in `Lighthouse/Molecules.tsx` and `Lighthouse/Organisms.tsx` (PageHeader, SectionHeader, ValueField, BulkActionBar, TableFooter, StatusRegion, EmptyState, GroupItem, ListRow, FilterDropdown, SectionCard, ObjectHeader, FilterBar, DataTable). These have **no stories or Code Connect yet** (that is UX-731 and the organisms work), so they are unfinished by the rule above.
+- **Not done:** the Figma Collection template has a "way to switch views" placeholder that isn't in code. Details has a `Loading` variant that isn't mapped. Dashboard, Task flow, Overlays, Library and Catalog are not built. `npx figma connect publish --dry-run` could not validate here (api.figma.com is blocked in the cloud session), so run it on the Mac before publishing.
+
+### Earlier (2026-12-16, atoms)
 
 - **Storybook reorganized** to the atomic hierarchy. Stories moved from `primitives/` and `compositions/` into `atoms/`, `molecules/`, `organisms/` and `foundations/`. Five files that spanned two levels were split (Avatar, Tag, Checkbox, Radio, Cards). Sidebar order is set in `.storybook/preview.tsx`.
 - **Organism stories added** for Header, Footer, Hero, Panel and Card Grid. Card Grid is a pattern built in the story from `Section`, `Flex` and `Card`. There is no `CardGrid` component.

@@ -4,3 +4,6 @@ export * from "./Forms/Forms";
 export * from "./Headers/Headers";
 export * from "./Sections/Heroes";
 export * from "./Sections/Panels";
+export * from "./Lighthouse/Molecules";
+export * from "./Lighthouse/Organisms";
+export * from "./Lighthouse/Templates";
