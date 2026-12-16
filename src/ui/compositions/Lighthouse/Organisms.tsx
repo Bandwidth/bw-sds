@@ -7,18 +7,25 @@
  * section on the Atomic page, then remove this notice.
  */
 import clsx from "clsx";
+import { IconFilter } from "icons";
 import {
   Button,
+  Dialog,
+  DialogClose,
+  DialogTitle,
   Link,
   ListBoxItem,
   Skeleton,
   Table,
+  Tag,
   TextSmall,
   type TableProps,
 } from "primitives";
 import {
   type Key,
   Column as RACColumn,
+  Modal as RACModal,
+  ModalOverlay as RACModalOverlay,
   type ColumnProps as RACColumnProps,
 } from "react-aria-components";
 import { ComponentPropsWithoutRef, ReactNode, useState } from "react";
@@ -95,8 +102,10 @@ export function ObjectHeader({
 /**
  * Figma: "Filter bar" (set 5160:16485). Filter band above a table, card grid
  * or chart. Two modes:
- * - "builder" (default): a generic filter builder. Pick a column, a condition
- *   and a value, add more filters or groups, then Apply.
+ * - "builder" (default): a Filters button plus the applied filters. The button
+ *   opens a Filter panel that slides in from the left, with a generic filter
+ *   builder: pick a column, a condition and a value, add more filters or
+ *   groups, then Apply. Opens like monday.com's filter, as a panel not a popover.
  * - "quick": Search plus FilterDropdowns, and an optional row of applied filters.
  * A link in each mode switches to the other. The builder's Condition options
  * and the "+ New filter" / "+ New group" behavior are guesses, pending review.
@@ -119,9 +128,17 @@ export type FilterBarProps = Omit<DivProps, "onChange"> & {
   columns?: string[];
   conditions?: string[];
   values?: string[];
-  /** Builder mode: called once per filter row when Apply is pressed. */
-  onApply?: (filter: FilterBuilderFilter) => void;
+  /** Builder mode: open the panel on first render. */
+  defaultOpen?: boolean;
+  /** Builder mode: called with every filter when Apply is pressed. */
+  onApply?: (filters: FilterBuilderFilter[]) => void;
 };
+type FilterRow = {
+  column: Key | null;
+  condition: Key | null;
+  value: Key | null;
+};
+const emptyRow: FilterRow = { column: null, condition: null, value: null };
 export function FilterBar({
   mode: modeProp,
   defaultMode = "builder",
@@ -130,6 +147,7 @@ export function FilterBar({
   columns = ["Column one", "Column two"],
   conditions = ["Is", "Is not", "Contains"],
   values = ["Value one", "Value two"],
+  defaultOpen = false,
   onApply,
   className,
   children,
@@ -141,33 +159,32 @@ export function FilterBar({
     setInnerMode(next);
     onModeChange?.(next);
   };
-  type Row = { column: Key | null; condition: Key | null; value: Key | null };
-  const emptyRow: Row = { column: null, condition: null, value: null };
-  const [rows, setRows] = useState<Row[]>([emptyRow]);
-  const setField = (index: number, field: keyof Row, key: Key | null) =>
+  const [isOpen, setOpen] = useState(defaultOpen);
+  const [rows, setRows] = useState<FilterRow[]>([emptyRow]);
+  const [applied, setApplied] = useState<FilterBuilderFilter[]>([]);
+  const setField = (index: number, field: keyof FilterRow, key: Key | null) =>
     setRows((current) =>
       current.map((row, i) => (i === index ? { ...row, [field]: key } : row)),
     );
-  const isComplete = (row: Row) =>
-    row.column !== null && row.condition !== null && row.value !== null;
-  const complete = rows.every(isComplete);
-  const switchLink = (label: string, next: FilterBarMode) => (
-    <Link
-      href="#"
-      onClick={(event) => {
-        event.preventDefault();
-        switchTo(next);
-      }}
-    >
-      {label}
-    </Link>
+  const complete = rows.every(
+    (row) => row.column !== null && row.condition !== null && row.value !== null,
   );
-  const addLink = (label: string) => (
+  const apply = () => {
+    const filters = rows.map((row) => ({
+      column: String(row.column),
+      condition: String(row.condition),
+      value: String(row.value),
+    }));
+    setApplied(filters);
+    onApply?.(filters);
+    setOpen(false);
+  };
+  const textLink = (label: string, onPress: () => void) => (
     <Link
       href="#"
       onClick={(event) => {
         event.preventDefault();
-        setRows((current) => [...current, emptyRow]);
+        onPress();
       }}
     >
       {label}
@@ -198,7 +215,10 @@ export function FilterBar({
       <div role="search" {...props} className={clsx(className, "filter-bar")}>
         <div className="filter-bar-filters">
           {children}
-          {switchLink("Switch to filter builder", "builder")}
+          {textLink("Switch to filter builder", () => {
+            switchTo("builder");
+            setOpen(true);
+          })}
         </div>
         {appliedFilters && (
           <div className="filter-bar-applied">{appliedFilters}</div>
@@ -208,47 +228,99 @@ export function FilterBar({
   }
   return (
     <div role="search" {...props} className={clsx(className, "filter-bar")}>
-      <div className="filter-builder">
-        {rows.map((row, i) => (
-          <div key={i} className="filter-builder-row">
-            <TextSmall elementType="span" className="filter-builder-where">
-              {i === 0 ? "Where" : "And"}
-            </TextSmall>
-            {dropdown("Column", columns, row.column, (k) =>
-              setField(i, "column", k),
+      <div className="filter-bar-filters">
+        <Button variant="neutral" onPress={() => setOpen(true)}>
+          <IconFilter aria-hidden="true" />
+          Filters{applied.length > 0 ? ` (${applied.length})` : ""}
+        </Button>
+        {applied.map((filter, i) => (
+          <Tag
+            key={i}
+            scheme="neutral"
+            variant="secondary"
+            onRemove={() =>
+              setApplied((current) => current.filter((_, j) => j !== i))
+            }
+          >
+            {filter.column} {filter.condition.toLowerCase()} {filter.value}
+          </Tag>
+        ))}
+        {applied.length > 0 && textLink("Clear all", () => setApplied([]))}
+      </div>
+      <FilterPanel isOpen={isOpen} onOpenChange={setOpen}>
+        <div className="filter-builder">
+          {rows.map((row, i) => (
+            <div key={i} className="filter-builder-rule">
+              <TextSmall elementType="span">{i === 0 ? "Where" : "And"}</TextSmall>
+              {dropdown("Column", columns, row.column, (k) =>
+                setField(i, "column", k),
+              )}
+              <div className="filter-builder-pair">
+                {dropdown("Condition", conditions, row.condition, (k) =>
+                  setField(i, "condition", k),
+                )}
+                {dropdown("Value", values, row.value, (k) =>
+                  setField(i, "value", k),
+                )}
+              </div>
+            </div>
+          ))}
+          <div className="filter-builder-add">
+            {textLink("+ New filter", () =>
+              setRows((current) => [...current, emptyRow]),
             )}
-            {dropdown("Condition", conditions, row.condition, (k) =>
-              setField(i, "condition", k),
-            )}
-            {dropdown("Value", values, row.value, (k) =>
-              setField(i, "value", k),
+            {textLink("+ New group", () =>
+              setRows((current) => [...current, emptyRow]),
             )}
           </div>
-        ))}
-        <div className="filter-builder-add">
-          {addLink("+ New filter")}
-          {addLink("+ New group")}
         </div>
-      </div>
-      <div className="filter-builder-footer">
-        {switchLink("Switch to quick filters", "quick")}
-        <Button
-          isDisabled={!complete}
-          onPress={() =>
-            complete &&
-            rows.forEach((row) =>
-              onApply?.({
-                column: String(row.column),
-                condition: String(row.condition),
-                value: String(row.value),
-              }),
-            )
-          }
-        >
-          Apply
-        </Button>
-      </div>
+        <div className="filter-builder-footer">
+          {textLink("Switch to quick filters", () => {
+            switchTo("quick");
+            setOpen(false);
+          })}
+          <Button isDisabled={!complete} onPress={apply}>
+            Apply
+          </Button>
+        </div>
+      </FilterPanel>
     </div>
+  );
+}
+
+/**
+ * Figma: "Filter panel (Claude draft, 2026-12-16)" (5162:16492). Panel that
+ * slides in from the left edge over the page, built on the Overlay panel
+ * (side panel). Used by the FilterBar builder. Content goes in the body, and
+ * the last child sits pinned in the footer.
+ */
+export type FilterPanelProps = {
+  isOpen?: boolean;
+  onOpenChange?: (isOpen: boolean) => void;
+  title?: ReactNode;
+  children: ReactNode;
+};
+export function FilterPanel({
+  isOpen,
+  onOpenChange,
+  title = "Filters",
+  children,
+}: FilterPanelProps) {
+  return (
+    <RACModalOverlay
+      isOpen={isOpen}
+      onOpenChange={onOpenChange}
+      isDismissable
+      className="filter-panel-backdrop"
+    >
+      <RACModal className="filter-panel">
+        <Dialog className="filter-panel-dialog">
+          <DialogClose onPress={() => onOpenChange?.(false)} />
+          <DialogTitle>{title}</DialogTitle>
+          {children}
+        </Dialog>
+      </RACModal>
+    </RACModalOverlay>
   );
 }
 
