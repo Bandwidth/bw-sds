@@ -7,14 +7,23 @@
  * section on the Atomic page, then remove this notice.
  */
 import clsx from "clsx";
-import { Skeleton, Table, type TableProps } from "primitives";
 import {
+  Button,
+  Link,
+  ListBoxItem,
+  Skeleton,
+  Table,
+  TextSmall,
+  type TableProps,
+} from "primitives";
+import {
+  type Key,
   Column as RACColumn,
   type ColumnProps as RACColumnProps,
 } from "react-aria-components";
-import { ComponentPropsWithoutRef, ReactNode } from "react";
+import { ComponentPropsWithoutRef, ReactNode, useState } from "react";
 import "./lighthouse.css";
-import { ColumnHeader, SectionHeader } from "./Molecules";
+import { ColumnHeader, FilterDropdown, SectionHeader } from "./Molecules";
 
 type DivProps = ComponentPropsWithoutRef<"div">;
 
@@ -84,25 +93,161 @@ export function ObjectHeader({
 }
 
 /**
- * Figma: "Filter bar" (5099:10962). Filter band above a table, card grid or
- * chart: Search plus FilterDropdowns, and an optional row of applied filters.
+ * Figma: "Filter bar" (set 5160:16485). Filter band above a table, card grid
+ * or chart. Two modes:
+ * - "builder" (default): a generic filter builder. Pick a column, a condition
+ *   and a value, add more filters or groups, then Apply.
+ * - "quick": Search plus FilterDropdowns, and an optional row of applied filters.
+ * A link in each mode switches to the other. The builder's Condition options
+ * and the "+ New filter" / "+ New group" behavior are guesses, pending review.
  */
-export type FilterBarProps = DivProps & {
-  /** Removable TagKeyValue chips and a clear link, shown under the filters. */
+export type FilterBarMode = "builder" | "quick";
+export type FilterBuilderFilter = {
+  column: string;
+  condition: string;
+  value: string;
+};
+export type FilterBarProps = Omit<DivProps, "onChange"> & {
+  /** Controlled mode. Leave out to let the bar manage it. */
+  mode?: FilterBarMode;
+  /** Starting mode when uncontrolled. Defaults to the builder. */
+  defaultMode?: FilterBarMode;
+  onModeChange?: (mode: FilterBarMode) => void;
+  /** Quick mode: removable TagKeyValue chips and a clear link, shown under the filters. */
   appliedFilters?: ReactNode;
+  /** Builder mode: options for the Column, Condition and Value dropdowns. */
+  columns?: string[];
+  conditions?: string[];
+  values?: string[];
+  /** Builder mode: called once per filter row when Apply is pressed. */
+  onApply?: (filter: FilterBuilderFilter) => void;
 };
 export function FilterBar({
+  mode: modeProp,
+  defaultMode = "builder",
+  onModeChange,
   appliedFilters,
+  columns = ["Column one", "Column two"],
+  conditions = ["Is", "Is not", "Contains"],
+  values = ["Value one", "Value two"],
+  onApply,
   className,
   children,
   ...props
 }: FilterBarProps) {
+  const [innerMode, setInnerMode] = useState<FilterBarMode>(defaultMode);
+  const mode = modeProp ?? innerMode;
+  const switchTo = (next: FilterBarMode) => {
+    setInnerMode(next);
+    onModeChange?.(next);
+  };
+  type Row = { column: Key | null; condition: Key | null; value: Key | null };
+  const emptyRow: Row = { column: null, condition: null, value: null };
+  const [rows, setRows] = useState<Row[]>([emptyRow]);
+  const setField = (index: number, field: keyof Row, key: Key | null) =>
+    setRows((current) =>
+      current.map((row, i) => (i === index ? { ...row, [field]: key } : row)),
+    );
+  const isComplete = (row: Row) =>
+    row.column !== null && row.condition !== null && row.value !== null;
+  const complete = rows.every(isComplete);
+  const switchLink = (label: string, next: FilterBarMode) => (
+    <Link
+      href="#"
+      onClick={(event) => {
+        event.preventDefault();
+        switchTo(next);
+      }}
+    >
+      {label}
+    </Link>
+  );
+  const addLink = (label: string) => (
+    <Link
+      href="#"
+      onClick={(event) => {
+        event.preventDefault();
+        setRows((current) => [...current, emptyRow]);
+      }}
+    >
+      {label}
+    </Link>
+  );
+  const dropdown = (
+    label: string,
+    options: string[],
+    selected: Key | null,
+    onChange: (key: Key | null) => void,
+  ) => (
+    <FilterDropdown
+      label={label}
+      selectedKey={selected}
+      onSelectionChange={(key) => onChange(key)}
+      className="filter-builder-dropdown"
+    >
+      {options.map((option) => (
+        <ListBoxItem key={option} id={option}>
+          {option}
+        </ListBoxItem>
+      ))}
+    </FilterDropdown>
+  );
+
+  if (mode === "quick") {
+    return (
+      <div role="search" {...props} className={clsx(className, "filter-bar")}>
+        <div className="filter-bar-filters">
+          {children}
+          {switchLink("Switch to filter builder", "builder")}
+        </div>
+        {appliedFilters && (
+          <div className="filter-bar-applied">{appliedFilters}</div>
+        )}
+      </div>
+    );
+  }
   return (
     <div role="search" {...props} className={clsx(className, "filter-bar")}>
-      <div className="filter-bar-filters">{children}</div>
-      {appliedFilters && (
-        <div className="filter-bar-applied">{appliedFilters}</div>
-      )}
+      <div className="filter-builder">
+        {rows.map((row, i) => (
+          <div key={i} className="filter-builder-row">
+            <TextSmall elementType="span" className="filter-builder-where">
+              {i === 0 ? "Where" : "And"}
+            </TextSmall>
+            {dropdown("Column", columns, row.column, (k) =>
+              setField(i, "column", k),
+            )}
+            {dropdown("Condition", conditions, row.condition, (k) =>
+              setField(i, "condition", k),
+            )}
+            {dropdown("Value", values, row.value, (k) =>
+              setField(i, "value", k),
+            )}
+          </div>
+        ))}
+        <div className="filter-builder-add">
+          {addLink("+ New filter")}
+          {addLink("+ New group")}
+        </div>
+      </div>
+      <div className="filter-builder-footer">
+        {switchLink("Switch to quick filters", "quick")}
+        <Button
+          isDisabled={!complete}
+          onPress={() =>
+            complete &&
+            rows.forEach((row) =>
+              onApply?.({
+                column: String(row.column),
+                condition: String(row.condition),
+                value: String(row.value),
+              }),
+            )
+          }
+        >
+          Apply
+        </Button>
+      </div>
     </div>
   );
 }
