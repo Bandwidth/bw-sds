@@ -80,6 +80,7 @@ function ObjectCollectionExample({ state, extraColumn }: StoryArgs) {
       }
       filters={
         <FilterBar
+          defaultMode="quick"
           appliedFilters={
             <Tag scheme="neutral" variant="secondary" onRemove={() => {}}>
               Filter: value

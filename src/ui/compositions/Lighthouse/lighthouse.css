@@ -246,6 +246,44 @@
 .filter-bar-applied {
   gap: var(--sds-size-space-200);
 }
+.filter-builder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-300);
+}
+.filter-builder-row {
+  align-items: center;
+  display: flex;
+  gap: var(--sds-size-space-300);
+}
+.filter-builder-where {
+  flex: 0 0 3.5rem;
+}
+.filter-builder-row > .filter-builder-dropdown {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.filter-builder-row > .filter-builder-dropdown .filter-dropdown {
+  width: 100%;
+}
+.filter-builder-row > .filter-builder-dropdown .filter-dropdown-value {
+  flex: 1;
+  text-align: start;
+}
+.filter-builder-add {
+  display: flex;
+  gap: var(--sds-size-space-400);
+}
+.filter-builder-footer {
+  align-items: center;
+  border-top: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+  display: flex;
+  gap: var(--sds-size-space-400);
+  justify-content: flex-end;
+  padding-top: var(--sds-size-space-400);
+}
 .data-table {
   background: var(--sds-color-background-default-default);
   border: var(--sds-size-stroke-border) solid

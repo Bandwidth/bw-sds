@@ -18,7 +18,7 @@ export default {
   ],
   example: figma.code`<TemplateObjectCollection
       header={<PageHeader title="Collection title" subtitle="Item count" />}
-      filters={<FilterBar />}
+      filters={<FilterBar defaultMode="quick" />}
       bulkActions={<BulkActionBar count="Selected count" />}
       tableFooter={<TableFooter range="Range of total" />}
     >
