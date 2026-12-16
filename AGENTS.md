@@ -93,10 +93,13 @@ If a component exists in only one place, it is unfinished. The rest of this file
    npx tsc --noEmit -p .
    npx eslint src --ext ts,tsx
    npm run storybook:build
+   npm test                              # every Atoms/Molecules/Organisms/Templates story needs a Code Connect template
    ```
 8. Add an entry to the Memory section below.
 
 When a Figma component is renamed, moved, detached or deleted, update the placeholder, the template and the story in the same change. Mappings that point at a missing node fail at publish time.
+
+`npm test` (`src/tests/figmaCodeConnect.test.ts`) enforces the pairing offline: each story needs a template, each template needs a placeholder in `figma.config.json`, and each `source=` file must export its component. Stories that can't be mapped yet go in `KNOWN_GAPS` in that file, with a reason. The list can only shrink. The test can't see Figma itself, so `publish --dry-run` still matters.
 
 ### Current coverage
 
