@@ -24,8 +24,9 @@ export function PaginationPrevious({
 }) {
   return (
     <Button
-      {...(href === null ? { disabled: true } : { href })}
+      {...(href === null ? { isDisabled: true } : { href })}
       variant="subtle"
+      className="pagination-link"
       aria-label="Previous page"
     >
       <IconArrowLeft />
@@ -43,8 +44,9 @@ export function PaginationNext({
 }) {
   return (
     <Button
-      {...(href === null ? { disabled: true } : { href })}
+      {...(href === null ? { isDisabled: true } : { href })}
       variant="subtle"
+      className="pagination-link"
       aria-label="Next page"
     >
       {children}
