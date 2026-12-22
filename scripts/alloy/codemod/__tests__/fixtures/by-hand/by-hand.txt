@@ -5,7 +5,7 @@
 20  Navigation  -  no transform
 21  NavigationPill  -  no transform
 25  Button  variant  different shape
-25  Button  data-test  not in the map
+25  Button  data-test  attribute
 28  Button  {...}  spread props
 29  Country  code  needs a person
 29  Country  name  bwsds only

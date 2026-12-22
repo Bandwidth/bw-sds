@@ -105,6 +105,7 @@ add(
       "value not mapped",
       "value not literal",
       "not in the map",
+      "attribute",
     ]
       .map((reason) => `${REASONS[reason]} (\`${reason}\`)`)
       .join("; ")}.`,

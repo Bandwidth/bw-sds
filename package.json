@@ -22,6 +22,7 @@
     "alloy:doc": "node scripts/alloy/mapping-doc.mjs && prettier --write ALLOY-MAPPING.md",
     "alloy:codemod": "node scripts/alloy/codemod/cli.mjs",
     "alloy:test": "node --test \"scripts/alloy/**/*.test.mjs\"",
+    "alloy:connect:survey": "node scripts/alloy/connect/survey.mjs",
     "check:figma": "node scripts/coverage/check.mjs --errors-only && figma connect parse --skip-update-check --exit-on-unreadable-files > /dev/null"
   },
   "prettier": {

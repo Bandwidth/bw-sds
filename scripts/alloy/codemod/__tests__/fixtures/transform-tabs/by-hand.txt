@@ -1,2 +1,2 @@
-6  TabList  aria-label  not in the map
+6  TabList  aria-label  attribute
 20  Tabs  -  not mechanical
