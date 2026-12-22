@@ -1,0 +1,13 @@
+13  Button  -  used as a value
+13  Button  -  used as a value
+18  TemplateObjectDetails  -  not exported
+19  Section  -  guess
+20  Navigation  -  no transform
+21  NavigationPill  -  no transform
+25  Button  variant  different shape
+25  Button  data-test  not in the map
+28  Button  {...}  spread props
+29  Country  code  needs a person
+29  Country  name  bwsds only
+30  Tag  onRemove  bwsds only
+31  PropertyField  -  takes Alloy's shape first

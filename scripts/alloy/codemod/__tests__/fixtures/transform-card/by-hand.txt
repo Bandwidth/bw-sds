@@ -1,0 +1,3 @@
+8  Card  padding  bwsds only
+11  Card  asset  bwsds only
+14  Card  direction  different shape

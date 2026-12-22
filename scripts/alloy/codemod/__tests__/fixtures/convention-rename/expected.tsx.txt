@@ -1,0 +1,19 @@
+import { Button, TextInput } from "@bw/alloy-react";
+
+export function Form({ save, busy }: { save: () => void; busy: boolean }) {
+  return (
+    <>
+      <TextInput
+        label="Email"
+        helpText="We only use it to sign you in."
+        errorText="Enter an email address"
+        error
+        required
+        disabled={busy}
+      />
+      <Button disabled={busy} onClick={save} aria-label="Save the form">
+        Save
+      </Button>
+    </>
+  );
+}

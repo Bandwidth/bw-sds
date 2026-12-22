@@ -1,0 +1,35 @@
+import type { Meta } from "@storybook/react";
+import { TemplateObjectDetails } from "compositions";
+import { Section } from "layout";
+import {
+  Button,
+  Country,
+  Navigation,
+  NavigationPill,
+  PropertyField,
+  Tag,
+} from "primitives";
+
+const meta: Meta<typeof Button> = { component: Button };
+export default meta;
+
+export function Page(props: { variant: "primary" | "neutral" }) {
+  return (
+    <TemplateObjectDetails header={null}>
+      <Section padding="600">
+        <Navigation>
+          <NavigationPill href="/a" isSelected>
+            A
+          </NavigationPill>
+        </Navigation>
+        <Button variant="neutral" data-test="save">
+          Save
+        </Button>
+        <Button {...props}>Spread</Button>
+        <Country code="US" name="United States" />
+        <Tag onRemove={() => {}}>Removable</Tag>
+        <PropertyField label="Owner" value="Jane" />
+      </Section>
+    </TemplateObjectDetails>
+  );
+}

@@ -1,0 +1,7 @@
+13  Pagination  totalRows, rowsPerPage, onPageChange  required in Alloy
+31  Pagination  -  not mechanical
+45  TableFooter  range  different shape
+46  Pagination  totalRows, rowsPerPage, onPageChange  required in Alloy
+61  TableFooter  -  not mechanical
+76  TableFooter  range  different shape
+76  TableFooter  onPageChange  required in Alloy

@@ -1,0 +1,23 @@
+import { Card as SdsCard, Header, Hero, PageHeader } from "compositions";
+import { Flex } from "layout";
+import { Button, ButtonGroup, type ButtonProps, InputField as Field } from "primitives";
+import { Link } from "react-router-dom";
+
+export function Page(props: ButtonProps) {
+  return (
+    <>
+      <Header />
+      <Hero>
+        <Flex gap="400">
+          <PageHeader title="Numbers" subtitle="All numbers" />
+          <ButtonGroup>
+            <Button {...props}>One</Button>
+            <Field label="Search" />
+            <Link to="/numbers">All</Link>
+          </ButtonGroup>
+          <SdsCard>Plain</SdsCard>
+        </Flex>
+      </Hero>
+    </>
+  );
+}

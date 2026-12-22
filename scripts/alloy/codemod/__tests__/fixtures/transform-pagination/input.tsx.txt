@@ -1,0 +1,77 @@
+import { TableFooter } from "compositions";
+import {
+  Pagination,
+  PaginationGap,
+  PaginationList,
+  PaginationNext,
+  PaginationPage,
+  PaginationPrevious,
+} from "primitives";
+
+export function Pages() {
+  return (
+    <Pagination>
+      <PaginationPrevious href="?page=2" />
+      <PaginationList>
+        <PaginationPage href="?page=1">1</PaginationPage>
+        <PaginationPage href="?page=2">2</PaginationPage>
+        <PaginationPage href="?page=3" current>
+          3
+        </PaginationPage>
+        <PaginationGap />
+        <PaginationPage href="?page=66">66</PaginationPage>
+      </PaginationList>
+      <PaginationNext href="?page=4" />
+    </Pagination>
+  );
+}
+
+export function NotCovered({ pages }: { pages: number[] }) {
+  return (
+    <Pagination>
+      <PaginationList>
+        {pages.map((page) => (
+          <PaginationPage key={page} href={`?page=${page}`}>
+            {page}
+          </PaginationPage>
+        ))}
+      </PaginationList>
+    </Pagination>
+  );
+}
+
+export function Footer() {
+  return (
+    <TableFooter range="1 to 25 of 1,640">
+      <Pagination>
+        <PaginationList>
+          <PaginationPage href="?page=1" current>
+            1
+          </PaginationPage>
+          <PaginationPage href="?page=2">2</PaginationPage>
+        </PaginationList>
+        <PaginationNext href="?page=2" />
+      </Pagination>
+    </TableFooter>
+  );
+}
+
+export function FooterNotCovered({ pages }: { pages: number[] }) {
+  return (
+    <TableFooter range="1 to 25 of 1,640">
+      <Pagination>
+        <PaginationList>
+          {pages.map((page) => (
+            <PaginationPage key={page} href={`?page=${page}`}>
+              {page}
+            </PaginationPage>
+          ))}
+        </PaginationList>
+      </Pagination>
+    </TableFooter>
+  );
+}
+
+export function FooterAlone() {
+  return <TableFooter range="1 to 4 of 4" />;
+}

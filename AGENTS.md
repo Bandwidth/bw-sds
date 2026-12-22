@@ -113,6 +113,10 @@ Three scripts keep the pairing honest. None needs a Figma access token.
     mcr.microsoft.com/playwright:v1.56.1-noble \
     node scripts/story-shots/shoot.cjs --dir dist/storybook --out /shots --filter molecules-
   ```
+- **Alloy map** (`npm run alloy:map -- <path to alignment-alloy-map.json>`). Brings research.alignment's bw-sds to Alloy map into `src/alloy/alloy-map.json`, reduced to what the repo reads; never edit that file by hand, and run `npm run alloy:doc` and `npm run coverage` after it.
+- **Alloy mapping document** (`npm run alloy:doc`). Writes `ALLOY-MAPPING.md` from the map: how each component and prop switches to Alloy, the name traps, the gaps and the by-hand cases.
+- **Alloy codemod** (`npm run alloy:codemod -- <files, folders or globs>`, add `--write` to change the files, `--apply-guesses` to also apply what the map marks as a guess). Switches imports, element names, props and values from bw-sds to Alloy by `src/alloy/alloy-map.json` and nothing else; what it cannot do safely stays as written and is printed as a by-hand list (file:line, component, prop, why, how). It is a dry run without `--write`. The structural rewrites (Tabs, Dialog, Card, Select options, Pagination) are in `scripts/alloy/codemod/transforms/`, one file each.
+- **Alloy codemod tests** (`npm run alloy:test`). Node's test runner over `scripts/alloy/codemod/__tests__/fixtures`: each case is an input file, the expected output and the expected by-hand list. `UPDATE_FIXTURES=1 npm run alloy:test` rewrites the expected files after a deliberate change; read the diff.
 
 Two rules the coverage check enforces on every `.figma.ts`:
 

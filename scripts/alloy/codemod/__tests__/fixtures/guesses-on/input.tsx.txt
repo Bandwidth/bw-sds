@@ -1,0 +1,11 @@
+import { Section } from "layout";
+import { Search, TagKeyValue } from "primitives";
+
+export function Filters({ find, clear }: { find: (text: string) => void; clear: () => void }) {
+  return (
+    <Section padding="600">
+      <Search placeholder="Find a number" onSearch={find} />
+      <TagKeyValue tagKey="env" value="prod" onRemove={clear} />
+    </Section>
+  );
+}

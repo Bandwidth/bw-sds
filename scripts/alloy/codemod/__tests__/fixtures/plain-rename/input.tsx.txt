@@ -1,0 +1,10 @@
+import { InputField, TextLink } from "primitives";
+
+export function Form() {
+  return (
+    <form>
+      <InputField label="Name" name="name" placeholder="Jane" />
+      <TextLink href="/help">Help</TextLink>
+    </form>
+  );
+}

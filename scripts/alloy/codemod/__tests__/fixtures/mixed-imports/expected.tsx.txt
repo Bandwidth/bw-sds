@@ -1,0 +1,24 @@
+import { Button, Card, CardBody, Header as AlloyHeader, TextInput } from "@bw/alloy-react";
+import { Header, Hero } from "compositions";
+import { Flex } from "layout";
+import { ButtonGroup, type ButtonProps } from "primitives";
+import { Link } from "react-router-dom";
+
+export function Page(props: ButtonProps) {
+  return (
+    <>
+      <Header />
+      <Hero>
+        <Flex gap="400">
+          <AlloyHeader title="Numbers" subHeading="All numbers" />
+          <ButtonGroup>
+            <Button {...props}>One</Button>
+            <TextInput label="Search" />
+            <Link to="/numbers">All</Link>
+          </ButtonGroup>
+          <Card><CardBody>Plain</CardBody></Card>
+        </Flex>
+      </Hero>
+    </>
+  );
+}

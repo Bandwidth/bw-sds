@@ -1,0 +1,19 @@
+import { Card } from "compositions";
+import { IconInfo } from "icons";
+import { Text } from "primitives";
+
+export function Cards({ direction }: { direction: "horizontal" | "vertical" }) {
+  return (
+    <>
+      <Card direction="horizontal" padding="600">
+        <Text>Side by side</Text>
+      </Card>
+      <Card asset={<IconInfo size="32" />}>
+        <Text>Stacked</Text>
+      </Card>
+      <Card direction={direction}>
+        <Text>Either</Text>
+      </Card>
+    </>
+  );
+}
