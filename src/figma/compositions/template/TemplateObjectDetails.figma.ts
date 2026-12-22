@@ -6,10 +6,13 @@ import figma from "figma";
 
 const instance = figma.selectedInstance;
 const rp = figma.helpers.react.renderProp;
-const status = instance.getEnum("Property 1", {
+const status = instance.getEnum("State", {
+  Default: undefined,
   Provisioning: figma.helpers.react.jsxElement(
     '<StatusRegion status={<StatusBadge status="provisioning" />} />',
   ),
+  Loading: undefined,
+  Error: undefined,
 });
 
 export default {

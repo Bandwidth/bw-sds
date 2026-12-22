@@ -11,7 +11,12 @@ const sort = instance.getEnum("Sort", {
   Descending: "descending",
   None: "none",
 });
-const label = instance.getString("Label");
+// The label is the text of the nested Text Small layer.
+const labelLayer = instance.findInstance("Label");
+const label =
+  labelLayer && labelLayer.type === "INSTANCE"
+    ? labelLayer.getString("Text")
+    : "Column header";
 
 export default {
   id: "ColumnHeader",
