@@ -3,8 +3,8 @@ import { Container, FilterChip, FilterSearch } from "@bw/alloy-react";
 export function Filters({ find, clear }: { find: (text: string) => void; clear: () => void }) {
   return (
     <Container padding="600">
-      <FilterSearch placeholder="Find a number" onSearch={find} />
-      <FilterChip label="env" value="prod" onRemove={clear} />
+      <FilterSearch placeholder="Find a number" onChange={find} />
+      <FilterChip label="env" value="prod" onClear={clear} />
     </Container>
   );
 }

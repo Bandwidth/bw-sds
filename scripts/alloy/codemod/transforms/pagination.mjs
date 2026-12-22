@@ -23,6 +23,15 @@
 //   <TableFooter range="1 to 25 of 1,640">   <TablePagination currentPage={3} />
 //     <Pagination>…</Pagination>
 //   </TableFooter>
+//
+// A footer written with the numbers follows its lines:
+//
+//   <TableFooter totalRows={n} rowsPerPage={25} …/>   <TablePagination totalRows={n} rowsPerPage={25} …/>
+//
+// Either way the element stays where it was. The map's `structure` for the
+// footer says Alloy takes it in the `footer` prop of its Table; where the
+// element sits cannot be told from the element, so every converted footer is
+// listed with that sentence.
 import { Bail, literalOf, meaningfulChildren, plainText } from "../engine.mjs";
 
 const PARTS = new Set([
@@ -106,9 +115,12 @@ export const tableFooter = {
       const inner = ctx.bindingOf(child)?.row;
       return inner && inner !== row && inner.alloy?.export === row.alloy.export;
     });
-    // A footer without a Pagination in it follows its lines like any rename.
+    const placement = () =>
+      ctx.hand(element, binding.imported, "", "structure", row.structure);
+    // A footer without a Pagination in it follows its lines.
     if (!inside.length) {
       ctx.convertElement(element, binding);
+      placement();
       return;
     }
     const merge = `it and the ${ctx.exportOf(inside[0])} inside it both become \`${row.alloy.export}\`; make them one by hand`;
@@ -119,8 +131,8 @@ export const tableFooter = {
     for (const attribute of ctx.attributes(element)) {
       const name = attribute.name?.getText() ?? "{...}";
       const line = ctx.line(row, name);
-      // Only what Alloy works out itself may go with the footer.
-      if (line?.status !== "different shape") {
+      // Only what Alloy has nothing for may go with the footer; it is listed.
+      if (line?.codemod !== "no target") {
         throw new Bail(`the TableFooter carries \`${name}\`: ${merge}`);
       }
       dropped.push({ name, line, written: attribute.getText(ctx.sourceFile) });
@@ -132,18 +144,10 @@ export const tableFooter = {
         element,
         binding.imported,
         name,
-        "different shape",
+        "bwsds only",
         `removed with the footer: \`${written}\`. ${line.note}`,
       );
     }
-  },
-};
-
-export const paginationPart = {
-  name: "pagination",
-  element(ctx, element, binding) {
-    throw new Bail(
-      `A part of a Pagination is converted with the Pagination around it; this one has none. ${binding.row.note}`,
-    );
+    placement();
   },
 };

@@ -3,16 +3,16 @@ import { Select } from "@bw/alloy-react";
 
 export function Day() {
   return (
-    <Select label="Day" placeholder="Select a day" required options={[{ value: "mon", label: "Monday" }, { value: "tue", label: "Tuesday" }]} />
+    <Select label="Day" placeholder="Select a day" isRequired options={[{ value: "mon", label: "Monday" }, { value: "tue", label: "Tuesday" }]} />
   );
 }
 
 export function NotCovered({ days }: { days: { id: string; name: string }[] }) {
   return (
     <>
-      <Select label="Day" items={days}>
+      <SelectField label="Day" items={days}>
         {(day) => <SelectItem>{day.name}</SelectItem>}
-      </Select>
+      </SelectField>
       <SelectField label="Day">
         <SelectItem textValue="monday">Monday</SelectItem>
       </SelectField>

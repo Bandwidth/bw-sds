@@ -1,1 +1,2 @@
+8  IconStar  className  guess
 9  IconGithub  -  no counterpart

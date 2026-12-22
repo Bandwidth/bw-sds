@@ -5,17 +5,25 @@
 // Parsing is done with the TypeScript compiler, which the repo already has, so
 // formatting outside the changed spots is left exactly as it was.
 import ts from "typescript";
-import { REASONS, isInstruction, linePlan, rowPlan } from "../lib/rules.mjs";
+import {
+  REASONS,
+  fixedProp,
+  linePlan,
+  rowPlan,
+  trapIndex,
+  trapNote,
+} from "../lib/rules.mjs";
 
-// The repo's import alias for the icon components. The map lists the icons but
-// not where bw-sds exports them from.
-const ICON_MODULE = "icons";
-
-/** Thrown by a transform that meets code it does not cover. */
+/**
+ * Thrown when an element cannot be rewritten: by a transform that meets code
+ * it does not cover, or by the engine when a trap of the map is in the way.
+ * Nothing of the element is changed then, and it is listed with `reason`.
+ */
 export class Bail extends Error {
-  constructor(howTo) {
+  constructor(howTo, reason = "not mechanical") {
     super(howTo);
     this.howTo = howTo;
+    this.reason = reason;
     // Set by the engine: the prop the how-to is about, and the exports inside
     // the element that are left alone with it.
     this.prop = "";
@@ -157,7 +165,11 @@ const isPropertyName = (node) => {
  */
 export const convert = (text, fileName, map, options = {}) => {
   const { applyGuesses = false, transforms = {} } = options;
-  const planOptions = { applyGuesses, transforms };
+  const traps = trapIndex(map);
+  const planOptions = { applyGuesses, transforms, traps };
+  // Where bw-sds exports its icon components from: the map says.
+  const iconModule = map.icons.bwsds_module;
+  if (!iconModule) throw new Error("The map has no icons.bwsds_module");
   const { sourceFile, checker } = parse(fileName, text);
 
   const stats = {
@@ -165,6 +177,8 @@ export const convert = (text, fileName, map, options = {}) => {
     textStyles: 0,
     icons: 0,
     transformed: 0,
+    parts: 0,
+    fixedProps: 0,
     propsRenamed: 0,
     valuesMapped: 0,
     childrenToProp: 0,
@@ -205,12 +219,21 @@ export const convert = (text, fileName, map, options = {}) => {
     return `\u0000${index}\u0000`;
   };
   const alloyOf = (row) => alloyName(row.alloy.import, row.alloy.export);
+  // The tag for a bw-sds export. A component trap of the map names the Alloy
+  // export that must never be written for it.
+  const tagFor = (component, row, exported = row.alloy.export) => {
+    const trap = traps.components.get(component);
+    if (trap && trap.alloy_same_name === exported) {
+      throw new Bail(trapNote(trap), "name trap");
+    }
+    return alloyName(row.alloy.import, exported);
+  };
 
   // ---- Imports the map knows -----------------------------------------------
   const modules = new Set(
     Object.values(map.exports).map((row) => row.bwsds.import),
   );
-  modules.add(ICON_MODULE);
+  modules.add(iconModule);
   // Props on an icon element follow the row of the component the icons wrap.
   const iconRow = Object.values(map.exports).find(
     (row) => row.alloy?.export === map.icons.alloy,
@@ -259,7 +282,7 @@ export const convert = (text, fileName, map, options = {}) => {
         specifier,
         refs: [],
       };
-      if (module === ICON_MODULE && imported in map.icons.names) {
+      if (module === iconModule && imported in map.icons.names) {
         binding.icon = map.icons.names[imported];
       } else if (row && row.bwsds.import === module) {
         binding.row = row;
@@ -380,13 +403,7 @@ export const convert = (text, fileName, map, options = {}) => {
       if (!(error instanceof Bail)) throw error;
       rollback(mark);
       leaveAlone(element, [...parts, ...error.parts]);
-      hand(
-        element,
-        component,
-        error.prop,
-        "not mechanical",
-        error.howTo || note,
-      );
+      hand(element, component, error.prop, error.reason, error.howTo || note);
       return false;
     }
   };
@@ -394,18 +411,20 @@ export const convert = (text, fileName, map, options = {}) => {
   // ---- One element by the prop lines of its row ----------------------------
   // `tag` is the Alloy name to write; `skip` names attributes a transform has
   // already dealt with; `extra` are attributes to add; `keepChildren` stops
-  // the children line from being applied (a transform handles the children).
+  // the children line from being applied (a transform handles the children);
+  // `dropChildren` closes the element where its children were (a transform
+  // has moved them into `extra`).
   const convertElement = (element, binding, settings = {}) => {
     const row = settings.row ?? binding.row;
     const component = settings.component ?? binding.imported;
-    const tag = settings.tag ?? alloyOf(row);
+    const tag = settings.tag ?? tagFor(component, row);
     const skip = settings.skip ?? new Set();
     const extra = [...(settings.extra ?? [])];
     const opening = openingOf(element);
     const lines = new Map(row.props.map((line) => [line.bwsds, line]));
     const finalNames = new Map();
     const planned = [];
-    let selfClose = false;
+    const selfClose = Boolean(settings.dropChildren);
 
     for (const attribute of opening.attributes.properties) {
       if (ts.isJsxSpreadAttribute(attribute)) {
@@ -435,7 +454,13 @@ export const convert = (text, fileName, map, options = {}) => {
         continue;
       }
       if (plan.kind === "hand") {
-        hand(attribute, component, name, plan.reason, line.note);
+        if (plan.refuse) {
+          // A trapped name that Alloy has too: the element is not switched.
+          const refused = new Bail(plan.note, plan.reason);
+          refused.prop = name;
+          throw refused;
+        }
+        hand(attribute, component, name, plan.reason, plan.note || line.note);
         finalNames.set(name, (finalNames.get(name) ?? 0) + 1);
         continue;
       }
@@ -443,6 +468,8 @@ export const convert = (text, fileName, map, options = {}) => {
       if (plan.values) {
         const value = literalOf(attribute);
         const mapped = value === null ? undefined : plan.values[value];
+        const instruction =
+          value === null ? undefined : plan.instructions[value];
         if (value === null) {
           hand(attribute, component, name, "value not literal", line.note);
         } else if (mapped === undefined) {
@@ -451,15 +478,18 @@ export const convert = (text, fileName, map, options = {}) => {
             component,
             name,
             "value not mapped",
-            `no Alloy value for "${value}"${line.note ? `. ${line.note}` : ""}`,
+            instruction
+              ? `"${value}": ${instruction.replace(/^\(|\)$/g, "")}`
+              : `no Alloy value for "${value}"${line.note ? `. ${line.note}` : ""}`,
           );
-        } else if (isInstruction(mapped) || !/^[\w-]+$/.test(mapped)) {
+        } else if (!/^[\w-]+$/.test(mapped)) {
+          // Stricter than the map: only a plain word is written as a value.
           hand(
             attribute,
             component,
             name,
             "value not mapped",
-            `"${value}": ${mapped.replace(/^\(|\)$/g, "")}`,
+            `"${value}": ${mapped}`,
           );
         } else {
           written =
@@ -478,66 +508,42 @@ export const convert = (text, fileName, map, options = {}) => {
       finalNames.set(plan.to, (finalNames.get(plan.to) ?? 0) + 1);
     }
 
-    // Children.
-    const children = meaningfulChildren(element);
+    // Children follow their line like any prop. Moving them into a prop is a
+    // change of shape, which the map leaves to a transform.
     const childrenLine = lines.get("children");
-    if (children.length && childrenLine && !settings.keepChildren) {
+    if (
+      meaningfulChildren(element).length &&
+      childrenLine &&
+      !settings.keepChildren &&
+      !selfClose
+    ) {
       const plan = linePlan(row, childrenLine, planOptions);
-      const to = childrenLine.alloy_parts?.[0]?.prop;
-      const childBindings = new Set(
-        children.map((child) =>
-          isElement(child) ? bindingOfElement.get(child) : null,
-        ),
-      );
-      const [childBinding] = childBindings;
-      const collector =
-        childBindings.size === 1 && childBinding
-          ? transforms[childBinding.imported]?.asChildren
-          : undefined;
-      const asText = transforms[binding.imported]?.childrenAsText;
-      const text = plainText(element);
-      const mayMove =
-        plan.kind === "hand" &&
-        (plan.reason === "children to prop" ||
-          (plan.reason === "several props to one" && collector));
-      const guessed = childrenLine.confidence === "guess" && !childrenLine.auto;
-      if (
-        plan.kind === "hand" &&
-        plan.reason === "children to prop" &&
-        guessed &&
-        !applyGuesses
-      ) {
-        hand(element, component, "children", "guess", childrenLine.note);
-      } else if (mayMove && collector && to) {
-        try {
-          const written = collector(context, element, children, to);
-          extra.push(written);
-          selfClose = true;
-          stats.childrenToProp += 1;
-          finalNames.set(to, (finalNames.get(to) ?? 0) + 1);
-        } catch (error) {
-          // The children cannot become the prop, so the element is not
-          // renamed either: an Alloy field holding bw-sds items is no use.
-          if (error instanceof Bail) {
-            error.prop = "children";
-            error.parts = [childBinding.imported];
-          }
-          throw error;
-        }
-      } else if (
-        plan.kind === "hand" &&
-        plan.reason === "children to prop" &&
-        text !== null &&
-        (!childrenLine.note || asText)
-      ) {
-        extra.push(stringAttribute(plan.to, text));
-        selfClose = true;
-        stats.childrenToProp += 1;
-        finalNames.set(plan.to, (finalNames.get(plan.to) ?? 0) + 1);
-        if (guessed) stats.onGuess += 1;
-      } else if (plan.kind === "hand") {
-        hand(element, component, "children", plan.reason, childrenLine.note);
+      if (plan.kind === "hand") {
+        hand(
+          element,
+          component,
+          "children",
+          plan.reason,
+          plan.note || childrenLine.note,
+        );
       }
+    }
+
+    // Props the map sets on the Alloy side whatever the bw-sds props are.
+    for (const [name, value] of Object.entries(row.alloy_fixed_props ?? {})) {
+      const written = fixedProp(name, value);
+      if (finalNames.has(name)) {
+        hand(
+          element,
+          component,
+          name,
+          "fixed prop",
+          `the switch needs \`${written}\`, and the element already sets \`${name}\``,
+        );
+        continue;
+      }
+      extra.push(written);
+      stats.fixedProps += 1;
     }
 
     // Two props that would land on one Alloy prop are both left alone.
@@ -574,6 +580,17 @@ export const convert = (text, fileName, map, options = {}) => {
           item.attribute.name.end,
           item.plan.to,
         );
+        // The map lets the rename through; a note written by hand on such a
+        // line may still say that more than the name changes.
+        if (item.line.note && !item.line.auto && !item.plan.onGuess) {
+          check(
+            item.attribute,
+            component,
+            item.name,
+            "renamed, and the map has a note",
+            item.line.note,
+          );
+        }
       }
       if (item.name !== item.plan.to) stats.propsRenamed += 1;
       if (item.plan.onGuess) {
@@ -645,9 +662,17 @@ export const convert = (text, fileName, map, options = {}) => {
     check,
     alloyName,
     alloyOf,
+    tagFor,
     consume,
     consumeRange,
     convertElement,
+    // Converts an element that belongs inside the one a transform is
+    // rewriting, by the lines of its own row.
+    part: (element, settings = {}) => {
+      convertElement(element, bindingOfElement.get(element), settings);
+      consume(element);
+      stats.parts += 1;
+    },
     // Takes an element's own tags away, with their line breaks, and keeps what
     // is inside it.
     unwrap: (element) => {
@@ -679,6 +704,18 @@ export const convert = (text, fileName, map, options = {}) => {
     line: (row, name) => row.props.find((line) => line.bwsds === name),
   };
 
+  // Whether an element sits inside an element of one of these bw-sds exports.
+  const isInside = (element, names) => {
+    for (let node = element.parent; node; node = node.parent) {
+      if (
+        isElement(node) &&
+        names.includes(bindingOfElement.get(node)?.imported)
+      )
+        return true;
+    }
+    return false;
+  };
+
   // ---- Walk the elements, outermost first ----------------------------------
   elements.sort(
     (a, b) => a.element.getStart(sourceFile) - b.element.getStart(sourceFile),
@@ -704,13 +741,15 @@ export const convert = (text, fileName, map, options = {}) => {
         hand(element, component, "children", "bwsds only");
         continue;
       }
-      convertElement(element, binding, {
-        row: iconRow,
-        tag: alloyName(map.icons.alloy_import, map.icons.alloy),
-        extra: [`icon="${binding.icon}"`],
-        required: [],
-      });
-      stats.icons += 1;
+      const done = attempt(element, component, [], "", () =>
+        convertElement(element, binding, {
+          row: iconRow,
+          tag: alloyName(map.icons.alloy_import, map.icons.alloy),
+          extra: [`${map.icons.alloy_prop}="${binding.icon}"`],
+          required: [],
+        }),
+      );
+      if (done) stats.icons += 1;
       continue;
     }
 
@@ -721,7 +760,20 @@ export const convert = (text, fileName, map, options = {}) => {
       continue;
     }
     if (plan.kind === "hand") {
-      hand(element, component, "", plan.reason, row.note);
+      hand(element, component, "", plan.reason, plan.note || row.note);
+      continue;
+    }
+    // The map's `only_inside`: the mapping holds only inside these bw-sds
+    // parents, so an element anywhere else is left as it is.
+    const parents = row.only_inside?.bwsds_parents ?? [];
+    if (parents.length && !isInside(element, parents)) {
+      hand(
+        element,
+        component,
+        "",
+        "only inside",
+        `the map switches it only inside ${parents.map((name) => `\`${name}\``).join(" or ")}${row.only_inside.note ? `. ${row.only_inside.note}` : ""}`,
+      );
       continue;
     }
     if (plan.kind === "transform") {
@@ -737,12 +789,10 @@ export const convert = (text, fileName, map, options = {}) => {
     }
     // plan.kind === "switch"
     const done = attempt(element, component, [], row.note, () =>
-      convertElement(element, binding, {
-        extra: plan.variant ? [`variant="${plan.variant}"`] : [],
-      }),
+      convertElement(element, binding),
     );
     if (!done) continue;
-    if (plan.variant) stats.textStyles += 1;
+    if (row.text) stats.textStyles += 1;
     else stats.elements += 1;
     if (plan.onGuess) {
       stats.onGuess += 1;
@@ -764,12 +814,15 @@ export const convert = (text, fileName, map, options = {}) => {
       const { plan, row, imported } = binding;
       if (plan?.kind === "stay") continue;
       if (plan?.kind === "hand") {
-        hand(ref.node, imported, "", plan.reason, row.note);
+        hand(ref.node, imported, "", plan.reason, plan.note || row.note);
         continue;
       }
+      // A plain switch renames the name. Not when the switch also sets props
+      // or holds only inside a parent: neither can be seen from a name.
       const plain =
         plan?.kind === "switch" &&
-        !plan.variant &&
+        !Object.keys(row.alloy_fixed_props ?? {}).length &&
+        !row.only_inside &&
         !ts.isShorthandPropertyAssignment(ref.node.parent);
       if (plain) {
         edit(ref.node.getStart(sourceFile), ref.node.end, alloyOf(row));

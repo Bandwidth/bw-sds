@@ -1,6 +1,6 @@
 5  DialogModal  isDismissable  bwsds only
 5  DialogModal  isOpen  guess
-5  DialogModal  onOpenChange  guess
+5  DialogModal  onOpenChange  name trap
 16  DialogModal  -  not mechanical
 28  Dialog  -  not mechanical
 29  DialogTitle  -  not mechanical

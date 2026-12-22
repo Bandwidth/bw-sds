@@ -1,0 +1,20 @@
+import { Card } from "compositions";
+import { Dialog, DialogModal, Text } from "primitives";
+
+export function Trapped({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => void }) {
+  return (
+    <>
+      <Card variant="stroke" direction="horizontal">
+        <Text>Outlined</Text>
+      </Card>
+      <Card direction="horizontal">
+        <Text>Plain</Text>
+      </Card>
+      <DialogModal isOpen={open} onOpenChange={setOpen}>
+        <Dialog>
+          <Text>Sure?</Text>
+        </Dialog>
+      </DialogModal>
+    </>
+  );
+}

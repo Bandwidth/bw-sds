@@ -1,0 +1,16 @@
+import { ButtonDanger, TextTitlePage } from "primitives";
+
+export function Remove({ remove }: { remove: () => void }) {
+  return (
+    <>
+      <TextTitlePage>Remove the number</TextTitlePage>
+      <ButtonDanger size="small" aria-label="Remove the number">
+        Remove
+      </ButtonDanger>
+      <ButtonDanger color="neutral">Remove</ButtonDanger>
+      <ButtonDanger />
+    </>
+  );
+}
+
+export const danger = { component: ButtonDanger };

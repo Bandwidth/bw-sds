@@ -13,7 +13,13 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { convert } from "../codemod/engine.mjs";
 import { transforms } from "../codemod/transforms/index.mjs";
-import { REASONS, loadMap, repoRoot, rowPlan } from "../lib/rules.mjs";
+import {
+  REASONS,
+  loadMap,
+  repoRoot,
+  rowPlan,
+  trapIndex,
+} from "../lib/rules.mjs";
 import { combinations, render } from "./render.mjs";
 
 const read = (path) => readFileSync(join(repoRoot, path), "utf8");
@@ -27,6 +33,7 @@ const walk = (dir, out = []) => {
 };
 
 const map = loadMap();
+const traps = trapIndex(map);
 const inventory = new Map(
   JSON.parse(read("src/figma/inventory.json")).components.map((entry) => [
     entry.id,
@@ -43,7 +50,7 @@ const byNode = new Map(map.components.map((row) => [row.figmaNode, row]));
 const BWSDS = new Set(
   Object.values(map.exports).map((row) => row.bwsds.import),
 );
-BWSDS.add("icons");
+BWSDS.add(map.icons.bwsds_module);
 
 // One React file: can its snippet always be converted completely?
 const surveyFile = (file) => {
@@ -62,7 +69,7 @@ const surveyFile = (file) => {
   if (!row) {
     return { ...result, verdict: "the map's row names no bw-sds export" };
   }
-  const plan = rowPlan(row, { transforms });
+  const plan = rowPlan(row, { transforms, traps });
   if (plan.kind === "stay" || plan.kind === "hand") {
     return { ...result, verdict: plan.reason, why: [REASONS[plan.reason]] };
   }

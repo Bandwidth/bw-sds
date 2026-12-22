@@ -2,9 +2,20 @@
 // The mapping document and the codemod both read the map through this file, so
 // what the document says is what the codemod does.
 //
-// Nothing here names a component. Every decision comes from fields of the map:
-// switch, match, confidence, alloy.public, text, and on prop lines status,
-// auto, confidence, values, alloy_parts and note.
+// The gate is the map's own `codemod` field, on the row and on each prop line
+// (`meta.for_a_codemod` in the map describes the values). Nothing here names a
+// component, and nothing is worked out from status, confidence or notes when
+// the map has spoken.
+//
+// Where the map leaves something open, this file is stricter, and only there:
+//   - a row marked "apply lines" whose Alloy counterpart is not exported from
+//     the package is by hand (`alloy.public` is false);
+//   - a text style the text table marks `by_hand` is by hand, whatever its row
+//     says (the `text.styles` entry of `traps` says the same);
+//   - a rename is applied only when the line points at exactly one prop of the
+//     counterpart itself, and neither side of it is `children`;
+//   - `--apply-guesses` is the caller's choice to apply what the map holds back
+//     only because the pairing is a guess. It never passes a trap.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -35,21 +46,38 @@ export const switchKind = (row) => {
   return found[0];
 };
 
+// How the map's `codemod_reason` sentences start. They are told apart the same
+// way; a by-hand reason not listed here is passed on as it is written.
+const ROW_GUESS = "the pairing of the two components is a guess";
+const ROW_STRUCTURE = "structure:";
+const LINE_GUESS = "the pairing is a guess";
+const LINE_REASONS = [
+  ["attribute", "a DOM attribute"],
+  ["different shape", "the value changes shape"],
+  ["value not mapped", "the values differ and there is no value map"],
+  ["value not mapped", "a value needs an instruction"],
+];
+
 export const REASONS = {
   "no counterpart": "Alloy has no counterpart",
   marketing: "a marketing block, not part of the app",
   "not exported": "the Alloy counterpart is not exported from the package",
   "no transform": "the structure differs and no transform is written for it",
+  composed: "built from several Alloy components, or driven by data",
   "takes Alloy's shape first":
     "bw-sds is to take Alloy's shape here first; until its props line up, by hand",
   "text by hand":
     "this text style serves several slots that Alloy draws differently",
   "no text variant": "Alloy has no Typography variant for this style",
-  guess: "the map marks this as a guess",
+  guess: "the map marks the pairing as a guess",
+  "name trap": "the name exists in Alloy and means something else",
+  "only inside": "the mapping holds only inside another component",
+  structure: "switched; the structure around it is still to do by hand",
   "different shape": "the prop has a different shape in Alloy",
   "bwsds only": "Alloy has no such prop",
-  "needs a person": "a rename with a condition attached (see the note)",
-  "several props to one": "several bw-sds props feed one Alloy prop",
+  "by hand": "the map says by hand",
+  "several props to one": "several bw-sds props would land on one Alloy prop",
+  "fixed prop": "the switch sets this prop, and the element sets it as well",
   "children to prop": "the children become a prop in Alloy",
   "prop to children": "the prop becomes children in Alloy",
   "value not mapped": "the map has no Alloy value for this value",
@@ -64,6 +92,46 @@ export const REASONS = {
   "not mechanical": "the transform does not cover this way of writing it",
 };
 
+// ---- Traps ----------------------------------------------------------------
+// `traps` in the map: names a codemod must refuse to carry over by name.
+const NO_TRAPS = { components: new Map(), props: new Map() };
+
+/** The map's component and prop traps, by bw-sds export and by Export.prop. */
+export const trapIndex = (map) => {
+  const index = { components: new Map(), props: new Map() };
+  for (const trap of map.traps ?? []) {
+    if (trap.kind === "component") index.components.set(trap.bwsds, trap);
+    else if (trap.kind === "prop") index.props.set(trap.bwsds, trap);
+    else if (trap.kind !== "pointer")
+      throw new Error(`Unknown kind of trap in the map: "${trap.kind}"`);
+  }
+  return index;
+};
+
+/** One sentence for the by-hand list. */
+export const trapNote = (trap) => {
+  const twin = trap.alloy_same_name
+    ? `Alloy's \`${trap.alloy_same_name}\` is not this: ${trap.why}`
+    : capital(trap.why);
+  return `${twin}${trap.use ? `. Use \`${trap.use}\`` : ""}`;
+};
+const capital = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+
+// What stands between a row the map lets through and a plain switch.
+const guard = (row, traps) => {
+  const name = row.bwsds.export;
+  if (!row.alloy) return { kind: "stay", reason: "no counterpart" };
+  if (!row.alloy.public) return { kind: "hand", reason: "not exported" };
+  const trap = traps.components.get(name);
+  if (trap && trap.alloy_same_name === row.alloy.export) {
+    return { kind: "hand", reason: "name trap", note: trapNote(trap) };
+  }
+  if (row.text?.by_hand) return { kind: "hand", reason: "text by hand" };
+  if (row.text && !row.text.alloy_variant)
+    return { kind: "hand", reason: "no text variant" };
+  return null;
+};
+
 /**
  * What happens to a bw-sds export.
  *   switch     renamed to the Alloy export, props follow the prop lines
@@ -73,43 +141,46 @@ export const REASONS = {
  */
 export const rowPlan = (
   row,
-  { applyGuesses = false, transforms = {} } = {},
+  { applyGuesses = false, transforms = {}, traps = NO_TRAPS } = {},
 ) => {
-  const kind = switchKind(row);
   const name = row.bwsds.export;
-  if (kind === "marketing") return { kind: "stay", reason: "marketing" };
-  if (kind === "no-counterpart")
+  const reason = row.codemod_reason ?? "";
+  if (row.codemod === "skip") return { kind: "stay", reason: "marketing" };
+  if (row.codemod === "refuse")
     return { kind: "stay", reason: "no counterpart" };
-  // A registered transform that rewrites the element takes the row, whatever
-  // its switch value: the transform answers for the structure.
+  if (row.codemod === "apply lines") {
+    if (!row.alloy) {
+      throw new Error(
+        `The map says "apply lines" for ${name}, which has no Alloy counterpart`,
+      );
+    }
+    return guard(row, traps) ?? { kind: "switch", onGuess: false };
+  }
+  if (row.codemod !== "by hand") {
+    throw new Error(
+      `Unknown codemod value in the map on ${name}: "${row.codemod}"`,
+    );
+  }
+  // By hand. A guessed pairing waits for --apply-guesses; then it is treated
+  // like a row the map lets through.
+  const guessed = reason.startsWith(ROW_GUESS);
+  if (guessed && !applyGuesses) return { kind: "hand", reason: "guess" };
+  // The map does not let a codemod apply the lines of this row one by one. A
+  // hand-written transform is the way such a row is switched (its `switch`
+  // says so), and the transform answers for the structure.
   if (transforms[name]?.element) {
     return { kind: "transform", transform: transforms[name] };
   }
-  if (kind === "transform") return { kind: "hand", reason: "no transform" };
-  if (!row.alloy) return { kind: "stay", reason: "no counterpart" };
-  if (!row.alloy.public) return { kind: "hand", reason: "not exported" };
-  if (kind === "takes-alloy-shape" || row.match === "composed") {
+  if (guessed) return guard(row, traps) ?? { kind: "switch", onGuess: true };
+  if (reason.startsWith(ROW_STRUCTURE)) {
+    return { kind: "hand", reason: "no transform", note: row.structure };
+  }
+  if (switchKind(row) === "takes-alloy-shape") {
     return { kind: "hand", reason: "takes Alloy's shape first" };
   }
-  // Text styles follow the text table (the lead's decision: by role), not the
-  // confidence of the row.
-  if (row.text) {
-    if (row.text.by_hand) return { kind: "hand", reason: "text by hand" };
-    if (!row.text.alloy_variant)
-      return { kind: "hand", reason: "no text variant" };
-    return {
-      kind: "switch",
-      // The text table names either a Typography variant or the component itself.
-      variant:
-        row.text.alloy_variant === row.alloy.export
-          ? null
-          : row.text.alloy_variant,
-    };
-  }
-  if (row.confidence === "guess" && !applyGuesses) {
-    return { kind: "hand", reason: "guess" };
-  }
-  return { kind: "switch", variant: null, onGuess: row.confidence === "guess" };
+  if (reason.startsWith(REASONS.composed))
+    return { kind: "hand", reason: "composed" };
+  return { kind: "hand", reason: "by hand", note: reason };
 };
 
 // The one Alloy prop a line points at on the counterpart itself, or null when
@@ -121,71 +192,97 @@ const singleTarget = (row, line) => {
   return parts[0].prop;
 };
 
-// Alloy props that more than one hand-written line feeds: the data changes
-// shape there (label and value into `items`), so none of those lines is a rename.
-const sharedTargets = (row) => {
-  const count = new Map();
-  for (const line of row.props) {
-    if (line.auto || !line.alloy) continue;
-    for (const part of line.alloy_parts ?? []) {
-      const key = `${part.component}.${part.prop}`;
-      count.set(key, (count.get(key) ?? 0) + 1);
-    }
-  }
-  return new Set([...count].filter(([, n]) => n > 1).map(([key]) => key));
+const renamed = (row, line, onGuess) => {
+  const to = singleTarget(row, line);
+  if (to === null) return { kind: "hand", reason: "different shape" };
+  if (line.bwsds === "children" && to !== "children")
+    return { kind: "hand", reason: "children to prop", to };
+  if (to === "children" && line.bwsds !== "children")
+    return { kind: "hand", reason: "prop to children" };
+  const values =
+    line.values && Object.keys(line.values).length ? line.values : null;
+  if (to === line.bwsds && !values) return { kind: "keep", onGuess };
+  return {
+    kind: "rename",
+    to,
+    values,
+    instructions: line.value_instructions ?? {},
+    onGuess,
+  };
 };
 
 /**
  * What happens to one prop of a switched element.
  *   keep    same name and values: nothing to do
  *   rename  attribute renamed to `to`; with `values`, literal values are mapped
- *   hand    left as it is, listed for a person, with `reason`
+ *           (a value found in `instructions` is for a person)
+ *   hand    left as it is, listed for a person, with `reason`; with `refuse`
+ *           the element that carries the prop is not switched at all
  */
-export const linePlan = (row, line, { applyGuesses = false } = {}) => {
-  if (line.status === "bwsds only")
-    return { kind: "hand", reason: "bwsds only" };
-  if (line.status === "different shape") {
-    return { kind: "hand", reason: "different shape" };
+export const linePlan = (
+  row,
+  line,
+  { applyGuesses = false, traps = NO_TRAPS } = {},
+) => {
+  const where = `${row.bwsds.export}.${line.bwsds}`;
+  // A trapped prop is never renamed. When Alloy has a prop of the same name
+  // that means something else, leaving it on the switched element would carry
+  // it over by name, so the element is refused.
+  const trap = traps.props.get(where);
+  if (trap) {
+    return {
+      kind: "hand",
+      reason: "name trap",
+      note: trapNote(trap),
+      refuse: Boolean(trap.alloy_same_name),
+    };
   }
-  const to = singleTarget(row, line);
-  if (to === null) return { kind: "hand", reason: "different shape" };
-  if (line.status === "same") return { kind: "keep" };
-  // renamed, or values differ
-  if (!line.auto && sharedTargets(row).has(`${row.alloy.export}.${to}`)) {
-    return { kind: "hand", reason: "several props to one", to };
+  const reason = line.codemod_reason ?? "";
+  switch (line.codemod) {
+    case "keep":
+      return { kind: "keep" };
+    case "rename":
+    case "map values":
+    case "rename and map values":
+      return renamed(row, line, false);
+    case "no target":
+      return { kind: "hand", reason: "bwsds only" };
+    case "by hand": {
+      if (reason.startsWith(LINE_GUESS)) {
+        if (!applyGuesses) return { kind: "hand", reason: "guess" };
+        if (line.status === "bwsds only")
+          return { kind: "hand", reason: "bwsds only" };
+        if (line.status === "different shape")
+          return { kind: "hand", reason: "different shape" };
+        return renamed(row, line, true);
+      }
+      const known = LINE_REASONS.find(([, start]) => reason.startsWith(start));
+      return known
+        ? { kind: "hand", reason: known[0] }
+        : { kind: "hand", reason: "by hand", note: reason };
+    }
+    default:
+      throw new Error(
+        `Unknown codemod value in the map on ${where}: "${line.codemod}"`,
+      );
   }
-  if (line.bwsds === "children")
-    return { kind: "hand", reason: "children to prop", to };
-  if (to === "children") return { kind: "hand", reason: "prop to children" };
-  if (line.auto) return { kind: "rename", to, values: null };
-  // A hand-written rename that carries a note changes more than the name
-  // (another type, another counting base, a second prop to set). A value map
-  // is explicit, so its note is only shown.
-  if (!line.values && line.note)
-    return { kind: "hand", reason: "needs a person" };
-  if (line.confidence === "guess" && !applyGuesses) {
-    return { kind: "hand", reason: "guess" };
-  }
-  return {
-    kind: "rename",
-    to,
-    values: line.values ?? null,
-    onGuess: line.confidence === "guess",
-  };
 };
 
-// A mapped value in brackets is an instruction ("(default)", "(use a plain
-// th)"), not a value.
-export const isInstruction = (value) => /^\(.*\)$/.test(value);
+/** `name`, `name={false}`, `name={3}` or `name="value"`, as JSX. */
+export const fixedProp = (name, value) =>
+  value === true
+    ? name
+    : typeof value === "string"
+      ? `${name}="${value}"`
+      : `${name}={${JSON.stringify(value)}}`;
 
 /** Short text for the "how it switches" column. */
-export const describeRowPlan = (plan) => {
+export const describeRowPlan = (plan, row) => {
   if (plan.kind === "switch") {
-    return plan.variant
-      ? `codemod, with \`variant="${plan.variant}"\``
-      : plan.onGuess
-        ? "codemod (on a guess)"
-        : "codemod";
+    const fixed = Object.entries(row?.alloy_fixed_props ?? {})
+      .map(([name, value]) => `\`${fixedProp(name, value)}\``)
+      .join(" ");
+    return `codemod${plan.onGuess ? " (on a guess)" : ""}${fixed ? `, with ${fixed}` : ""}`;
   }
   if (plan.kind === "transform")
     return `codemod, transform \`${plan.transform.name}\``;

@@ -1,0 +1,18 @@
+import { Card } from "compositions";
+import { Card as AlloyCard, CardBody, Modal, Typography } from "@bw/alloy-react";
+
+export function Trapped({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => void }) {
+  return (
+    <>
+      <Card variant="stroke" direction="horizontal">
+        <Typography variant="body">Outlined</Typography>
+      </Card>
+      <AlloyCard><CardBody flexDirection="row">
+        <Typography variant="body">Plain</Typography>
+      </CardBody></AlloyCard>
+      <Modal open={open} onOpenChange={setOpen}>
+        <Typography variant="body">Sure?</Typography>
+      </Modal>
+    </>
+  );
+}

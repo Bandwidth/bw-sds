@@ -9,8 +9,10 @@
 //     </Dialog>
 //   </DialogModal>
 //
-// The props of DialogModal follow its own lines in the map (they are guesses
-// there, so they stay as written and are listed unless guesses are applied).
+// The props of DialogModal follow its own lines in the map: `isOpen` is a
+// guess there, so it stays as written and is listed unless guesses are
+// applied, and `onOpenChange` is a trap of the map (Alloy's `toggle` takes no
+// argument), so it is never renamed and always listed.
 // A sheet, a Dialog outside a DialogModal and a title that is not plain text
 // are left for a person.
 import {
