@@ -10,6 +10,7 @@ import clsx from "clsx";
 import { IconArrowDown, IconArrowUp, IconChevronDown } from "icons";
 import {
   ListBox,
+  StepIndicator,
   TextContentHeading,
   TextHeading,
   TextSmall,
@@ -19,9 +20,11 @@ import {
 import { ComponentPropsWithoutRef, ReactNode } from "react";
 import {
   Button as RACButton,
+  DropZone as RACDropZone,
   Popover as RACPopover,
   Select as RACSelect,
   SelectValue as RACSelectValue,
+  type DropZoneProps as RACDropZoneProps,
   type SelectProps as RACSelectProps,
 } from "react-aria-components";
 import "./lighthouse.css";
@@ -225,31 +228,42 @@ export function GroupItem({
  * Run, Notification, Setup step) are all this row with different content.
  */
 export type ListRowProps = DivProps & {
-  /** Content before the label, e.g. a checkbox, MediaChip or StepIndicator. */
+  /** Content before the label, e.g. a checkbox or a MediaChip. */
   leading?: ReactNode;
   label?: ReactNode;
-  /** Secondary text, e.g. a failure reason or a scope. */
+  /** Secondary text under the label, e.g. a detail or a time. */
   description?: ReactNode;
-  /** A button or icon button at the end of the row. */
+  /** A button, icon button or link at the end of the row. */
   action?: ReactNode;
+  /**
+   * Which part takes the free space. `label` (the default) pushes the content
+   * to the end of the row. `content` keeps the label narrow and lets the
+   * content run from it, as in the Relationship and Failed item rows.
+   */
+  fill?: "label" | "content";
 };
 export function ListRow({
   leading,
   label,
   description,
   action,
+  fill = "label",
   className,
   children,
   ...props
 }: ListRowProps) {
   return (
-    <div role="listitem" {...props} className={clsx(className, "list-row")}>
+    <div
+      role="listitem"
+      {...props}
+      className={clsx(className, "list-row", `list-row-fill-${fill}`)}
+    >
       {leading}
       <div className="list-row-label">
         {label}
         {description && <TextSmall>{description}</TextSmall>}
       </div>
-      {children}
+      {children && <div className="list-row-content">{children}</div>}
       {action}
     </div>
   );
@@ -302,7 +316,10 @@ export function FilterDropdown<T extends object>({
  * down arrow, and None (not sortable) shows the label only.
  */
 export type ColumnHeaderSort = "unsorted" | "ascending" | "descending" | "none";
-export type ColumnHeaderProps = Omit<ComponentPropsWithoutRef<"span">, "children"> & {
+export type ColumnHeaderProps = Omit<
+  ComponentPropsWithoutRef<"span">,
+  "children"
+> & {
   sort?: ColumnHeaderSort;
   /** The column label. */
   children: ReactNode;
@@ -325,5 +342,100 @@ export function ColumnHeader({
         </span>
       )}
     </span>
+  );
+}
+
+/**
+ * Figma: "Stepper" (5048:8295). Where the person is in a task flow: one
+ * StepIndicator per step, joined by connectors. Two to six steps. The props
+ * carry the names Alloy's task flow uses (steps, currentStep, allStepsDone).
+ */
+export type StepperProps = Omit<ComponentPropsWithoutRef<"ol">, "children"> & {
+  /** Names of the steps, in order. */
+  steps: string[];
+  /** Position of the current step, counted from 1. */
+  currentStep: number;
+  /** True on the result step: every step is marked as done. */
+  allStepsDone?: boolean;
+  /** Markers only, joined by short connectors. Used in the TaskActionBar. */
+  compact?: boolean;
+};
+export function Stepper({
+  steps,
+  currentStep,
+  allStepsDone = false,
+  compact = false,
+  className,
+  ...props
+}: StepperProps) {
+  const currentIndex = allStepsDone ? steps.length : currentStep - 1;
+  return (
+    <ol
+      aria-label={
+        allStepsDone
+          ? `All ${steps.length} steps done`
+          : `Step ${currentStep} of ${steps.length}: ${steps[currentIndex] ?? ""}`
+      }
+      {...props}
+      className={clsx(className, "stepper", compact && "stepper-compact")}
+    >
+      {steps.map((label, index) => {
+        const state =
+          index < currentIndex
+            ? "complete"
+            : index === currentIndex
+              ? "current"
+              : "upcoming";
+        return (
+          <li
+            key={index}
+            className={clsx("stepper-step", `stepper-step-${state}`)}
+          >
+            <StepIndicator
+              state={state}
+              number={index + 1}
+              label={label}
+              compact={compact}
+              hasLabel={!compact}
+            />
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/**
+ * Figma: "Action bar" (5048:8296). The bar under a form or a task flow step:
+ * the way back at the start, the ways forward at the end, primary action last.
+ */
+export type ActionBarProps = DivProps & {
+  /** Buttons at the start, e.g. Back. */
+  start?: ReactNode;
+  /** Buttons at the end, e.g. Save draft and Continue. */
+  end?: ReactNode;
+};
+export function ActionBar({ start, end, className, ...props }: ActionBarProps) {
+  return (
+    <div {...props} className={clsx(className, "action-bar")}>
+      <div className="action-bar-start">{start}</div>
+      <div className="action-bar-end">{end}</div>
+    </div>
+  );
+}
+
+/**
+ * Figma: "Drop zone" (5048:8207). A dashed area that takes dropped files (a
+ * library upload) or a dropped widget (a dashboard being customized). Put the
+ * prompt text and the fallback action inside, e.g. a FileTrigger with a Button.
+ */
+export type DropZoneProps = Omit<RACDropZoneProps, "children"> & {
+  children?: ReactNode;
+};
+export function DropZone({ className, children, ...props }: DropZoneProps) {
+  return (
+    <RACDropZone {...props} className={clsx(className, "drop-zone")}>
+      {children}
+    </RACDropZone>
   );
 }

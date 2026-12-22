@@ -1,5 +1,5 @@
 import { Meta, StoryObj } from "@storybook/react";
-import { FormBox } from "compositions";
+import { FormAddress, FormBox } from "compositions";
 import { Button, ButtonGroup, CheckboxField, InputField } from "primitives";
 
 const meta: Meta<typeof FormBox> = {
@@ -22,5 +22,23 @@ export const StoryFormBox: StoryObj<typeof FormBox> = {
         </Button>
       </ButtonGroup>
     </FormBox>
+  ),
+};
+
+export const StoryFormAddress: StoryObj<typeof FormAddress> = {
+  name: "Form Address",
+  args: {
+    legend: "Address",
+    submitLabel: "Save address",
+    states: [
+      { id: "NC", name: "North Carolina" },
+      { id: "NY", name: "New York" },
+      { id: "TX", name: "Texas" },
+    ],
+  },
+  render: (args) => (
+    <div style={{ width: 320 }}>
+      <FormAddress {...args} onSubmit={(e) => e.preventDefault()} />
+    </div>
   ),
 };
