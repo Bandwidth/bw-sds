@@ -1,6 +1,5 @@
 import clsx from "clsx";
 import { IconCheck, IconCircle, IconClock, IconLoader, IconX } from "icons";
-import { Tag } from "primitives";
 import { ComponentPropsWithoutRef, ReactNode } from "react";
 import "./statusBadge.css";
 
@@ -16,24 +15,23 @@ const statusConfig: Record<
   StatusBadgeStatus,
   {
     label: string;
-    scheme: "positive" | "neutral" | "warning" | "brand" | "danger";
     icon: ReactNode;
   }
 > = {
-  active: { label: "Active", scheme: "positive", icon: <IconCheck /> },
+  active: { label: "Active", icon: <IconCheck /> },
   ready: {
     label: "Ready to activate",
-    scheme: "neutral",
+
     icon: <IconCircle />,
   },
-  pending: { label: "Pending", scheme: "warning", icon: <IconClock /> },
+  pending: { label: "Pending", icon: <IconClock /> },
   provisioning: {
     label: "Provisioning",
-    scheme: "brand",
+
     icon: <IconLoader />,
   },
-  failed: { label: "Failed", scheme: "danger", icon: <IconX /> },
-  unavailable: { label: "Not available", scheme: "neutral", icon: null },
+  failed: { label: "Failed", icon: <IconX /> },
+  unavailable: { label: "Not available", icon: null },
 };
 
 export type StatusBadgeProps = Omit<
@@ -55,16 +53,14 @@ export function StatusBadge({
   className,
   ...props
 }: StatusBadgeProps) {
-  const { label, scheme, icon } = statusConfig[status];
+  const { label, icon } = statusConfig[status];
   return (
-    <Tag
+    <span
       {...props}
-      scheme={scheme}
-      variant="secondary"
       className={clsx(className, "status-badge", `status-badge-${status}`)}
     >
       {icon}
       {children ?? label}
-    </Tag>
+    </span>
   );
 }

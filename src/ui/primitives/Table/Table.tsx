@@ -4,6 +4,7 @@ import { Checkbox } from "primitives";
 import {
   Button as RACButton,
   Cell as RACCell,
+  Checkbox as RACCheckbox,
   Collection as RACCollection,
   Column as RACColumn,
   Row as RACRow,
@@ -45,6 +46,18 @@ export function Table({
     striped && "table-striped",
   );
   return <RACTable className={classNames} {...props} />;
+}
+
+/**
+ * The checkbox that selects a row, or every row when it sits in the header.
+ * react-aria wires it to the table's selection through the `selection` slot.
+ */
+function TableSelection() {
+  return (
+    <RACCheckbox slot="selection" className="checkbox-field table-selection">
+      <Checkbox />
+    </RACCheckbox>
+  );
 }
 
 export type TableColumnProps = RACColumnProps & {
@@ -102,7 +115,7 @@ export function TableHead<T extends object>({
       {allowsDragging && <TableColumn />}
       {selectionBehavior === "toggle" && (
         <TableColumn>
-          {selectionMode === "multiple" && <Checkbox slot="selection" />}
+          {selectionMode === "multiple" && <TableSelection />}
         </TableColumn>
       )}
       <RACCollection items={columns}>{children}</RACCollection>
@@ -129,7 +142,7 @@ export function TableRow<T extends object>({
       )}
       {selectionBehavior === "toggle" && (
         <TableCell>
-          <Checkbox slot="selection" />
+          <TableSelection />
         </TableCell>
       )}
       <RACCollection items={columns}>{children}</RACCollection>

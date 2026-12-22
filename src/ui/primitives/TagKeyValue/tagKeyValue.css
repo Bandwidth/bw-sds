@@ -1,8 +1,8 @@
 .tag-key-value {
   align-items: center;
-  background-color: var(--sds-color-background-neutral-tertiary);
+  background-color: var(--sds-color-background-default-tertiary);
   border-radius: var(--sds-size-radius-200);
-  color: var(--sds-color-text-neutral-on-neutral-tertiary);
+  color: var(--sds-color-text-default-default);
   display: inline-flex;
   font: var(--sds-font-body-small);
   gap: var(--sds-size-space-100);
@@ -10,19 +10,20 @@
   white-space: nowrap;
 
   &:has(.tag-key-value-remove[data-hovered]) {
-    background-color: var(--sds-color-background-neutral-tertiary-hover);
+    background-color: var(--sds-color-background-default-tertiary-hover);
   }
 }
 
 .tag-key-value-key {
-  color: var(--sds-color-text-neutral-secondary);
-  &::after {
-    content: ":";
-  }
-}
-
-.tag-key-value-value {
+  color: var(--sds-color-text-default-secondary);
   font: var(--sds-font-body-small-strong);
+
+  &::after {
+    color: var(--sds-color-text-default-tertiary);
+    content: ":";
+    font: var(--sds-font-body-small);
+    margin-left: var(--sds-size-space-100);
+  }
 }
 
 .tag-key-value-remove {

@@ -96,3 +96,11 @@
   right: 0;
   top: 0;
 }
+
+/* The row selection checkbox: the checkbox field without its label column. */
+.table-selection.checkbox-field {
+  cursor: pointer;
+  display: flex;
+  gap: 0;
+  width: auto;
+}

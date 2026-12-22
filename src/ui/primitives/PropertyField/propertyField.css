@@ -8,9 +8,13 @@
   }
 
   &.property-field-horizontal {
-    align-items: baseline;
+    align-items: center;
     flex-direction: row;
     gap: var(--sds-size-space-400);
+
+    .property-field-label {
+      flex: 0 0 10rem;
+    }
   }
 }
 
@@ -21,6 +25,6 @@
 
 .property-field-value {
   color: var(--sds-color-text-default-default);
-  font: var(--sds-font-body-base);
+  font: var(--sds-font-single-line-body-base);
   margin: 0;
 }
