@@ -85,10 +85,10 @@ Match: **same** (one component, same props apart from naming conventions), **ren
 | Menu Separator      | `MenuSeparator` from `primitives`      | none (nearest `MoreActions`)        | none     | verified   | stays: Alloy has no counterpart                                                       |
 | Menu Shortcut       | `MenuShortcut` from `primitives`       | none (nearest `MoreActions`)        | none     | verified   | stays: Alloy has no counterpart                                                       |
 | Menu Item           | `MenuItem` from `primitives`           | `MoreActionItem` (@bw/alloy-react)  | partial  | verified   | codemod                                                                               |
-| Pagination Gap      | `PaginationGap` from `primitives`      | `TablePagination` (@bw/alloy-react) | composed | verified   | by hand: the structure differs and no transform is written for it                     |
-| Pagination Next     | `PaginationNext` from `primitives`     | `TablePagination` (@bw/alloy-react) | composed | verified   | by hand: the structure differs and no transform is written for it                     |
-| Pagination Previous | `PaginationPrevious` from `primitives` | `TablePagination` (@bw/alloy-react) | composed | verified   | by hand: the structure differs and no transform is written for it                     |
-| Pagination Page     | `PaginationPage` from `primitives`     | `TablePagination` (@bw/alloy-react) | composed | verified   | by hand: the structure differs and no transform is written for it                     |
+| Pagination Gap      | `PaginationGap` from `primitives`      | `TablePagination` (@bw/alloy-react) | composed | verified   | codemod, transform `pagination`                                                       |
+| Pagination Next     | `PaginationNext` from `primitives`     | `TablePagination` (@bw/alloy-react) | composed | verified   | codemod, transform `pagination`                                                       |
+| Pagination Previous | `PaginationPrevious` from `primitives` | `TablePagination` (@bw/alloy-react) | composed | verified   | codemod, transform `pagination`                                                       |
+| Pagination Page     | `PaginationPage` from `primitives`     | `TablePagination` (@bw/alloy-react) | composed | verified   | codemod, transform `pagination`                                                       |
 | Calendar Button     | `CalendarButton` from `primitives`     | none (nearest `Datepicker`)         | none     | verified   | stays: Alloy has no counterpart                                                       |
 | Identifier          | `Identifier` from `primitives`         | none (nearest `Typography`)         | none     | guess      | stays: Alloy has no counterpart                                                       |
 | Status badge        | `StatusBadge` from `primitives`        | `Badge` (@bw/alloy-react)           | partial  | verified   | codemod                                                                               |
@@ -123,17 +123,17 @@ Match: **same** (one component, same props apart from naming conventions), **ren
 | Calendar Select Group  | `CalendarSelectGroup` from `primitives`              | none (nearest `Datepicker`)         | none     | verified   | stays: Alloy has no counterpart                                                       |
 | Calendar Month Field   | `CalendarMonthField` from `primitives`               | none (nearest `Datepicker`)         | none     | verified   | stays: Alloy has no counterpart                                                       |
 | Calendar Year Field    | `CalendarYearField` from `primitives`                | none (nearest `Datepicker`)         | none     | verified   | stays: Alloy has no counterpart                                                       |
-| Card                   | `Card` from `compositions`                           | `Card` (@bw/alloy-react)            | partial  | verified   | codemod                                                                               |
-| Dialog Body            | `Dialog` from `primitives`                           | `Modal` (@bw/alloy-react)           | composed | poc        | by hand: the structure differs and no transform is written for it                     |
+| Card                   | `Card` from `compositions`                           | `Card` (@bw/alloy-react)            | partial  | verified   | codemod, transform `card`                                                             |
+| Dialog Body            | `Dialog` from `primitives`                           | `Modal` (@bw/alloy-react)           | composed | poc        | codemod, transform `dialog`                                                           |
 | Radio Group            | `RadioGroup` from `primitives`                       | `RadioGroup` (@bw/alloy-react)      | partial  | verified   | codemod                                                                               |
 | Checkbox Group         | `CheckboxGroup` from `primitives`                    | none (nearest `Checkbox`)           | none     | guess      | stays: Alloy has no counterpart                                                       |
 | Menu                   | `Menu` from `primitives`                             | `MoreActions` (@bw/alloy-react)     | partial  | verified   | codemod                                                                               |
 | Navigation Button List | `Navigation` from `primitives`                       | `MainNav` (@bw/alloy-react)         | composed | guess      | by hand: the structure differs and no transform is written for it                     |
 | Navigation Pill List   | `Navigation` from `primitives`                       | `MainNav` (@bw/alloy-react)         | composed | guess      | by hand: the structure differs and no transform is written for it                     |
 | Notification           | `Notification` from `primitives`                     | `Alert` (@bw/alloy-react)           | partial  | poc        | codemod                                                                               |
-| Pagination             | `Pagination` from `primitives`                       | `TablePagination` (@bw/alloy-react) | composed | poc        | by hand: the structure differs and no transform is written for it                     |
-| Pagination List        | `PaginationList` from `primitives`                   | `TablePagination` (@bw/alloy-react) | composed | verified   | by hand: the structure differs and no transform is written for it                     |
-| Tabs                   | `Tabs` from `primitives`                             | `Tabs` (@bw/alloy-react)            | composed | verified   | by hand: the structure differs and no transform is written for it                     |
+| Pagination             | `Pagination` from `primitives`                       | `TablePagination` (@bw/alloy-react) | composed | poc        | codemod, transform `pagination`                                                       |
+| Pagination List        | `PaginationList` from `primitives`                   | `TablePagination` (@bw/alloy-react) | composed | verified   | codemod, transform `pagination`                                                       |
+| Tabs                   | `Tabs` from `primitives`                             | `Tabs` (@bw/alloy-react)            | composed | verified   | codemod, transform `tabs`                                                             |
 | Tag Toggle Group       | `TagToggleGroup` from `primitives`                   | none (nearest `RadioGroup`)         | none     | guess      | stays: Alloy has no counterpart                                                       |
 | Text Content Heading   | `TextContentHeading` from `primitives`               | `Header` (@bw/alloy-react)          | partial  | guess      | by hand: the map marks this as a guess                                                |
 | Text Content Title     | `TextContentTitle` from `primitives`                 | `Header` (@bw/alloy-react)          | partial  | guess      | by hand: the map marks this as a guess                                                |
@@ -144,7 +144,7 @@ Match: **same** (one component, same props apart from naming conventions), **ren
 | Section header         | `SectionHeader` from `compositions`                  | `CardHeader` (@bw/alloy-react)      | renamed  | poc        | codemod                                                                               |
 | Field                  | `ValueField` from `compositions`                     | `PropertyList` (@bw/alloy-react)    | composed | guess      | by hand: bw-sds is to take Alloy's shape here first; until its props line up, by hand |
 | Bulk action bar        | `BulkActionBar` from `compositions`                  | `PageToolbar` (@bw/alloy-react)     | partial  | guess      | by hand: the map marks this as a guess                                                |
-| Table footer           | `TableFooter` from `compositions`                    | `TablePagination` (@bw/alloy-react) | partial  | poc        | codemod                                                                               |
+| Table footer           | `TableFooter` from `compositions`                    | `TablePagination` (@bw/alloy-react) | partial  | poc        | codemod, transform `pagination`                                                       |
 | Status region          | `StatusRegion` from `compositions`                   | `Alert` (@bw/alloy-react)           | partial  | guess      | by hand: the map marks this as a guess                                                |
 | Drop zone              | `DropZone` from `compositions`                       | `FileUpload` (@bw/alloy-react)      | partial  | poc        | codemod                                                                               |
 | Stepper                | `Stepper` from `compositions`                        | `ProgressTracker` (@bw/alloy-react) | partial  | poc        | codemod                                                                               |
@@ -169,8 +169,8 @@ Match: **same** (one component, same props apart from naming conventions), **ren
 | Stats Card                              | `StatsCard` from `compositions`                                  | none (nearest `Card`)             | none     | verified   | stays: a marketing block, not part of the app                                         |
 | Review Card                             | `ReviewCard` from `compositions`                                 | none (nearest `Card`)             | none     | verified   | stays: a marketing block, not part of the app                                         |
 | Pricing Card                            | `PricingCard` from `compositions`                                | none (nearest `Card`)             | none     | verified   | stays: a marketing block, not part of the app                                         |
-| Card (Slot)                             | `Card` from `compositions`                                       | `Card` (@bw/alloy-react)          | partial  | verified   | codemod                                                                               |
-| Dialog                                  | `Dialog` from `primitives`                                       | `Modal` (@bw/alloy-react)         | composed | poc        | by hand: the structure differs and no transform is written for it                     |
+| Card (Slot)                             | `Card` from `compositions`                                       | `Card` (@bw/alloy-react)          | partial  | verified   | codemod, transform `card`                                                             |
+| Dialog                                  | `Dialog` from `primitives`                                       | `Modal` (@bw/alloy-react)         | composed | poc        | codemod, transform `dialog`                                                           |
 | Card Grid Icon                          | not built when the map was made (planned `CardGridIcon`)         | none (nearest `Card`)             | none     | verified   | stays: a marketing block, not part of the app                                         |
 | Card Grid Image                         | not built when the map was made (planned `CardGridImage`)        | none (nearest `Card`)             | none     | verified   | stays: a marketing block, not part of the app                                         |
 | Card Grid Content List                  | not built when the map was made (planned `CardGridContentList`)  | none (nearest `Card`)             | none     | verified   | stays: a marketing block, not part of the app                                         |
@@ -239,7 +239,7 @@ Match: **same** (one component, same props apart from naming conventions), **ren
 | `TextInput` from `primitives`                 | `TextInput` (@bw/alloy-react)     | partial  | guess      | by hand: the map marks this as a guess                            |
 | `Textarea` from `primitives`                  | `TextArea` (@bw/alloy-react)      | partial  | guess      | by hand: the map marks this as a guess                            |
 | `Select` from `primitives`                    | `Select` (@bw/alloy-react)        | partial  | guess      | by hand: the map marks this as a guess                            |
-| `SelectItem` from `primitives`                | none (nearest `Select`)           | composed | verified   | by hand: the structure differs and no transform is written for it |
+| `SelectItem` from `primitives`                | none (nearest `Select`)           | composed | verified   | codemod, transform `select-options`                               |
 | `Checkbox` from `primitives`                  | `Checkbox` (@bw/alloy-react)      | partial  | verified   | codemod                                                           |
 | `Radio` from `primitives`                     | `Radio` (@bw/alloy-react)         | same     | verified   | codemod                                                           |
 | `Switch` from `primitives`                    | `Switch` (@bw/alloy-react)        | partial  | verified   | codemod                                                           |
@@ -267,8 +267,8 @@ Match: **same** (one component, same props apart from naming conventions), **ren
 | `RangeCalendar` from `primitives`             | `Datepicker` (@bw/alloy-react)    | partial  | guess      | by hand: the map marks this as a guess                            |
 | `Icon` from `primitives`                      | `Icon` (@bw/alloy-react)          | partial  | verified   | codemod                                                           |
 | `Logo` from `primitives`                      | `Logo` (@bw/alloy-react)          | partial  | guess      | by hand: the map marks this as a guess                            |
-| `DialogModal` from `primitives`               | `Modal` (@bw/alloy-react)         | partial  | guess      | by hand: the map marks this as a guess                            |
-| `DialogTitle` from `primitives`               | `Modal` (@bw/alloy-react)         | composed | verified   | by hand: the structure differs and no transform is written for it |
+| `DialogModal` from `primitives`               | `Modal` (@bw/alloy-react)         | partial  | guess      | codemod, transform `dialog`                                       |
+| `DialogTitle` from `primitives`               | `Modal` (@bw/alloy-react)         | composed | verified   | codemod, transform `dialog`                                       |
 | `DialogBody` from `primitives`                | `ModalBody` (@bw/alloy-react)     | renamed  | verified   | codemod                                                           |
 | `DialogDescription` from `primitives`         | none (nearest `ModalBody`)        | none     | guess      | stays: Alloy has no counterpart                                   |
 | `DialogButton` from `primitives`              | `Button` (@bw/alloy-react)        | composed | guess      | by hand: the structure differs and no transform is written for it |
@@ -394,7 +394,7 @@ partial, guess; by hand: the map marks this as a guess. Bare textarea without a 
 partial, verified; codemod. Alloy's `SelectField` is the Formik-bound version of `Select`, not the counterpart of bw-sds `SelectField`. Alloy adds multiple, searchable, clearable, creatable and async.
 
 - `items` to `options`: renamed, verified; by hand (several props to one). Alloy takes an array of `{ value, label }`; bw-sds takes any iterable plus a render function.
-- `children` to `options`: renamed, verified; by hand (children to prop). bw-sds renders `SelectItem` children; Alloy has no item component.
+- `children` to `options`: renamed, verified; by hand (several props to one). bw-sds renders `SelectItem` children; Alloy has no item component.
 - `isDisabled` to `disabled`: renamed, verified; codemod. react-aria name in bw-sds.
 - `isInvalid` to `error`: renamed, verified; codemod. react-aria name in bw-sds.
 - `isRequired` to `required`: renamed, guess; codemod. react-aria name in bw-sds.
@@ -687,7 +687,7 @@ composed, poc; by hand: bw-sds is to take Alloy's shape here first; until its pr
 composed, guess; by hand: bw-sds is to take Alloy's shape here first; until its props line up, by hand. As Property field: one entry of `PropertyList` `items`.
 
 - `label` to `items`: renamed, guess; by hand (several props to one).
-- `children` to `items`: renamed, guess; by hand (children to prop).
+- `children` to `items`: renamed, guess; by hand (several props to one).
 
 ### `AccountPath` to `Breadcrumb`
 
@@ -741,7 +741,7 @@ renamed, verified; codemod.
 
 ### `Tabs` to `Tabs`
 
-composed, verified; by hand: the structure differs and no transform is written for it. Alloy splits it: `TabsProvider` holds the selected tab, `Tabs` is the tab row, `TabsContent` holds `TabsPane`s.
+composed, verified; codemod, transform `tabs`. Alloy splits it: `TabsProvider` holds the selected tab, `Tabs` is the tab row, `TabsContent` holds `TabsPane`s.
 
 - `isDisabled` to `disabled`: renamed, guess; codemod. react-aria name in bw-sds.
 - `onSelectionChange` to `TabsItem.onClick`: different shape, guess; by hand (different shape). Alloy has no change callback on the group.
@@ -764,7 +764,7 @@ renamed, verified; codemod. Inside `TabsContent`.
 composed, guess; by hand: the structure differs and no transform is written for it. Alloy's navigation is driven by data: one entry of `MainNav` `items`, not a component. The selected item comes from the route.
 
 - `onPress` to `onClick`: renamed, guess; codemod. react-aria name in bw-sds.
-- `children` to `items`: renamed, guess; by hand (children to prop).
+- `children` to `items`: renamed, guess; by hand (several props to one).
 - `href` to `items`: renamed, guess; by hand (several props to one).
 - `icon` to `items`: renamed, guess; by hand (several props to one).
 - Only in bw-sds, by hand: `isSelected`, `size`, `direction`.
@@ -774,7 +774,7 @@ composed, guess; by hand: the structure differs and no transform is written for 
 composed, guess; by hand: the structure differs and no transform is written for it. One entry of `SubNav` `items`. A row of pills can also be `Tabs`.
 
 - `onPress` to `onClick`: renamed, guess; codemod. react-aria name in bw-sds.
-- `children` to `items`: renamed, guess; by hand (children to prop).
+- `children` to `items`: renamed, guess; by hand (several props to one).
 - `href` to `items`: renamed, guess; by hand (several props to one).
 - Only in bw-sds, by hand: `isSelected`.
 
@@ -819,36 +819,36 @@ composed, verified; by hand: the structure differs and no transform is written f
 
 ### `Pagination` to `TablePagination`
 
-composed, poc; by hand: the structure differs and no transform is written for it. Alloy has one pagination component driven by numbers: `TablePagination` (totalRows, rowsPerPage, currentPage, onPageChange). The parts are not components.
+composed, poc; codemod, transform `pagination`. Alloy has one pagination component driven by numbers: `TablePagination` (totalRows, rowsPerPage, currentPage, onPageChange). The parts are not components.
 
 ### `PaginationList` to `TablePagination`
 
-composed, verified; by hand: the structure differs and no transform is written for it. Alloy has one pagination component driven by numbers: `TablePagination` (totalRows, rowsPerPage, currentPage, onPageChange). The parts are not components.
+composed, verified; codemod, transform `pagination`. Alloy has one pagination component driven by numbers: `TablePagination` (totalRows, rowsPerPage, currentPage, onPageChange). The parts are not components.
 
 - Only in bw-sds, by hand: `children`.
 
 ### `PaginationPage` to `TablePagination`
 
-composed, verified; by hand: the structure differs and no transform is written for it. Alloy has one pagination component driven by numbers: `TablePagination` (totalRows, rowsPerPage, currentPage, onPageChange). The parts are not components.
+composed, verified; codemod, transform `pagination`. Alloy has one pagination component driven by numbers: `TablePagination` (totalRows, rowsPerPage, currentPage, onPageChange). The parts are not components.
 
 - `current` to `currentPage`: renamed, verified; by hand (needs a person). a page number on the parent.
 - Only in bw-sds, by hand: `href`, `children`.
 
 ### `PaginationNext` to `TablePagination`
 
-composed, verified; by hand: the structure differs and no transform is written for it. Alloy has one pagination component driven by numbers: `TablePagination` (totalRows, rowsPerPage, currentPage, onPageChange). The parts are not components.
+composed, verified; codemod, transform `pagination`. Alloy has one pagination component driven by numbers: `TablePagination` (totalRows, rowsPerPage, currentPage, onPageChange). The parts are not components.
 
 - Only in bw-sds, by hand: `href`, `children`.
 
 ### `PaginationPrevious` to `TablePagination`
 
-composed, verified; by hand: the structure differs and no transform is written for it. Alloy has one pagination component driven by numbers: `TablePagination` (totalRows, rowsPerPage, currentPage, onPageChange). The parts are not components.
+composed, verified; codemod, transform `pagination`. Alloy has one pagination component driven by numbers: `TablePagination` (totalRows, rowsPerPage, currentPage, onPageChange). The parts are not components.
 
 - Only in bw-sds, by hand: `href`, `children`.
 
 ### `PaginationGap` to `TablePagination`
 
-composed, verified; by hand: the structure differs and no transform is written for it. Alloy has one pagination component driven by numbers: `TablePagination` (totalRows, rowsPerPage, currentPage, onPageChange). The parts are not components.
+composed, verified; codemod, transform `pagination`. Alloy has one pagination component driven by numbers: `TablePagination` (totalRows, rowsPerPage, currentPage, onPageChange). The parts are not components.
 
 ### `Calendar` to `Datepicker`
 
@@ -902,7 +902,7 @@ partial, verified; codemod. Alloy: `alwaysOpen`, `active`, `initialActive`, `onC
 
 ### `Card` to `Card`
 
-partial, verified; codemod. Alloy cards are built from `Card`, `CardHeader`, `CardBody`, `CardFooter`; `variant` there means suitcase, pocket, side-panel or plain. A pressable tile is `ButtonTile`.
+partial, verified; codemod, transform `card`. Alloy cards are built from `Card`, `CardHeader`, `CardBody`, `CardFooter`; `variant` there means suitcase, pocket, side-panel or plain. A pressable tile is `ButtonTile`.
 
 - `direction` to `CardBody.flexDirection`: different shape, verified; by hand (different shape). Values: `horizontal` to `row`, `vertical` to `column`.
 - `variant` to `background+borderColor`: different shape, guess; by hand (different shape). Values: `default` to (default), `brand` to `background="primary"`, `stroke` to `borderColor`. guess.
@@ -911,13 +911,13 @@ partial, verified; codemod. Alloy cards are built from `Card`, `CardHeader`, `Ca
 
 ### `Dialog` to `Modal`
 
-composed, poc; by hand: the structure differs and no transform is written for it. Alloy: `Modal` (modalHeading, size, toggle) with `ModalBody` and `ModalFooter`; a panel from the side is `Drawer` (heading, size, actionsChildren).
+composed, poc; codemod, transform `dialog`. Alloy: `Modal` (modalHeading, size, toggle) with `ModalBody` and `ModalFooter`; a panel from the side is `Drawer` (heading, size, actionsChildren).
 
 - `type` to `(component)`: different shape, poc; by hand (different shape). Values: `card` to `Modal`, `sheet` to `Drawer`. sheet to Drawer is a guess.
 
 ### `DialogModal` to `Modal`
 
-partial, guess; by hand: the map marks this as a guess. The overlay and open state.
+partial, guess; codemod, transform `dialog`. The overlay and open state.
 
 - `isOpen` to `open`: renamed, guess; by hand (guess).
 - `onOpenChange` to `toggle`: renamed, guess; by hand (guess).
@@ -926,7 +926,7 @@ partial, guess; by hand: the map marks this as a guess. The overlay and open sta
 
 ### `DialogTitle` to `Modal`
 
-composed, verified; by hand: the structure differs and no transform is written for it. A prop of `Modal`, or `ModalHeader` `title`.
+composed, verified; codemod, transform `dialog`. A prop of `Modal`, or `ModalHeader` `title`.
 
 - `children` to `modalHeading`: renamed, verified; by hand (children to prop). a string.
 - Only in bw-sds, by hand: `lineClamp`.
@@ -985,7 +985,7 @@ partial, guess; by hand: the map marks this as a guess. Alloy has no bulk action
 
 ### `TableFooter` to `TablePagination`
 
-partial, poc; codemod. Goes in `Table` `footer`.
+partial, poc; codemod, transform `pagination`. Goes in `Table` `footer`.
 
 - `range` to `totalRows+rowsPerPage+currentPage`: different shape, poc; by hand (different shape). Alloy works the range text out itself.
 - Only in Alloy: 6 props; required: `onPageChange`.
@@ -1028,8 +1028,8 @@ partial, poc; codemod. bw-sds took the prop names of the POC's `TemplateTaskFlow
 
 partial, guess; by hand: the map marks this as a guess. The sticky bar of buttons at the foot of a page: `PageFooter` (`sticky`, `align`), passed to `Page` `footerChildren`. In the POC's task flow the bar is the internal `TaskActionBar`, built on `PageToolbar`.
 
-- `start` to `children`: renamed, guess; by hand (prop to children). `PageFooter` has one run of children and an `align`, not two sides.
-- `end` to `children`: renamed, guess; by hand (prop to children). as `start`.
+- `start` to `children`: renamed, guess; by hand (several props to one). `PageFooter` has one run of children and an `align`, not two sides.
+- `end` to `children`: renamed, guess; by hand (several props to one). as `start`.
 - Only in Alloy: 3 props.
 
 ### `DropZone` to `FileUpload`
@@ -1117,7 +1117,7 @@ partial, decided; codemod. In Alloy a filter is an ordinary field placed inside 
 - `onSelectionChange` to `onChange`: renamed, guess; by hand (guess).
 - `selectedKey` to `value`: renamed, guess; by hand (guess).
 - `items` to `options`: renamed, decided; by hand (several props to one).
-- `children` to `options`: renamed, decided; by hand (children to prop).
+- `children` to `options`: renamed, decided; by hand (several props to one).
 - Only in Alloy: 20 props.
 
 ### `FieldGroup` to `Row`
