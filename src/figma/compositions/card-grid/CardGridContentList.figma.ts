@@ -1,30 +1,19 @@
 // url=<FIGMA_SECTIONS_CARD_GRID_CONTENT_LIST>
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/compositions/Sections/CardGrids.tsx
+// component=CardGridContentList
+// Not mapped: "Cards": slot content is read through the Card instances inside it
+// Not mapped: "Platform": desktop or mobile frame of the same section; CardGridContentList follows the viewport
 
 import figma from "figma"
 
-const gap = figma.selectedInstance.getEnum("Platform", {
-  Desktop: "1200",
-  Mobile: "600",
-})
-const padding = figma.selectedInstance.getEnum("Platform", {
-  Desktop: "1200",
-  Mobile: "600",
-})
-const top = figma.properties.children(["Text Content Heading"])
+const heading = figma.properties.children(["Text Content Heading"])
 const cards = figma.properties.children(["Card"])
 
 export default {
-  id: "Section",
-  imports: ['import { Flex, FlexItem, Section } from "layout";'],
-  example: figma.code`<Section padding="${padding}">
-      <Flex container gap="1200" direction="column" alignSecondary="stretch">
-        ${top}
-        <FlexItem>
-          <Flex wrap direction="column" gap="${gap}">
-            ${cards}
-          </Flex>
-        </FlexItem>
-      </Flex>
-    </Section>`,
+  id: "CardGridContentList",
+  imports: ['import { CardGridContentList } from "compositions";'],
+  example: figma.code`<CardGridContentList heading={${heading}}>
+      ${cards}
+    </CardGridContentList>`,
   metadata: { nestable: true },
 }

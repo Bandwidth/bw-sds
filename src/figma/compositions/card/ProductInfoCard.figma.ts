@@ -1,6 +1,8 @@
 // url=<FIGMA_CARDS_PRODUCT_INFO_CARD>
-// source=https://github.com/figma/sds/blob/main/src/ui/compositions/Cards/Cards.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/compositions/Cards/Cards.tsx
 // component=ProductInfoCard
+// Not mapped: "Show Description": hides the description line; ProductInfoCard requires description, so the snippet always passes it
+// Not mapped: "Body": content slot; the snippet reads the nested Text, Text Strong and Text Small instances (findInstance) instead of getSlot
 
 import figma from "figma";
 

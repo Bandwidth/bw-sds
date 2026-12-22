@@ -1,6 +1,7 @@
 // url=<FIGMA_CALENDAR_MONTH_FIELD>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Calendar/Calendar.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Calendar/Calendar.tsx
 // component=CalendarMonthField
+// Not mapped: "Open": shows the month list open for illustration; opening is interaction in code
 
 import figma from "figma";
 

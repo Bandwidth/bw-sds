@@ -1,6 +1,7 @@
 // url=<FIGMA_CARDS_PRICING_CARD>
-// source=https://github.com/figma/sds/blob/main/src/ui/compositions/Cards/Cards.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/compositions/Cards/Cards.tsx
 // component=PricingCard
+// Not mapped: "Device": desktop or mobile layout; in code that is PricingCard size, which the snippet takes from the nested Text Price
 
 import figma from "figma"
 

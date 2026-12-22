@@ -1,50 +1,35 @@
 // url=<FIGMA_SECTIONS_PAGE_PRODUCT_RESULTS>
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/compositions/Sections/Pages.tsx
+// component=PageProductResults
+// Not mapped: "Slot": slot content is read through the filter instances inside it
+// Not mapped: "Card Grid": slot content is read through the Product Info Card instances inside it
+// Not mapped: "Platform": desktop or mobile frame of the same section; PageProductResults follows the viewport
 
 import figma from "figma"
 
-const controls = figma.properties.children(["Search", "Tag Toggle Group"])
-const cards = figma.properties.children(["Product Info Card"])
-const padding = figma.selectedInstance.getEnum("Platform", {
-  Desktop: "1600",
-  Mobile: "600",
-})
-const gap = figma.selectedInstance.getEnum("Platform", {
-  Desktop: "1200",
-  Mobile: "600",
-})
-const majorSize = figma.selectedInstance.getEnum("Platform", {
-  Desktop: "major",
-  Mobile: "full",
-})
-const aside = figma.properties.children([
+const filterMenu = figma.properties.children([
   "Text",
   "Tag",
   "Checkbox Group",
   "Slider Field",
 ])
+const search = figma.properties.children(["Search"])
+const tags = figma.properties.children(["Tag Toggle Group"])
+const cards = figma.properties.children(["Product Info Card"])
 
 export default {
-  id: "Section",
-  imports: [
-    'import { Card } from "compositions";',
-    'import { Flex, FlexItem, Section } from "layout";',
-  ],
-  example: figma.code`<Section padding="${padding}">
-      <Flex container wrap type="quarter" gap="${gap}">
-        <FlexItem size="minor">
-          <Card variant="stroke">${aside}</Card>
-        </FlexItem>
-        <FlexItem size="${majorSize}">
-          <Flex direction="column" gap="${gap}" alignSecondary="stretch">
-            <Flex type="auto" alignPrimary="space-between" wrap gap="600">
-              ${controls}
-            </Flex>
-            <Flex type="third" wrap gap="600">
-              ${cards}
-            </Flex>
-          </Flex>
-        </FlexItem>
-      </Flex>
-    </Section>`,
+  id: "PageProductResults",
+  imports: ['import { PageProductResults } from "compositions";'],
+  example: figma.code`<PageProductResults
+      filterMenu={
+        <>
+          ${filterMenu}
+        </>
+      }
+      search={${search}}
+      tags={${tags}}
+    >
+      ${cards}
+    </PageProductResults>`,
   metadata: { nestable: true },
 }
