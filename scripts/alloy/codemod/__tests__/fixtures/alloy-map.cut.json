@@ -1,14 +1,14 @@
 {
   "meta": {
-    "about": "A cut of src/alloy/alloy-map.json for the codemod tests: 56 exports, 6 icons and the traps that name them, copied unchanged from the map of 2026-12-22T17:03Z. Written by scripts/alloy/codemod/__tests__/cut-map.mjs; do not edit it.",
+    "about": "A cut of src/alloy/alloy-map.json for the codemod tests: 56 exports, 6 icons and the traps that name them, copied unchanged from the map of 2026-12-22T18:02Z. Written by scripts/alloy/codemod/__tests__/cut-map.mjs; do not edit it.",
     "source": {
       "file": "alignment-alloy-map.json",
-      "generated": "2026-12-22T17:03Z",
+      "generated": "2026-12-22T18:02Z",
       "author": "research.alignment",
       "bwsds": {
         "repo": "Bandwidth/bw-sds",
         "ref": "feature/lighthouse-coverage",
-        "commit": "e5acd14"
+        "commit": "b0c37d6"
       },
       "alloy": {
         "repo": "alloy",
@@ -19,7 +19,7 @@
       },
       "icons": {
         "file": "alignment-alloy-icons.json",
-        "generated": "2026-12-22T16:55Z",
+        "generated": "2026-12-22T18:02Z",
         "alloy_commit": "fa21b1ff"
       },
       "text": {
@@ -83,10 +83,9 @@
           "bwsds": "isDisabled",
           "alloy": "disabled",
           "status": "renamed",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "rename",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "bwsds_values": [
             "false",
             "true"
@@ -95,7 +94,7 @@
             {
               "component": "Button",
               "prop": "disabled",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -122,18 +121,23 @@
           "bwsds": "onPress",
           "alloy": "onClick",
           "status": "renamed",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "rename",
+          "codemod_reason": "handler: the event object differs: safe only where the handler ignores its argument",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Button",
               "prop": "onClick",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
+          "handler_argument": {
+            "bwsds": "PressEvent",
+            "alloy": "not read",
+            "verdict": "the event object differs: safe only where the handler ignores its argument"
+          },
           "note": "react-aria name in bw-sds"
         },
         {
@@ -158,10 +162,9 @@
           "bwsds": "type",
           "alloy": "type",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": false,
-          "confidence": "guess",
+          "confidence": "verified",
           "bwsds_values": [
             "button",
             "submit",
@@ -171,7 +174,7 @@
             {
               "component": "Button",
               "prop": "type",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": false,
@@ -263,16 +266,21 @@
         },
         {
           "bwsds": "aria-expanded",
-          "alloy": null,
-          "status": "bwsds only",
-          "codemod": "by hand",
-          "codemod_reason": "a DOM attribute; whether Alloy's component passes it through was not read",
+          "alloy": "aria-expanded",
+          "status": "same",
+          "codemod": "keep",
           "auto": true,
           "confidence": "verified",
+          "alloy_parts": [
+            {
+              "component": "Button",
+              "prop": "aria-expanded",
+              "check": "passed"
+            }
+          ],
           "inherited": true,
           "used_in_bwsds": 1,
-          "dom_attribute": true,
-          "note": "inherited prop that bw-sds code passes; not a declared prop of Alloy's component. A DOM attribute: whether Alloy's component passes it on to its element was not read"
+          "note": "inherited prop that bw-sds code passes"
         },
         {
           "bwsds": "aria-haspopup",
@@ -291,15 +299,14 @@
           "bwsds": "className",
           "alloy": "className",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Button",
               "prop": "className",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -379,10 +386,9 @@
           "bwsds": "isDisabled",
           "alloy": "disabled",
           "status": "renamed",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "rename",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "bwsds_values": [
             "false",
             "true"
@@ -391,7 +397,7 @@
             {
               "component": "Button",
               "prop": "disabled",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -418,18 +424,23 @@
           "bwsds": "onPress",
           "alloy": "onClick",
           "status": "renamed",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "rename",
+          "codemod_reason": "handler: the event object differs: safe only where the handler ignores its argument",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Button",
               "prop": "onClick",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
+          "handler_argument": {
+            "bwsds": "PressEvent",
+            "alloy": "not read",
+            "verdict": "the event object differs: safe only where the handler ignores its argument"
+          },
           "note": "react-aria name in bw-sds"
         },
         {
@@ -447,10 +458,9 @@
           "bwsds": "type",
           "alloy": "type",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "bwsds_values": [
             "button",
             "submit",
@@ -460,7 +470,7 @@
             {
               "component": "Button",
               "prop": "type",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": false,
@@ -532,15 +542,14 @@
           "bwsds": "className",
           "alloy": "className",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Button",
               "prop": "className",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -611,10 +620,9 @@
           "bwsds": "isDisabled",
           "alloy": "disabled",
           "status": "renamed",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "rename",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "bwsds_values": [
             "false",
             "true"
@@ -623,7 +631,7 @@
             {
               "component": "Button",
               "prop": "disabled",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -633,18 +641,23 @@
           "bwsds": "onPress",
           "alloy": "onClick",
           "status": "renamed",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "rename",
+          "codemod_reason": "handler: the event object differs: safe only where the handler ignores its argument",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Button",
               "prop": "onClick",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
+          "handler_argument": {
+            "bwsds": "PressEvent",
+            "alloy": "not read",
+            "verdict": "the event object differs: safe only where the handler ignores its argument"
+          },
           "note": "react-aria name in bw-sds"
         },
         {
@@ -662,10 +675,9 @@
           "bwsds": "type",
           "alloy": "type",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "bwsds_values": [
             "button",
             "submit",
@@ -675,7 +687,7 @@
             {
               "component": "Button",
               "prop": "type",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": false,
@@ -771,43 +783,52 @@
         },
         {
           "bwsds": "aria-controls",
-          "alloy": null,
-          "status": "bwsds only",
-          "codemod": "by hand",
-          "codemod_reason": "a DOM attribute; whether Alloy's component passes it through was not read",
+          "alloy": "aria-controls",
+          "status": "same",
+          "codemod": "keep",
           "auto": true,
           "confidence": "verified",
+          "alloy_parts": [
+            {
+              "component": "Button",
+              "prop": "aria-controls",
+              "check": "passed"
+            }
+          ],
           "inherited": true,
           "used_in_bwsds": 2,
-          "dom_attribute": true,
-          "note": "inherited prop that bw-sds code passes; not a declared prop of Alloy's component. A DOM attribute: whether Alloy's component passes it on to its element was not read"
+          "note": "inherited prop that bw-sds code passes"
         },
         {
           "bwsds": "aria-expanded",
-          "alloy": null,
-          "status": "bwsds only",
-          "codemod": "by hand",
-          "codemod_reason": "a DOM attribute; whether Alloy's component passes it through was not read",
+          "alloy": "aria-expanded",
+          "status": "same",
+          "codemod": "keep",
           "auto": true,
           "confidence": "verified",
+          "alloy_parts": [
+            {
+              "component": "Button",
+              "prop": "aria-expanded",
+              "check": "passed"
+            }
+          ],
           "inherited": true,
           "used_in_bwsds": 2,
-          "dom_attribute": true,
-          "note": "inherited prop that bw-sds code passes; not a declared prop of Alloy's component. A DOM attribute: whether Alloy's component passes it on to its element was not read"
+          "note": "inherited prop that bw-sds code passes"
         },
         {
           "bwsds": "className",
           "alloy": "className",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Button",
               "prop": "className",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -935,15 +956,14 @@
           "bwsds": "label",
           "alloy": "label",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": false,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "TextInput",
               "prop": "label",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": false,
@@ -970,15 +990,14 @@
           "bwsds": "placeholder",
           "alloy": "placeholder",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": false,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "TextInput",
               "prop": "placeholder",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": false,
@@ -1030,10 +1049,9 @@
           "bwsds": "isDisabled",
           "alloy": "disabled",
           "status": "renamed",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "rename",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "bwsds_values": [
             "false",
             "true"
@@ -1042,7 +1060,7 @@
             {
               "component": "TextInput",
               "prop": "disabled",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -1052,15 +1070,14 @@
           "bwsds": "defaultValue",
           "alloy": "defaultValue",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": false,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "TextInput",
               "prop": "defaultValue",
-              "check": "not found"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -1070,15 +1087,14 @@
           "bwsds": "id",
           "alloy": "id",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": false,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "TextInput",
               "prop": "id",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -1088,15 +1104,14 @@
           "bwsds": "aria-label",
           "alloy": "aria-label",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "TextInput",
               "prop": "aria-label",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -1117,21 +1132,25 @@
             }
           ],
           "inherited": true,
+          "handler_argument": {
+            "bwsds": "string",
+            "alloy": "string | number | undefined",
+            "verdict": "same kind of value"
+          },
           "note": "both pass the value, not the event"
         },
         {
           "bwsds": "type",
           "alloy": "type",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": false,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "TextInput",
               "prop": "type",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -1141,15 +1160,14 @@
           "bwsds": "name",
           "alloy": "name",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": false,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "TextInput",
               "prop": "name",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -1159,15 +1177,14 @@
           "bwsds": "value",
           "alloy": "value",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": false,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "TextInput",
               "prop": "value",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -1177,10 +1194,9 @@
           "bwsds": "isRequired",
           "alloy": "required",
           "status": "renamed",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "rename",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "bwsds_values": [
             "false",
             "true"
@@ -1189,7 +1205,7 @@
             {
               "component": "TextInput",
               "prop": "required",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -1283,6 +1299,23 @@
           "note": ""
         },
         {
+          "bwsds": "aria-label",
+          "alloy": "aria-label",
+          "status": "same",
+          "codemod": "keep",
+          "auto": true,
+          "confidence": "verified",
+          "alloy_parts": [
+            {
+              "component": "Checkbox",
+              "prop": "aria-label",
+              "check": "passed"
+            }
+          ],
+          "inherited": true,
+          "note": ""
+        },
+        {
           "bwsds": "onChange",
           "alloy": "onChange",
           "status": "different shape",
@@ -1294,7 +1327,7 @@
             {
               "component": "Checkbox",
               "prop": "onChange",
-              "check": "not found"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -1305,6 +1338,7 @@
           "alloy": "onClick",
           "status": "renamed",
           "codemod": "rename",
+          "codemod_reason": "handler: the event object differs: safe only where the handler ignores its argument",
           "auto": true,
           "confidence": "verified",
           "alloy_parts": [
@@ -1315,21 +1349,25 @@
             }
           ],
           "inherited": true,
+          "handler_argument": {
+            "bwsds": "PressEvent",
+            "alloy": "MouseEventHandler",
+            "verdict": "the event object differs: safe only where the handler ignores its argument"
+          },
           "note": "react-aria name in bw-sds"
         },
         {
           "bwsds": "name",
           "alloy": "name",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": false,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Checkbox",
               "prop": "name",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -1454,10 +1492,9 @@
           "bwsds": "isSelected",
           "alloy": "checked",
           "status": "renamed",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "rename",
           "auto": false,
-          "confidence": "guess",
+          "confidence": "verified",
           "bwsds_values": [
             "false",
             "true"
@@ -1466,7 +1503,7 @@
             {
               "component": "Checkbox",
               "prop": "checked",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -1476,15 +1513,14 @@
           "bwsds": "label",
           "alloy": "label",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": false,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Checkbox",
               "prop": "label",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": false,
@@ -1534,19 +1570,6 @@
           ],
           "inherited": false,
           "note": "react-aria name in bw-sds"
-        },
-        {
-          "bwsds": "aria-label",
-          "alloy": null,
-          "status": "bwsds only",
-          "codemod": "by hand",
-          "codemod_reason": "a DOM attribute; whether Alloy's component passes it through was not read",
-          "auto": true,
-          "confidence": "verified",
-          "inherited": true,
-          "used_in_bwsds": 1,
-          "dom_attribute": true,
-          "note": "inherited prop that bw-sds code passes; not a declared prop of Alloy's component. A DOM attribute: whether Alloy's component passes it on to its element was not read"
         }
       ],
       "alloy_only": {
@@ -1781,6 +1804,11 @@
             }
           ],
           "inherited": true,
+          "handler_argument": {
+            "bwsds": "string",
+            "alloy": "any",
+            "verdict": "same kind of value"
+          },
           "note": ""
         },
         {
@@ -2095,15 +2123,14 @@
           "bwsds": "className",
           "alloy": "className",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Tag",
               "prop": "className",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -2162,7 +2189,8 @@
           "bwsds": "code",
           "alloy": "flag",
           "status": "renamed",
-          "codemod": "rename",
+          "codemod": "by hand",
+          "codemod_reason": "more than a rename: Alloy wants the lower-case two-letter code",
           "auto": false,
           "confidence": "verified",
           "alloy_values": [
@@ -2442,6 +2470,7 @@
             }
           ],
           "inherited": false,
+          "more_than_a_rename": true,
           "note": "Alloy wants the lower-case two-letter code"
         },
         {
@@ -2524,6 +2553,7 @@
             }
           ],
           "inherited": false,
+          "codemod_for_listed_values": "rename and map values",
           "note": ""
         },
         {
@@ -2612,15 +2642,14 @@
           "bwsds": "className",
           "alloy": "className",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Typography",
               "prop": "className",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -2708,15 +2737,14 @@
           "bwsds": "className",
           "alloy": "className",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Typography",
               "prop": "className",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -2831,15 +2859,14 @@
           "bwsds": "className",
           "alloy": "className",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Typography",
               "prop": "className",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -2881,7 +2908,8 @@
       "confidence": "verified",
       "origin": "figma/sds kit",
       "switch": "codemod from this map",
-      "codemod": "apply lines",
+      "codemod": "by hand",
+      "codemod_reason": "text style switched by hand (see `text`)",
       "alloy_fixed_props": {
         "variant": "body"
       },
@@ -2946,15 +2974,14 @@
           "bwsds": "className",
           "alloy": "className",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Typography",
               "prop": "className",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -2975,16 +3002,21 @@
         },
         {
           "bwsds": "id",
-          "alloy": null,
-          "status": "bwsds only",
-          "codemod": "by hand",
-          "codemod_reason": "a DOM attribute; whether Alloy's component passes it through was not read",
+          "alloy": "id",
+          "status": "same",
+          "codemod": "keep",
           "auto": true,
           "confidence": "verified",
+          "alloy_parts": [
+            {
+              "component": "Typography",
+              "prop": "id",
+              "check": "passed"
+            }
+          ],
           "inherited": true,
           "used_in_bwsds": 1,
-          "dom_attribute": true,
-          "note": "inherited prop that bw-sds code passes; not a declared prop of Alloy's component. A DOM attribute: whether Alloy's component passes it on to its element was not read"
+          "note": "inherited prop that bw-sds code passes"
         }
       ],
       "alloy_only": {
@@ -3152,6 +3184,23 @@
           "note": "react-aria name in bw-sds"
         },
         {
+          "bwsds": "aria-label",
+          "alloy": "aria-label",
+          "status": "same",
+          "codemod": "keep",
+          "auto": true,
+          "confidence": "verified",
+          "alloy_parts": [
+            {
+              "component": "Tabs",
+              "prop": "aria-label",
+              "check": "passed"
+            }
+          ],
+          "inherited": true,
+          "note": ""
+        },
+        {
           "bwsds": "onSelectionChange",
           "alloy": "TabsItem.onClick",
           "status": "different shape",
@@ -3272,6 +3321,23 @@
       "note": "The tab row.",
       "props": [
         {
+          "bwsds": "aria-label",
+          "alloy": "aria-label",
+          "status": "same",
+          "codemod": "keep",
+          "auto": true,
+          "confidence": "verified",
+          "alloy_parts": [
+            {
+              "component": "Tabs",
+              "prop": "aria-label",
+              "check": "passed"
+            }
+          ],
+          "inherited": true,
+          "note": ""
+        },
+        {
           "bwsds": "children",
           "alloy": "children",
           "status": "same",
@@ -3288,19 +3354,6 @@
           ],
           "inherited": true,
           "note": ""
-        },
-        {
-          "bwsds": "aria-label",
-          "alloy": null,
-          "status": "bwsds only",
-          "codemod": "by hand",
-          "codemod_reason": "a DOM attribute; whether Alloy's component passes it through was not read",
-          "auto": true,
-          "confidence": "verified",
-          "inherited": true,
-          "used_in_bwsds": 6,
-          "dom_attribute": true,
-          "note": "inherited prop that bw-sds code passes; not a declared prop of Alloy's component. A DOM attribute: whether Alloy's component passes it on to its element was not read"
         }
       ],
       "alloy_only": {
@@ -3427,6 +3480,7 @@
           "alloy": "onClick",
           "status": "renamed",
           "codemod": "rename",
+          "codemod_reason": "handler: the event object differs: safe only where the handler ignores its argument",
           "auto": true,
           "confidence": "verified",
           "alloy_parts": [
@@ -3437,6 +3491,11 @@
             }
           ],
           "inherited": true,
+          "handler_argument": {
+            "bwsds": "PressEvent",
+            "alloy": "MouseEventHandler",
+            "verdict": "the event object differs: safe only where the handler ignores its argument"
+          },
           "note": "react-aria name in bw-sds"
         },
         {
@@ -3607,7 +3666,7 @@
             {
               "component": "Modal",
               "prop": "open",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -3726,15 +3785,15 @@
           "codemod_reason": "the value changes shape",
           "auto": false,
           "confidence": "poc",
-          "values": {
-            "card": "Modal",
-            "sheet": "Drawer"
-          },
           "bwsds_values": [
             "sheet",
             "card"
           ],
           "inherited": false,
+          "alloy_component_by_value": {
+            "card": "Modal",
+            "sheet": "Drawer"
+          },
           "note": "sheet to Drawer is a guess"
         },
         {
@@ -4037,15 +4096,14 @@
           "bwsds": "defaultValue",
           "alloy": "defaultValue",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": false,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Select",
               "prop": "defaultValue",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -4073,15 +4131,14 @@
           "bwsds": "aria-label",
           "alloy": "aria-label",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Select",
               "prop": "aria-label",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -4099,25 +4156,29 @@
             {
               "component": "Select",
               "prop": "onChange",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
+          "handler_argument": {
+            "bwsds": "Key | null",
+            "alloy": "the option's value, or the list of values with `multiple` (componentsForms/Select/Select.tsx)",
+            "verdict": "read in Alloy's source"
+          },
           "note": ""
         },
         {
           "bwsds": "name",
           "alloy": "name",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": false,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Select",
               "prop": "name",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -4127,15 +4188,14 @@
           "bwsds": "value",
           "alloy": "value",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": false,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Select",
               "prop": "value",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -4170,10 +4230,9 @@
           "bwsds": "isRequired",
           "alloy": "required",
           "status": "renamed",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "rename",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "bwsds_values": [
             "false",
             "true"
@@ -4182,7 +4241,7 @@
             {
               "component": "Select",
               "prop": "required",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -4259,25 +4318,29 @@
             {
               "component": "Select",
               "prop": "onChange",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
+          "handler_argument": {
+            "bwsds": "Key | null",
+            "alloy": "the option's value, or the list of values with `multiple` (componentsForms/Select/Select.tsx)",
+            "verdict": "read in Alloy's source"
+          },
           "note": ""
         },
         {
           "bwsds": "selectedKey",
           "alloy": "value",
           "status": "renamed",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "rename",
           "auto": false,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Select",
               "prop": "value",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -4350,15 +4413,14 @@
           "bwsds": "className",
           "alloy": "className",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Select",
               "prop": "className",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -4410,7 +4472,7 @@
           "auto": true,
           "confidence": "verified",
           "inherited": true,
-          "used_in_bwsds": 22,
+          "used_in_bwsds": 28,
           "dom_attribute": true,
           "note": "inherited prop that bw-sds code passes; not a declared prop of Alloy's component. A DOM attribute: whether Alloy's component passes it on to its element was not read"
         },
@@ -4893,6 +4955,11 @@
             }
           ],
           "inherited": false,
+          "handler_argument": {
+            "bwsds": "number",
+            "alloy": "number",
+            "verdict": "same kind of value"
+          },
           "note": ""
         },
         {
@@ -4960,7 +5027,8 @@
           "bwsds": "onSelectionChange",
           "alloy": "onCheckboxChange",
           "status": "renamed",
-          "codemod": "rename",
+          "codemod": "by hand",
+          "codemod_reason": "more than a rename: also set `selectableRows`; the handler receives something else (a set of keys in bw-sds)",
           "auto": false,
           "confidence": "poc",
           "alloy_parts": [
@@ -4971,7 +5039,14 @@
             }
           ],
           "inherited": true,
-          "note": "with `selectableRows`"
+          "handler_argument": {
+            "bwsds": "Selection",
+            "alloy": "any[]",
+            "verdict": "what Alloy's handler receives was not read or is another type",
+            "by_hand": true
+          },
+          "more_than_a_rename": true,
+          "note": "also set `selectableRows`; the handler receives something else (a set of keys in bw-sds)"
         },
         {
           "bwsds": "aria-label",
@@ -5240,14 +5315,13 @@
           "bwsds": "id",
           "alloy": null,
           "status": "bwsds only",
-          "codemod": "by hand",
-          "codemod_reason": "a DOM attribute; whether Alloy's component passes it through was not read",
+          "codemod": "no target",
+          "codemod_reason": "Alloy's component has nothing for it",
           "auto": true,
           "confidence": "verified",
           "inherited": true,
           "used_in_bwsds": 1,
-          "dom_attribute": true,
-          "note": "inherited prop that bw-sds code passes; not a declared prop of Alloy's component. A DOM attribute: whether Alloy's component passes it on to its element was not read"
+          "note": "inherited prop that bw-sds code passes; not a declared prop of Alloy's component. Here `id` is the column key that cells and sorting refer to, not a DOM attribute; Alloy's `TableSortCell` has no key, the caller keeps track of the sorted column itself (`sortActive`, `onSort`)"
         },
         {
           "bwsds": "isRowHeader",
@@ -5399,7 +5473,8 @@
           "bwsds": "isDisabled",
           "alloy": "selectDisabled",
           "status": "renamed",
-          "codemod": "rename",
+          "codemod": "by hand",
+          "codemod_reason": "more than a rename: only stops selection; the row is not disabled otherwise",
           "auto": false,
           "confidence": "poc",
           "bwsds_values": [
@@ -5418,7 +5493,8 @@
             }
           ],
           "inherited": true,
-          "note": "only stops selection"
+          "more_than_a_rename": true,
+          "note": "only stops selection; the row is not disabled otherwise"
         },
         {
           "bwsds": "onAction",
@@ -5482,18 +5558,23 @@
           "bwsds": "onPress",
           "alloy": "onClick",
           "status": "renamed",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "rename",
+          "codemod_reason": "handler: the event object differs: safe only where the handler ignores its argument",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "poc",
           "alloy_parts": [
             {
               "component": "TableRow",
               "prop": "onClick",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
+          "handler_argument": {
+            "bwsds": "PressEvent",
+            "alloy": "not read",
+            "verdict": "the event object differs: safe only where the handler ignores its argument"
+          },
           "note": "react-aria name in bw-sds"
         },
         {
@@ -5639,12 +5720,10 @@
           "codemod_reason": "the pairing is a guess",
           "auto": false,
           "confidence": "guess",
-          "values": {
-            "stroke": "borderColor"
-          },
           "value_instructions": {
             "default": "(default)",
-            "brand": "background=\"primary\""
+            "brand": "background=\"primary\"",
+            "stroke": "(set `borderColor`; which of its values was not decided)"
           },
           "bwsds_values": [
             "default",
@@ -5670,15 +5749,14 @@
           "bwsds": "className",
           "alloy": "className",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Card",
               "prop": "className",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -5702,15 +5780,14 @@
           "bwsds": "style",
           "alloy": "style",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Card",
               "prop": "style",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -5852,6 +5929,11 @@
             }
           ],
           "inherited": true,
+          "handler_argument": {
+            "bwsds": "PressEvent",
+            "alloy": "not read",
+            "verdict": "the event object differs: safe only where the handler ignores its argument"
+          },
           "note": "react-aria name in bw-sds"
         },
         {
@@ -6028,6 +6110,11 @@
             }
           ],
           "inherited": true,
+          "handler_argument": {
+            "bwsds": "none",
+            "alloy": "MouseEvent<Element, MouseEvent> | KeyboardEvent<Element>",
+            "verdict": "same for the handler: the bw-sds handler takes no argument"
+          },
           "note": ""
         },
         {
@@ -6075,6 +6162,7 @@
           "alloy": "onClick",
           "status": "renamed",
           "codemod": "rename",
+          "codemod_reason": "handler: the event object differs: safe only where the handler ignores its argument",
           "auto": true,
           "confidence": "verified",
           "alloy_parts": [
@@ -6085,6 +6173,11 @@
             }
           ],
           "inherited": true,
+          "handler_argument": {
+            "bwsds": "PressEvent",
+            "alloy": "MouseEvent<Element, MouseEvent> | KeyboardEvent<Element>",
+            "verdict": "the event object differs: safe only where the handler ignores its argument"
+          },
           "note": "react-aria name in bw-sds"
         },
         {
@@ -6140,15 +6233,14 @@
           "bwsds": "aria-label",
           "alloy": "aria-label",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "MoreActions",
               "prop": "aria-label",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -6362,15 +6454,14 @@
           "bwsds": "className",
           "alloy": "className",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Container",
               "prop": "className",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -6433,7 +6524,7 @@
             {
               "component": "FilterSearch",
               "prop": "placeholder",
-              "check": "not found"
+              "check": "passed"
             }
           ],
           "inherited": true,
@@ -6466,6 +6557,11 @@
             }
           ],
           "inherited": false,
+          "handler_argument": {
+            "bwsds": "string",
+            "alloy": "string",
+            "verdict": "same kind of value"
+          },
           "note": "Alloy fires on every (debounced) change, not on submit"
         },
         {
@@ -6484,7 +6580,7 @@
             }
           ],
           "inherited": true,
-          "used_in_bwsds": 8,
+          "used_in_bwsds": 10,
           "note": "inherited prop that bw-sds code passes"
         },
         {
@@ -6613,6 +6709,11 @@
             }
           ],
           "inherited": false,
+          "handler_argument": {
+            "bwsds": "PressEvent",
+            "alloy": "none",
+            "verdict": "the event object differs: safe only where the handler ignores its argument"
+          },
           "note": "required in Alloy"
         }
       ],
@@ -6658,15 +6759,14 @@
           "bwsds": "className",
           "alloy": "className",
           "status": "same",
-          "codemod": "by hand",
-          "codemod_reason": "the pairing is a guess",
+          "codemod": "keep",
           "auto": true,
-          "confidence": "guess",
+          "confidence": "verified",
           "alloy_parts": [
             {
               "component": "Icon",
               "prop": "className",
-              "check": "in source"
+              "check": "passed"
             }
           ],
           "inherited": false,
@@ -7284,7 +7384,8 @@
       "confidence": "poc",
       "origin": "lighthouse",
       "switch": "codemod from this map",
-      "codemod": "apply lines",
+      "codemod": "refuse",
+      "codemod_reason": "Alloy does not export `TemplateObjectDetails` (proof of concept only), so there is nothing to import yet",
       "figma_nodes": [
         "5026:16779"
       ],

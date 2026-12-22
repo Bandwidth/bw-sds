@@ -9,9 +9,12 @@
 //
 // Where the map leaves something open, this file is stricter, and only there:
 //   - a row marked "apply lines" whose Alloy counterpart is not exported from
-//     the package is by hand (`alloy.public` is false);
+//     the package is by hand (`alloy.public` is false); since the third map
+//     such rows say "refuse" themselves, and they are still listed per use;
 //   - a text style the text table marks `by_hand` is by hand, whatever its row
 //     says (the `text.styles` entry of `traps` says the same);
+//   - a handler is renamed only where it is written in place and takes no
+//     argument, when the map says the two sides hand it different things;
 //   - a rename is applied only when the line points at exactly one prop of the
 //     counterpart itself, and neither side of it is `children`;
 //   - `--apply-guesses` is the caller's choice to apply what the map holds back
@@ -50,6 +53,8 @@ export const switchKind = (row) => {
 // way; a by-hand reason not listed here is passed on as it is written.
 const ROW_GUESS = "the pairing of the two components is a guess";
 const ROW_STRUCTURE = "structure:";
+const ROW_NOT_EXPORTED = "Alloy does not export";
+const ROW_TEXT_BY_HAND = "text style switched by hand";
 const LINE_GUESS = "the pairing is a guess";
 const LINE_REASONS = [
   ["attribute", "a DOM attribute"],
@@ -81,6 +86,8 @@ export const REASONS = {
   "children to prop": "the children become a prop in Alloy",
   "prop to children": "the prop becomes children in Alloy",
   "value not mapped": "the map has no Alloy value for this value",
+  "handler argument":
+    "the handler takes an argument, or is not written in place, and Alloy hands it something else",
   "value not literal":
     "the value is not a literal, so it cannot be mapped here",
   "not in the map": "the map has no line for this prop",
@@ -146,8 +153,13 @@ export const rowPlan = (
   const name = row.bwsds.export;
   const reason = row.codemod_reason ?? "";
   if (row.codemod === "skip") return { kind: "stay", reason: "marketing" };
-  if (row.codemod === "refuse")
-    return { kind: "stay", reason: "no counterpart" };
+  if (row.codemod === "refuse") {
+    // No counterpart, or one Alloy does not export yet. The second is listed
+    // per use, so a person sees where the import will go once it exists.
+    return reason.startsWith(ROW_NOT_EXPORTED)
+      ? { kind: "hand", reason: "not exported" }
+      : { kind: "stay", reason: "no counterpart" };
+  }
   if (row.codemod === "apply lines") {
     if (!row.alloy) {
       throw new Error(
@@ -180,6 +192,8 @@ export const rowPlan = (
   }
   if (reason.startsWith(REASONS.composed))
     return { kind: "hand", reason: "composed" };
+  if (reason.startsWith(ROW_TEXT_BY_HAND))
+    return { kind: "hand", reason: "text by hand" };
   return { kind: "hand", reason: "by hand", note: reason };
 };
 
@@ -191,6 +205,15 @@ const singleTarget = (row, line) => {
     return null;
   return parts[0].prop;
 };
+
+// A handler line says what each side hands the handler. Where the map's
+// verdict is not that both hand over the same thing (onPress hands a
+// PressEvent, onClick a DOM event), the rename is only safe on a handler that
+// takes no argument; the engine checks that on each attribute.
+const SAME_HANDLER = /^(same\b|read in Alloy's source)/;
+export const handlerDiffers = (line) =>
+  Boolean(line.handler_argument) &&
+  !SAME_HANDLER.test(line.handler_argument.verdict ?? "");
 
 const renamed = (row, line, onGuess) => {
   const to = singleTarget(row, line);
@@ -208,6 +231,7 @@ const renamed = (row, line, onGuess) => {
     values,
     instructions: line.value_instructions ?? {},
     onGuess,
+    ...(handlerDiffers(line) ? { handler: line.handler_argument.verdict } : {}),
   };
 };
 

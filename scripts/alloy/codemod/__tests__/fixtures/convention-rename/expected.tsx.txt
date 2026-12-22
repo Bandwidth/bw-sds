@@ -8,10 +8,10 @@ export function Form({ save, busy }: { save: () => void; busy: boolean }) {
         helpText="We only use it to sign you in."
         errorText="Enter an email address"
         error
-        isRequired
-        isDisabled={busy}
+        required
+        disabled={busy}
       />
-      <Button isDisabled={busy} onPress={save} aria-label="Save the form">
+      <Button disabled={busy} onPress={save} aria-label="Save the form">
         Save
       </Button>
     </>

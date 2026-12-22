@@ -1,5 +1,1 @@
-7  InputField  label  guess
-11  InputField  isRequired  guess
-12  InputField  isDisabled  guess
-14  Button  isDisabled  guess
-14  Button  onPress  guess
+14  Button  onPress  handler argument

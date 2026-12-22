@@ -24,7 +24,7 @@ export function Page(props: { variant: "primary" | "neutral" }) {
           Save
         </Button>
         <Button {...props}>Spread</Button>
-        <Flag flag="US" name="United States" />
+        <Flag code="US" name="United States" />
         <Tag onRemove={() => {}}>Removable</Tag>
         <PropertyField label="Owner" value="Jane" />
       </Section>

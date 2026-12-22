@@ -7,6 +7,7 @@
 25  Button  variant  guess
 25  Button  data-test  attribute
 28  Button  {...}  spread props
+29  Country  code  by hand
 29  Country  name  bwsds only
 30  Tag  onRemove  bwsds only
 31  PropertyField  -  takes Alloy's shape first

@@ -4,7 +4,7 @@ export function Filters({ find, clear }: { find: (text: string) => void; clear: 
   return (
     <Container padding="600">
       <FilterSearch placeholder="Find a number" onChange={find} />
-      <FilterChip label="env" value="prod" onClear={clear} />
+      <FilterChip label="env" value="prod" onRemove={clear} />
     </Container>
   );
 }

@@ -109,6 +109,17 @@ const propLine = (line, where) => {
   out.inherited = Boolean(line.inherited);
   if (line.used_in_bwsds !== undefined) out.used_in_bwsds = line.used_in_bwsds;
   if (line.dom_attribute) out.dom_attribute = true;
+  // Added by the third map: what each side hands a handler, a rename that is
+  // more than a rename, component names per value, and what may be done with
+  // a literal value on a by-hand line.
+  if (line.handler_argument) out.handler_argument = line.handler_argument;
+  if (line.more_than_a_rename) out.more_than_a_rename = true;
+  if (filled(line.alloy_component_by_value)) {
+    out.alloy_component_by_value = line.alloy_component_by_value;
+  }
+  if (line.codemod_for_listed_values) {
+    out.codemod_for_listed_values = line.codemod_for_listed_values;
+  }
   out.note = line.note ?? "";
   return out;
 };
@@ -307,7 +318,7 @@ const output = {
       components:
         "one row per Figma component; `figmaNode` is the source's `figma_node`. A row whose `bwsds.export` is a key of `exports` leaves `basis`, `note`, `props` and `alloy_only` there; a row without an export (not built when the map was made) carries them itself",
       exports:
-        "keyed by bw-sds export name: what the codemod reads. `props` has one line per bw-sds prop: bwsds, alloy, status, codemod, codemod_reason, auto, confidence, values (bw-sds value to plain Alloy value), value_instructions (bw-sds value to an instruction for a person), values_not_mapped, bwsds_values, alloy_values, alloy_parts (Alloy component, prop, and how the prop was found: declared, in source, not found, not read), inherited, used_in_bwsds (how often bw-sds code passes an inherited prop), dom_attribute, note",
+        "keyed by bw-sds export name: what the codemod reads. `props` has one line per bw-sds prop: bwsds, alloy, status, codemod, codemod_reason, auto, confidence, values (bw-sds value to plain Alloy value), value_instructions (bw-sds value to an instruction for a person), values_not_mapped, bwsds_values, alloy_values, alloy_parts (Alloy component, prop, and how the prop was found: declared, in source, not found, not read), inherited, used_in_bwsds (how often bw-sds code passes an inherited prop), dom_attribute, handler_argument (what each side hands a handler, and a verdict), more_than_a_rename, alloy_component_by_value, codemod_for_listed_values, note",
       codemod:
         "the gate, as `meta.for_a_codemod` describes it. On a row: apply lines, by hand, refuse, skip, with `codemod_reason`. On a prop line: keep, rename, map values, rename and map values, by hand, no target, with `codemod_reason`. The importer stops on any other value",
       row_facts:
@@ -322,7 +333,7 @@ const output = {
       text: "the text table of the map: decision, the by-hand styles, one line per style, and the slot table",
       dropped: [
         "prop lines with status `alloy only` (props only Alloy has): kept as `alloy_only.count` and the names of the required ones in `alloy_only.required`",
-        "on prop lines: `bwsds_optional`, `alloy_optional`, `used_in_files` and the `check` sentence (the same fact is the `check` word on each of `alloy_parts`); `values`, `value_instructions`, `values_not_mapped`, `bwsds_values`, `alloy_values`, `alloy_parts` and `codemod_reason` are left out when empty, `dom_attribute` when false",
+        "on prop lines: `bwsds_optional`, `alloy_optional`, `used_in_files` and the `check` sentence (the same fact is the `check` word on each of `alloy_parts`); `values`, `value_instructions`, `values_not_mapped`, `bwsds_values`, `alloy_values`, `alloy_parts`, `alloy_component_by_value` and `codemod_reason` are left out when empty, `dom_attribute` and `more_than_a_rename` when false, `handler_argument` and `codemod_for_listed_values` when not set; of `alloy_parts` the files Alloy passes the prop in (`passed_in`) are dropped",
         "on rows: `structure`, `gap`, `only_inside`, `alloy_fixed_props`, `alloy_target_shared_with` and `codemod_reason` are left out when null or empty; a Figma component's row carries only `codemod`, `codemod_reason` and `gap` of these (the rest is on its export's row, and the importer checks the two agree)",
         "`checks` (the lead's check of Lighthouse prop names): it stays in the source",
         "`alloy_without_bwsds`: reduced to export names",

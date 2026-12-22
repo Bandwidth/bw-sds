@@ -1,4 +1,3 @@
 5  SelectField  placeholder  guess
-5  SelectField  isRequired  guess
 15  SelectField  -  not mechanical
 18  SelectField  -  not mechanical

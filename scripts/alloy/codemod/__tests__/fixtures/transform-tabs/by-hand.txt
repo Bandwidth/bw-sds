@@ -1,2 +1,1 @@
-6  TabList  aria-label  attribute
 20  Tabs  -  not mechanical

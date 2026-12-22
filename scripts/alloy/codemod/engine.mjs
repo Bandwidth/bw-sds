@@ -132,6 +132,17 @@ export const stringAttribute = (name, value) =>
     : `${name}="${value}"`;
 
 const propName = (attribute) => attribute.name.getText();
+// `onPress={() => save()}` or `onPress={function () {}}`: a handler written in
+// place that takes no argument.
+const takesNoArgument = (attribute) => {
+  const value = attribute.initializer;
+  if (!value || !ts.isJsxExpression(value) || !value.expression) return false;
+  const handler = value.expression;
+  return (
+    (ts.isArrowFunction(handler) || ts.isFunctionExpression(handler)) &&
+    handler.parameters.length === 0
+  );
+};
 
 // Identifiers that only name a property or an attribute never clash with an
 // import, so they are not counted as names the file has taken.
@@ -461,6 +472,13 @@ export const convert = (text, fileName, map, options = {}) => {
           throw refused;
         }
         hand(attribute, component, name, plan.reason, plan.note || line.note);
+        finalNames.set(name, (finalNames.get(name) ?? 0) + 1);
+        continue;
+      }
+      if (plan.handler && !takesNoArgument(attribute)) {
+        // Renamed only where the handler is written in place and takes no
+        // argument: anything else may read the event, which differs.
+        hand(attribute, component, name, "handler argument", plan.handler);
         finalNames.set(name, (finalNames.get(name) ?? 0) + 1);
         continue;
       }

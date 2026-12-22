@@ -287,8 +287,15 @@ test("stricter than the map: not exported, text by hand", () => {
   const hidden = row([]);
   hidden.alloy.public = false;
   assert.equal(rowPlan(hidden).reason, "not exported");
-  // The map says "apply lines" for TextSmall; the text table says by hand.
-  assert.equal(cut.exports.TextSmall.codemod, "apply lines");
+  // Since the third map a row says so itself: "refuse" with the reason that
+  // Alloy does not export it. It is listed per use, not counted as "stays".
+  assert.equal(cut.exports.TemplateObjectDetails.codemod, "refuse");
+  assert.deepEqual(rowPlan(cut.exports.TemplateObjectDetails), {
+    kind: "hand",
+    reason: "not exported",
+  });
+  // TextSmall is by hand in the map's row and in its text table.
+  assert.equal(cut.exports.TextSmall.codemod, "by hand");
   assert.equal(rowPlan(cut.exports.TextSmall).reason, "text by hand");
   assert.equal(rowPlan(cut.exports.TextHeading).kind, "switch");
   assert.equal(rowPlan(cut.exports.Hero).reason, "marketing");
@@ -297,6 +304,31 @@ test("stricter than the map: not exported, text by hand", () => {
     rowPlan(cut.exports.Navigation, { transforms }).reason,
     "composed",
   );
+});
+
+test("a handler is renamed only where it takes no argument", () => {
+  const press = cut.exports.Button.props.find(
+    (prop) => prop.bwsds === "onPress",
+  );
+  assert.equal(press.codemod, "rename");
+  assert.match(linePlan(cut.exports.Button, press).handler, /differs/);
+  const run = (source) =>
+    convert(
+      `import { Button } from "primitives";\nexport const A = () => ${source};\n`,
+      "input.tsx",
+      cut,
+      { transforms },
+    );
+  assert.match(run("<Button onPress={() => go()} />").output, /onClick=/);
+  for (const held of [
+    "<Button onPress={(event) => go(event)} />",
+    "<Button onPress={go} />",
+    "<Button onPress={props.onGo} />",
+  ]) {
+    const result = run(held);
+    assert.match(result.output, /onPress=/);
+    assert.equal(result.byHand[0].reason, "handler argument");
+  }
 });
 
 test("traps: a trapped name is never written, with or without guesses", () => {

@@ -3,7 +3,7 @@ import { Select } from "@bw/alloy-react";
 
 export function Day() {
   return (
-    <Select label="Day" placeholder="Select a day" isRequired options={[{ value: "mon", label: "Monday" }, { value: "tue", label: "Tuesday" }]} />
+    <Select label="Day" placeholder="Select a day" required options={[{ value: "mon", label: "Monday" }, { value: "tue", label: "Tuesday" }]} />
   );
 }
 

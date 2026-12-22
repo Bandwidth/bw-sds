@@ -110,6 +110,7 @@ add(
       .join("; ")}.`,
     `- Listed as well: ${[
       "value not literal",
+      "handler argument",
       "not in the map",
       "several props to one",
       "fixed prop",
@@ -396,7 +397,12 @@ add(
 
 // ---- (e) Gaps -------------------------------------------------------------
 // The map's `gap` says which kind of gap a row with no counterpart is.
-const gaps = exportsList.filter(([, row]) => row.codemod === "refuse");
+// A refused row whose counterpart exists in Alloy but is not exported yet is
+// not a gap: it is listed on its own, after the gaps.
+const refused = exportsList.filter(([, row]) => row.codemod === "refuse");
+const isNotExported = ([, row]) => rowPlan(row).reason === "not exported";
+const notExported = refused.filter(isNotExported);
+const gaps = refused.filter((entry) => !isNotExported(entry));
 const figmaNameOf = new Map(
   map.components
     .filter((component) => component.bwsds?.export)
@@ -458,6 +464,29 @@ for (const kind of coveredKinds) {
     ),
   );
 }
+
+add(
+  `## bw-sds exports whose Alloy counterpart is not exported yet (${notExported.length})`,
+);
+add(
+  "The map marks these `refuse` too: Alloy has the component as a proof of concept, but its package does not export it, so there is nothing to import. The codemod leaves them as they are and lists each use, so the place is known once Alloy exports them.",
+);
+add(
+  table(
+    [
+      "bw-sds export",
+      "Figma component",
+      "In Alloy (not exported)",
+      "The map's reason",
+    ],
+    notExported.map(([name, row]) => [
+      code(name),
+      figmaNameOf.get(name) ?? "",
+      row.alloy?.export ? code(row.alloy.export) : "",
+      row.codemod_reason ?? "",
+    ]),
+  ),
+);
 
 // ---- (f) Marketing blocks -------------------------------------------------
 const marketing = map.components.filter(
