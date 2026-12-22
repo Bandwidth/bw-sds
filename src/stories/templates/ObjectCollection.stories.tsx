@@ -52,7 +52,9 @@ import { ShellLeftNav, ShellTopNav } from "./templateShell";
  * The controls are the properties of the Figma template. **State** decides
  * what the content region shows; the template drops the bulk action bar and
  * the table footer in the states that have no table. The way to switch views
- * is not designed yet, so its slot holds a line of placeholder text.
+ * is not designed yet, so its slot holds a line of placeholder text. Figma
+ * draws the widget slot empty in every state, so the stories do too; **Fill
+ * widget slot** and the "widgets" story show it with three metric widgets.
  */
 const meta: Meta<typeof TemplateObjectCollection> = {
   component: TemplateObjectCollection,
@@ -66,6 +68,7 @@ type StoryArgs = {
   state: State;
   hasTabs: boolean;
   hasWidgets: boolean;
+  fillWidgetSlot: boolean;
   hasViewSwitcher: boolean;
   hasFilters: boolean;
   hasFilterPanel: boolean;
@@ -80,9 +83,10 @@ const defaults: StoryArgs = {
   state: "default",
   hasTabs: false,
   hasWidgets: true,
+  fillWidgetSlot: false,
   hasViewSwitcher: true,
   hasFilters: true,
-  hasFilterPanel: false,
+  hasFilterPanel: true,
   hasSelection: true,
   extraColumn: false,
 };
@@ -93,9 +97,14 @@ export const ObjectCollection: Story = {
   render: (args) => <ObjectCollectionExample {...args} />,
 };
 
-export const ObjectCollectionFilterPanel: Story = {
-  name: "Object Collection (filter panel)",
-  args: { ...defaults, hasFilterPanel: true },
+export const ObjectCollectionFilterPanelClosed: Story = {
+  name: "Object Collection (filter panel closed)",
+  args: { ...defaults, hasFilterPanel: false },
+  render: (args) => <ObjectCollectionExample {...args} />,
+};
+export const ObjectCollectionWidgets: Story = {
+  name: "Object Collection (widgets)",
+  args: { ...defaults, hasFilterPanel: false, fillWidgetSlot: true },
   render: (args) => <ObjectCollectionExample {...args} />,
 };
 export const ObjectCollectionEmpty: Story = {
@@ -176,6 +185,7 @@ function ObjectCollectionExample({
   state,
   hasTabs,
   hasWidgets,
+  fillWidgetSlot,
   hasViewSwitcher,
   hasFilters,
   hasFilterPanel,
@@ -218,16 +228,21 @@ function ObjectCollectionExample({
       }
       widgets={
         hasWidgets &&
-        ["one", "two", "three"].map((key) => (
-          <DashboardWidget
-            key={key}
-            type="metric"
-            title="Metric label"
-            value="Value"
-            change="Change vs. last period"
-            isSelected={key === "one"}
-            style={{ flex: 1 }}
-          />
+        (fillWidgetSlot ? (
+          ["one", "two", "three"].map((key) => (
+            <DashboardWidget
+              key={key}
+              type="metric"
+              title="Metric label"
+              value="Value"
+              change="Change vs. last period"
+              isSelected={key === "one"}
+              style={{ flex: 1 }}
+            />
+          ))
+        ) : (
+          // The empty widget slot, at the height Figma draws it (89px).
+          <div aria-hidden style={{ flex: 1, minHeight: "5.5625rem" }} />
         ))
       }
       viewSwitcher={hasViewSwitcher && "a way to switch views"}

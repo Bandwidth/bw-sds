@@ -44,7 +44,12 @@ import {
   TextSmall,
   TextStrong,
 } from "primitives";
-import { Placeholder, ShellLeftNav, ShellTopNav } from "./templateShell";
+import {
+  Annotated,
+  Placeholder,
+  ShellLeftNav,
+  ShellTopNav,
+} from "./templateShell";
 
 /**
  * Template. One object and everything about it: attributes, status and the
@@ -82,7 +87,7 @@ type Story = StoryObj<StoryArgs>;
 const states: State[] = ["default", "provisioning", "loading", "error"];
 const defaults: StoryArgs = {
   state: "default",
-  showAnnotations: false,
+  showAnnotations: true,
   hasStatusRegion: true,
   hasNotification: false,
   hasFocusedViews: true,
@@ -171,12 +176,15 @@ function ObjectDetailsExample({
         >
           {state === "loading" ? (
             <>
-              <Skeleton style={{ width: "16rem" }} />
-              <Skeleton style={{ width: "8rem" }} />
+              <Flex gap="400">
+                <Skeleton style={{ height: "1rem", width: "13.75rem" }} />
+                <Skeleton style={{ height: "1rem", width: "7.5rem" }} />
+                <Skeleton style={{ height: "1rem", width: "5rem" }} />
+              </Flex>
             </>
           ) : (
             <>
-              <Identifier value="Object identifier" />
+              <Identifier value="Object identifier" elementType="h1" />
               <Country code="XX" name="Country" />
               <Tag scheme="neutral" variant="secondary">
                 Type
@@ -267,7 +275,12 @@ function ObjectDetailsExample({
       widgets={
         hasWidgets && (
           <div style={{ flex: 1 }}>
-            <Placeholder minHeight="8.875rem">Widgets</Placeholder>
+            <Placeholder
+              minHeight="8.875rem"
+              background="var(--sds-color-background-default-default)"
+            >
+              Widgets
+            </Placeholder>
           </div>
         )
       }
@@ -289,125 +302,153 @@ function ObjectDetailsExample({
         )
       }
     >
-      <SectionCard title="Section title">
-        <dl style={{ margin: 0 }}>
-          <Flex wrap gap="600">
-            <PropertyField label="Label" value="Value" />
-            <PropertyField label="Label" value="Value" />
-            <PropertyField label="Label" value="Value" />
-            <PropertyField
-              label="Label"
-              value={<StatusBadge status="active" />}
-            />
-            <PropertyField
-              label="Label"
-              value={<TagKeyValue tagKey="key" value="value" />}
-            />
-          </Flex>
-        </dl>
-      </SectionCard>
-      <SectionCard
-        title="Section title"
-        headerActions={
-          <Button size="small" variant="neutral">
-            Add item
-          </Button>
+      <Annotated
+        note={
+          showAnnotations &&
+          "ATTRIBUTES SECTION · core content from the object map."
         }
       >
-        <Flex gap="400">
-          {["one", "two"].map((key) => (
-            <GroupItem
-              key={key}
-              title="Item title"
-              action={<TextLink href="#">Edit</TextLink>}
-              style={{ flex: 1 }}
-            >
-              <dl style={{ margin: 0 }}>
-                <Flex direction="column" gap="200">
-                  <PropertyField
-                    direction="horizontal"
-                    label="Label"
-                    value="Value"
-                  />
-                  <PropertyField
-                    direction="horizontal"
-                    label="Label"
-                    value="Value"
-                  />
-                </Flex>
-              </dl>
-            </GroupItem>
-          ))}
-        </Flex>
-      </SectionCard>
-      <SectionCard variant="list" title="Related objects">
-        {(["linked", "none", "linked"] as const).map((linkState, index) => (
-          <ListRow
-            key={index}
-            fill="content"
-            label={<TextSmall>Related object type</TextSmall>}
-            action={
-              <Button size="small" variant="subtle">
-                {linkState === "none" ? "Assign" : "Change"}
-              </Button>
-            }
-          >
-            <LinkedIndicator state={linkState} packageName="Package name" />
-          </ListRow>
-        ))}
-      </SectionCard>
-      <SectionCard
-        title="Related collection"
-        subHeading="Used by count"
-        headerActions={
-          <Button size="small" variant="neutral">
-            Assign items
-          </Button>
+        <SectionCard title="Section title">
+          <dl style={{ margin: 0 }}>
+            <Flex wrap gap="600">
+              <PropertyField label="Label" value="Value" />
+              <PropertyField label="Label" value="Value" />
+              <PropertyField label="Label" value="Value" />
+              <PropertyField
+                label="Label"
+                value={<StatusBadge status="active" />}
+              />
+              <PropertyField
+                label="Label"
+                value={<TagKeyValue tagKey="key" value="value" />}
+              />
+            </Flex>
+          </dl>
+        </SectionCard>
+      </Annotated>
+      <Annotated
+        note={
+          showAnnotations &&
+          "OPTIONAL · REPEATING GROUPS · for content that repeats, like a customer profile's contacts and addresses."
         }
       >
-        <Notification variant="alert" icon={<IconAlertTriangle size="20" />}>
-          <TextStrong>Warning title</TextStrong>
-          <Text>
-            Changes here update every linked item. Overridden items are not
-            affected.
-          </Text>
-        </Notification>
-        <Search aria-label="Search" placeholder="Search" />
-        <DataTable aria-label="Related items" selectionMode="multiple">
-          <TableHead>
-            <DataTableColumn id="one" allowsSorting isRowHeader>
-              Column header
-            </DataTableColumn>
-            <DataTableColumn id="two" allowsSorting>
-              Column header
-            </DataTableColumn>
-            <DataTableColumn id="three" allowsSorting>
-              Column header
-            </DataTableColumn>
-          </TableHead>
-          <TableBody>
-            {(["linked", "overridden", "linked"] as const).map(
-              (linkState, index) => (
-                <TableRow key={index} id={`item-${index}`}>
-                  <TableCell>
-                    <TextLink href="#">Item name</TextLink>
-                  </TableCell>
-                  <TableCell>
-                    <LinkedIndicator
-                      state={linkState}
-                      packageName="Package name"
+        <SectionCard
+          title="Section title"
+          headerActions={
+            <Button size="small" variant="neutral">
+              Add item
+            </Button>
+          }
+        >
+          <Flex gap="400">
+            {["one", "two"].map((key) => (
+              <GroupItem
+                key={key}
+                title="Item title"
+                action={<TextLink href="#">Edit</TextLink>}
+                style={{ flex: 1 }}
+              >
+                <dl style={{ margin: 0 }}>
+                  <Flex direction="column" gap="200">
+                    <PropertyField
+                      direction="horizontal"
+                      label="Label"
+                      value="Value"
                     />
-                  </TableCell>
-                  <TableCell>
-                    <StatusBadge status="active" />
-                  </TableCell>
-                </TableRow>
-              ),
-            )}
-          </TableBody>
-        </DataTable>
-        <TextLink href="#">View all in collection</TextLink>
-      </SectionCard>
+                    <PropertyField
+                      direction="horizontal"
+                      label="Label"
+                      value="Value"
+                    />
+                  </Flex>
+                </dl>
+              </GroupItem>
+            ))}
+          </Flex>
+        </SectionCard>
+      </Annotated>
+      <Annotated
+        note={
+          showAnnotations &&
+          "RELATIONSHIP PANEL · MODE A: SINGLE LINK · one related item each (number to VCP, billing group, flow). Can be empty, e.g. customer profiles have none."
+        }
+      >
+        <SectionCard variant="list" title="Related objects">
+          {(["linked", "none", "linked"] as const).map((linkState, index) => (
+            <ListRow
+              key={index}
+              fill="content"
+              label={<TextSmall>Related object type</TextSmall>}
+              action={
+                <Button size="small" variant="subtle">
+                  {linkState === "none" ? "Assign" : "Change"}
+                </Button>
+              }
+            >
+              <LinkedIndicator state={linkState} packageName="Package name" />
+            </ListRow>
+          ))}
+        </SectionCard>
+      </Annotated>
+      <Annotated
+        note={
+          showAnnotations &&
+          "RELATIONSHIP PANEL · MODE B: EMBEDDED COLLECTION · many related items (VCP to its numbers, GAN to its SANs). A small Collection template inside the panel, with override states and a warning before a linked update."
+        }
+      >
+        <SectionCard
+          title="Related collection"
+          subHeading="Used by count"
+          headerActions={
+            <Button size="small" variant="neutral">
+              Assign items
+            </Button>
+          }
+        >
+          <Notification variant="alert" icon={<IconAlertTriangle size="20" />}>
+            <TextStrong>Warning title</TextStrong>
+            <Text>
+              Changes here update every linked item. Overridden items are not
+              affected.
+            </Text>
+          </Notification>
+          <Search aria-label="Search" placeholder="Search" />
+          <DataTable aria-label="Related items" selectionMode="multiple">
+            <TableHead>
+              <DataTableColumn id="one" allowsSorting isRowHeader>
+                Column header
+              </DataTableColumn>
+              <DataTableColumn id="two" allowsSorting>
+                Column header
+              </DataTableColumn>
+              <DataTableColumn id="three" allowsSorting>
+                Column header
+              </DataTableColumn>
+            </TableHead>
+            <TableBody>
+              {(["linked", "overridden", "linked"] as const).map(
+                (linkState, index) => (
+                  <TableRow key={index} id={`item-${index}`}>
+                    <TableCell>
+                      <TextLink href="#">Item name</TextLink>
+                    </TableCell>
+                    <TableCell>
+                      <LinkedIndicator
+                        state={linkState}
+                        packageName="Package name"
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <StatusBadge status="active" />
+                    </TableCell>
+                  </TableRow>
+                ),
+              )}
+            </TableBody>
+          </DataTable>
+          <TextLink href="#">View all in collection</TextLink>
+        </SectionCard>
+      </Annotated>
     </TemplateObjectDetails>
   );
 }

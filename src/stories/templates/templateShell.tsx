@@ -57,15 +57,17 @@ export function ShellLeftNav() {
 export function Placeholder({
   children,
   minHeight = "10rem",
+  background = "var(--sds-color-background-default-secondary)",
 }: {
   children: ReactNode;
   minHeight?: string;
+  background?: string;
 }) {
   return (
     <div
       style={{
         alignItems: "center",
-        background: "var(--sds-color-background-default-secondary)",
+        background,
         borderRadius: "var(--sds-size-radius-200)",
         display: "flex",
         justifyContent: "center",
@@ -73,6 +75,40 @@ export function Placeholder({
       }}
     >
       <TextSmall>{children}</TextSmall>
+    </div>
+  );
+}
+
+/**
+ * A design-review note above a section, as the Figma templates draw them.
+ * Without `note` the section is returned as it is.
+ */
+export function Annotated({
+  note,
+  children,
+}: {
+  note?: string | false;
+  children: ReactNode;
+}) {
+  if (!note) return <>{children}</>;
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "var(--sds-size-space-200)",
+      }}
+    >
+      <span
+        style={{
+          color: "#8c59f2",
+          font: "var(--sds-font-body-small-strong)",
+          lineHeight: 1.4,
+        }}
+      >
+        {note}
+      </span>
+      {children}
     </div>
   );
 }

@@ -55,7 +55,7 @@ export function PhoneNumberDetails({
             </ButtonGroup>
           }
         >
-          <Identifier value="+1 919 555 0142" />
+          <Identifier value="+1 919 555 0142" elementType="h1" />
           <Country code="US" name="United States" />
           <Tag scheme="neutral" variant="secondary">
             Local

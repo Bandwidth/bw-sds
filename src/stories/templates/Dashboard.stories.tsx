@@ -106,7 +106,7 @@ function DashboardExample({ state }: { state: State }) {
               </ButtonGroup>
             ) : (
               <>
-                <div style={{ flex: "none", width: "10rem" }}>
+                <div style={{ flex: "none", width: "12.5rem" }}>
                   <SelectField aria-label="Dashboard" placeholder="Dashboard">
                     <SelectItem id="a">Dashboard</SelectItem>
                   </SelectField>
@@ -176,7 +176,7 @@ function DashboardExample({ state }: { state: State }) {
               menu={menu}
               onRemove={() => {}}
             >
-              <Placeholder>
+              <Placeholder minHeight={type === "chart" ? "10rem" : "12.5rem"}>
                 {type === "chart" ? "Chart or summary content" : "List content"}
               </Placeholder>
             </DashboardWidget>

@@ -541,26 +541,18 @@
     width: auto;
   }
 }
+/* Design-review notes above each region, as the Figma template draws them. */
 .template-show-regions {
-  counter-reset: template-region;
-
-  .template-region {
-    border: var(--sds-size-stroke-border) dashed
-      var(--sds-color-border-brand-default);
-    counter-increment: template-region;
-    padding: var(--sds-size-space-300);
-    position: relative;
+  .template-region[data-annotation] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sds-size-space-200);
   }
-  .template-region::before {
-    background: var(--sds-color-background-brand-default);
-    color: var(--sds-color-text-brand-on-brand);
-    content: counter(template-region) " " attr(data-region);
-    font: var(--sds-font-body-small);
-    padding: var(--sds-size-space-050) var(--sds-size-space-150);
-    position: absolute;
-    right: 0;
-    top: 0;
-    z-index: 1;
+  .template-region[data-annotation]::before {
+    color: var(--template-annotation-color, #8c59f2);
+    content: attr(data-annotation);
+    font: var(--sds-font-body-small-strong);
+    line-height: 1.4;
   }
 }
 

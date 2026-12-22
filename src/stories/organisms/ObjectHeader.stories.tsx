@@ -45,7 +45,7 @@ export const StoryObjectHeader: StoryObj<StoryArgs> = {
       }
       actions={hasActions ? actions : undefined}
     >
-      <Identifier value="Object identifier" />
+      <Identifier value="Object identifier" elementType="h1" />
       <Country code="XX" name="Country" />
       <Tag scheme="neutral" variant="secondary">
         Type
@@ -62,7 +62,7 @@ export const StoryObjectHeaderIdentities: StoryObj<typeof ObjectHeader> = {
         path={<AccountPath levels={["Parent account", "Account"]} />}
         actions={actions}
       >
-        <Identifier value="Object identifier" />
+        <Identifier value="Object identifier" elementType="h1" />
         <Country code="XX" name="Country" />
         <Tag scheme="neutral" variant="secondary">
           Type
@@ -81,7 +81,7 @@ export const StoryObjectHeaderIdentities: StoryObj<typeof ObjectHeader> = {
         </Tag>
       </ObjectHeader>
       <ObjectHeader actions={<Button>Primary action</Button>}>
-        <Identifier value="Object identifier" />
+        <Identifier value="Object identifier" elementType="h1" />
         <StatusBadge status="pending" />
       </ObjectHeader>
     </Flex>

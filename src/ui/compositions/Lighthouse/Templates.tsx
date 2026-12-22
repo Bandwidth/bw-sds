@@ -221,7 +221,10 @@ export type TemplateObjectDetailsProps = TemplateBase & {
    * edited as a whole. Off unless passed: editing is save as you go.
    */
   actionBar?: ReactNode;
-  /** bw-sds only. Outlines and numbers each region, for design review. */
+  /**
+   * bw-sds only. Shows the design-review note of each region above it, as
+   * the Figma template does with "Show annotations".
+   */
   showRegions?: boolean;
 };
 export function TemplateObjectDetails({
@@ -238,9 +241,13 @@ export function TemplateObjectDetails({
   className,
   ...shell
 }: TemplateObjectDetailsProps) {
-  const region = (name: string, content: ReactNode) =>
+  const region = (name: keyof typeof objectDetailsNotes, content: ReactNode) =>
     isSlotFilled(content) && (
-      <div className="template-region" data-region={name}>
+      <div
+        className="template-region"
+        data-region={name}
+        data-annotation={showRegions ? objectDetailsNotes[name] : undefined}
+      >
         {content}
       </div>
     );
@@ -280,6 +287,9 @@ export function TemplateObjectDetails({
                   <div
                     className="template-view-aside template-region"
                     data-region="Right rail"
+                    data-annotation={
+                      showRegions ? objectDetailsNotes["Right rail"] : undefined
+                    }
                   >
                     {aside}
                   </div>
@@ -295,6 +305,17 @@ export function TemplateObjectDetails({
     </AppShell>
   );
 }
+
+/** The notes the Figma template shows above its regions. */
+const objectDetailsNotes = {
+  "Object header":
+    "OBJECT HEADER · identity slot on the left swaps atoms per object (number: identifier + country + type; user: avatar + name + role; profile: name + countries). Actions on the right.",
+  "Status region":
+    "OPTIONAL · STATUS REGION · for objects whose state changes over time: campaign and brand registration, requirements, provisioning.",
+  "Focused views":
+    'OPTIONAL · FOCUSED VIEWS · hide when an object only has an Overview. "More" overflow for objects with many views (numbers, up to 50). Country view only on constructs with country settings (Nov 19).',
+  "Right rail": "OPTIONAL · RIGHT RAIL (open, Nov 12)",
+};
 
 /** The loading state of Object Details: tabs, two blocks and one wide block. */
 function TemplateObjectDetailsSkeleton() {
