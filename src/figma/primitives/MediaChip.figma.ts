@@ -1,5 +1,5 @@
 // url=<FIGMA_ATOMS_MEDIA_CHIP>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/MediaChip/MediaChip.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/MediaChip/MediaChip.tsx
 // component=MediaChip
 
 import figma from "figma";

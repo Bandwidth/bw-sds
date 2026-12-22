@@ -5,14 +5,6 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-// A nested component, found by its Code Connect id and rendered by its own
-// file. Ids are used, not layer names, so a renamed layer changes nothing.
-function nested(id: string) {
-  const found = instance.findConnectedInstance(id);
-  return found && found.type === "INSTANCE"
-    ? found.executeTemplate().example
-    : undefined;
-}
 
 const type = instance.getEnum("Type", {
   "Side panel": undefined,
@@ -21,8 +13,9 @@ const type = instance.getEnum("Type", {
 });
 // TemplateOverlay takes the panel's title, content and footer as its own
 // props and renders the OverlayPanel itself, so they are read from the nested
-// Overlay panel. The page underneath is not part of TemplateOverlay: it is
-// rendered beside it, here by its own Code Connect file.
+// Overlay panel. The page underneath is not part of TemplateOverlay and is
+// left to its own Code Connect file: rendering a whole page here as well ran
+// Figma's template runtime out of memory.
 const panel = instance.findConnectedInstance("OverlayPanel");
 let title = "Title";
 let content;
@@ -36,13 +29,11 @@ if (panel && panel.type === "INSTANCE") {
     if (titleLayer.type === "INSTANCE") title = titleLayer.getString("Text");
   }
 }
-const page = nested("TemplateObjectCollection");
-
 export default {
   id: "TemplateOverlay",
   imports: ['import { TemplateOverlay } from "compositions";'],
   example: figma.code`<>
-  ${page}
+  {/* The page underneath, for example a TemplateObjectCollection */}
   <TemplateOverlay${type ? figma.code`\n    type="${type}"` : ""}
     title="${title}"
     open={open}

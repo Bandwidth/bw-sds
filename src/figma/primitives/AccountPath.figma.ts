@@ -1,5 +1,5 @@
 // url=<FIGMA_ATOMS_ACCOUNT_PATH>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/AccountPath/AccountPath.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/AccountPath/AccountPath.tsx
 // component=AccountPath
 
 import figma from "figma";

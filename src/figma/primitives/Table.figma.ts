@@ -1,5 +1,5 @@
 // url=<FIGMA_BUILT_TABLE>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Table/Table.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Table/Table.tsx
 // component=Table
 
 import figma from "figma";
