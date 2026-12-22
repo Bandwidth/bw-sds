@@ -7,12 +7,30 @@
  * section on the Atomic page, then remove this notice.
  */
 import clsx from "clsx";
-import { Skeleton, Table, type TableProps } from "primitives";
+import { IconFilter } from "icons";
 import {
+  Button,
+  Skeleton,
+  Table,
+  TableCell,
+  TableHead,
+  type TableProps,
+} from "primitives";
+import {
+  Children,
+  ComponentPropsWithoutRef,
+  isValidElement,
+  ReactElement,
+  ReactNode,
+} from "react";
+import {
+  Button as RACButton,
   Column as RACColumn,
+  Row as RACRow,
+  TableBody as RACTableBody,
+  useTableOptions,
   type ColumnProps as RACColumnProps,
 } from "react-aria-components";
-import { ComponentPropsWithoutRef, ReactNode } from "react";
 import "./lighthouse.css";
 import { ColumnHeader, SectionHeader } from "./Molecules";
 
@@ -21,12 +39,18 @@ type DivProps = ComponentPropsWithoutRef<"div">;
 /**
  * Figma: "Section card" (5050:8422). The building block of details, library,
  * catalog and task flow pages: a SectionHeader and a content slot.
+ * Figma "Style" is `variant` here; "Has header" is on when `title` is passed.
  */
 export type SectionCardProps = Omit<DivProps, "title"> & {
-  /** Card pads its content. List lets ListRows run edge to edge. */
+  /**
+   * Card pads its content (fields, groups, forms). List lets ListRows or a
+   * DataTable run edge to edge.
+   */
   variant?: "card" | "list";
+  /** Section title. Leave it out for a bare bordered card or list. */
   title?: ReactNode;
   subtitle?: ReactNode;
+  /** Buttons at the end of the header, e.g. Edit or Add item. */
   actions?: ReactNode;
 };
 export function SectionCard({
@@ -57,13 +81,19 @@ export function SectionCard({
 }
 
 /**
- * Figma: "Object header" (5050:8782). Top of every details page: account path
- * and identity atoms at the start, actions at the end.
+ * Figma: "Object header" (5050:8782). Top of every details page: the Identity
+ * slot at the start (account path, then the identity atoms stacked under it)
+ * and the Actions slot at the end. Swap the identity atoms per object: a
+ * number shows Identifier, Country and a type Tag; a user shows an avatar,
+ * name and role.
  */
 export type ObjectHeaderProps = DivProps & {
-  /** An AccountPath. */
+  /** An AccountPath, shown above the identity atoms. */
   path?: ReactNode;
+  /** Buttons for the object, primary action last. */
   actions?: ReactNode;
+  /** The identity atoms, e.g. Identifier, Country, Tag. They stack. */
+  children?: ReactNode;
 };
 export function ObjectHeader({
   path,
@@ -78,30 +108,89 @@ export function ObjectHeader({
         {path}
         <div className="object-header-identity-row">{children}</div>
       </div>
-      {actions && <div className="page-header-actions">{actions}</div>}
+      {actions && <div className="object-header-actions">{actions}</div>}
     </header>
   );
 }
 
 /**
- * Figma: "Filter bar" (5099:10962). Filter band above a table, card grid or
- * chart: Search plus FilterDropdowns, and an optional row of applied filters.
+ * Figma: "Filter bar" (5160:16485). Filter band above a table, card grid or
+ * chart, in one of two modes.
+ *
+ * `builder` (default): a Filters button, the applied filters as removable
+ * TagKeyValue chips next to it, and a clear link. The button opens the
+ * FilterPanel, where the filter rules are built.
+ *
+ * `quick`: a Search plus FilterDropdowns passed as children. The row wraps
+ * when the filters do not fit. Applied filters show on a second row.
  */
 export type FilterBarProps = DivProps & {
-  /** Removable TagKeyValue chips and a clear link, shown under the filters. */
+  mode?: "builder" | "quick";
+  /** Quick mode: Search, FilterDropdowns and a link to the filter builder. */
+  children?: ReactNode;
+  /** Removable TagKeyValue chips, one per applied filter. */
   appliedFilters?: ReactNode;
+  /** Builder mode: called when the Filters button is pressed. */
+  onOpenFilters?: () => void;
+  /** Builder mode: whether the FilterPanel is open, for assistive technology. */
+  isFiltersOpen?: boolean;
+  filtersLabel?: string;
+  /** Shows a clear link after the applied filters. */
+  onClear?: () => void;
+  clearLabel?: string;
 };
 export function FilterBar({
+  mode = "builder",
   appliedFilters,
+  onOpenFilters,
+  isFiltersOpen,
+  filtersLabel = "Filters",
+  onClear,
+  clearLabel = "Clear all",
   className,
   children,
   ...props
 }: FilterBarProps) {
+  const applied = appliedFilters && (
+    <>
+      <div
+        role="group"
+        aria-label="Applied filters"
+        className="filter-bar-applied"
+      >
+        {appliedFilters}
+      </div>
+      {onClear && (
+        <RACButton className="link-button" onPress={onClear}>
+          {clearLabel}
+        </RACButton>
+      )}
+    </>
+  );
   return (
-    <div role="search" {...props} className={clsx(className, "filter-bar")}>
-      <div className="filter-bar-filters">{children}</div>
-      {appliedFilters && (
-        <div className="filter-bar-applied">{appliedFilters}</div>
+    <div
+      role="search"
+      {...props}
+      className={clsx(className, "filter-bar", `filter-bar-${mode}`)}
+    >
+      {mode === "builder" ? (
+        <div className="filter-bar-row">
+          <Button
+            variant="neutral"
+            aria-haspopup="dialog"
+            aria-expanded={isFiltersOpen}
+            onPress={onOpenFilters}
+          >
+            <IconFilter />
+            {filtersLabel}
+          </Button>
+          {applied}
+        </div>
+      ) : (
+        <>
+          <div className="filter-bar-row filter-bar-filters">{children}</div>
+          {applied && <div className="filter-bar-row">{applied}</div>}
+        </>
       )}
     </div>
   );
@@ -109,39 +198,114 @@ export function FilterBar({
 
 /**
  * Figma: "Data table" (5050:8781). The Table primitive inside a bordered
- * surface, with a loading state of skeleton rows. Compose it with TableHead,
- * TableColumn, TableBody, TableRow and TableCell.
+ * surface. Compose it with TableHead, DataTableColumn, TableBody, TableRow
+ * and TableCell.
+ *
+ * Figma "State": Default is the plain table. Loading is `isLoading`: the
+ * header stays and the rows are replaced by skeleton rows. Linked is
+ * `isLinked`: an embedded collection on a construct, e.g. the numbers linked
+ * to a package, where each row shows a LinkedIndicator (linked or overridden).
  */
 export type DataTableProps = TableProps & {
   isLoading?: boolean;
+  /**
+   * Marks the table as an embedded collection whose rows are linked to, or
+   * overridden from, a parent object. The rows carry the LinkedIndicator.
+   */
+  isLinked?: boolean;
   /** Number of skeleton rows shown while loading. */
   loadingRows?: number;
-  /** Number of skeleton cells per loading row. Add one for the extra column. */
+  /**
+   * Number of skeleton cells per loading row, not counting the selection
+   * column. Defaults to the number of columns in the TableHead.
+   */
   loadingColumns?: number;
 };
 export function DataTable({
   isLoading,
+  isLinked,
   loadingRows = 5,
-  loadingColumns = 3,
+  loadingColumns,
   className,
+  children,
   ...props
 }: DataTableProps) {
+  const head = isLoading ? findTableHead(children) : undefined;
+  const columns =
+    loadingColumns !== undefined
+      ? Array.from({ length: loadingColumns }, () => true)
+      : ((head && labelledColumns(head)) ?? [true, true, true]);
+  const rows = Array.from({ length: loadingRows }, (_, i) => i);
   return (
-    <div className={clsx(className, "data-table")} aria-busy={isLoading}>
-      {isLoading ? (
+    <div
+      className={clsx(className, "data-table", isLinked && "data-table-linked")}
+      aria-busy={isLoading || undefined}
+    >
+      {!isLoading && <Table {...props}>{children}</Table>}
+      {isLoading && head && (
+        <Table {...props}>
+          {head}
+          <RACTableBody>
+            {rows.map((row) => (
+              <DataTableLoadingRow key={row} columns={columns} />
+            ))}
+          </RACTableBody>
+        </Table>
+      )}
+      {isLoading && !head && (
         <div className="data-table-loading">
-          {Array.from({ length: loadingRows }, (_, i) => (
-            <div key={i} className="data-table-loading-row">
-              {Array.from({ length: loadingColumns }, (_, j) => (
-                <Skeleton key={j} />
+          {rows.map((row) => (
+            <div key={row} className="data-table-loading-line">
+              {columns.map((_, column) => (
+                <Skeleton key={column} />
               ))}
             </div>
           ))}
         </div>
-      ) : (
-        <Table {...props} />
       )}
     </div>
+  );
+}
+
+type TableHeadElement = ReactElement<{
+  columns?: Iterable<object>;
+  children?: ReactNode | ((item: object) => ReactNode);
+}>;
+
+/** The TableHead among the DataTable's children, kept while loading. */
+function findTableHead(children: ReactNode) {
+  return Children.toArray(children).find(
+    (child): child is TableHeadElement =>
+      isValidElement(child) && child.type === TableHead,
+  );
+}
+
+/**
+ * One entry per column of the TableHead: true when the column has a label.
+ * A column without one (e.g. the row actions column) gets no skeleton.
+ */
+function labelledColumns(head: TableHeadElement) {
+  const { columns, children } = head.props;
+  if (columns) return Array.from(columns, () => true);
+  if (typeof children === "function") return undefined;
+  return Children.toArray(children).map(
+    (column) =>
+      !isValidElement<{ children?: ReactNode }>(column) ||
+      column.props.children != null,
+  );
+}
+
+/** Figma: "Table row" (5049:8536), Type=Loading. One skeleton per column. */
+function DataTableLoadingRow({ columns }: { columns: boolean[] }) {
+  const { selectionBehavior, allowsDragging } = useTableOptions();
+  return (
+    <RACRow className="table-row" isDisabled textValue="Loading">
+      {allowsDragging && <TableCell />}
+      {selectionBehavior === "toggle" && <TableCell />}
+      {columns.map((hasLabel, column) => (
+        <TableCell key={column}>{hasLabel && <Skeleton />}</TableCell>
+      ))}
+    </RACRow>
   );
 }
 
