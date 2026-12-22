@@ -1,0 +1,34 @@
+/* The layout components cannot place one element over another, so the control
+   over the product image is positioned here. */
+.page-product-image {
+  position: relative;
+}
+.page-product-image-action {
+  left: var(--sds-size-space-200);
+  position: absolute;
+  top: var(--sds-size-space-200);
+}
+
+/* Card has no padding step below 600. The filter menu in Figma uses 400. */
+.page-product-results-filter-menu {
+  padding: var(--sds-size-space-400);
+}
+
+/* On small screens the search and the sort tags each take a full row. The
+   zero width keeps the row from widening the page: its content no longer
+   counts toward the width of the section. */
+.page-product-results-row {
+  min-width: 100%;
+  width: 0;
+}
+/* The sort tags stay on one line and scroll sideways. */
+.page-product-results-tags {
+  overflow-x: auto;
+}
+
+/* The accordion column is 640 wide at most in Figma. No size token or column
+   ratio gives that width. */
+.page-accordion-content {
+  max-width: 40rem;
+  width: 100%;
+}
