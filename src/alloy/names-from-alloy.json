@@ -1,0 +1,12 @@
+{
+  "about": "Prop names bw-sds took from Alloy after the map in alloy-map.json was made. Kept by hand; ALLOY-MAPPING.md prints it. Remove an entry once the imported map shows the same names.",
+  "entries": [
+    {
+      "export": "Stepper",
+      "alloy": "ProgressTracker",
+      "props": ["steps", "activeIndex", "onStepClick"],
+      "since": "fcef190",
+      "note": "steps is a list of { state, label } and activeIndex counts from 0, as in Alloy. compact stays a bw-sds prop: in Alloy a tracker is compact when its steps have no label."
+    }
+  ]
+}

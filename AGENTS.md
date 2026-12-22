@@ -113,6 +113,8 @@ Three scripts keep the pairing honest. None needs a Figma access token.
     mcr.microsoft.com/playwright:v1.56.1-noble \
     node scripts/story-shots/shoot.cjs --dir dist/storybook --out /shots --filter molecules-
   ```
+- **Alloy map** (`npm run alloy:map -- <path to alignment-alloy-map.json>`). Brings research.alignment's bw-sds to Alloy map into `src/alloy/alloy-map.json`, reduced to what the repo reads; never edit that file by hand, and run `npm run alloy:doc` and `npm run coverage` after it.
+- **Alloy mapping document** (`npm run alloy:doc`). Writes `ALLOY-MAPPING.md` from the map: how each component and prop switches to Alloy, the name traps, the gaps and the by-hand cases.
 
 Two rules the coverage check enforces on every `.figma.ts`:
 
