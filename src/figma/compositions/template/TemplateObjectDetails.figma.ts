@@ -71,7 +71,14 @@ const rail =
     : undefined;
 const aside =
   rail && rail.type === "INSTANCE" ? rail.executeTemplate().example : undefined;
-const children = state === "error" ? nested("EmptyState") : content;
+// While loading the template shows its own skeleton and takes no children;
+// the variant keeps its Content slot underneath, which has no snippet then.
+const children =
+  state === "error"
+    ? nested("EmptyState")
+    : state === "loading"
+      ? "{/* Nothing while loading: the template shows its skeleton */}"
+      : content;
 
 export default {
   id: "TemplateObjectDetails",
