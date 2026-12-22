@@ -450,19 +450,45 @@
 }
 .app-shell-top-nav {
   background: var(--sds-color-background-default-default);
-  border-bottom: var(--sds-size-stroke-border) dashed
-    var(--sds-color-border-default-default);
   box-sizing: border-box;
-  min-height: 4.25rem;
 }
 .app-shell-left-nav {
   align-self: stretch;
   background: var(--sds-color-background-default-default);
-  border-right: var(--sds-size-stroke-border) dashed
-    var(--sds-color-border-default-default);
   box-sizing: border-box;
+  display: flex;
   flex: none;
-  width: 4.375rem;
+}
+/* A panel docked beside the main column: the filter panel of Object
+   Collection (338px) or the widget library of Dashboard (320px). */
+.app-shell-panel {
+  align-self: stretch;
+  background: var(--sds-color-background-default-default);
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+}
+.app-shell-panel-start {
+  border-right: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+  width: 21.125rem;
+}
+.app-shell-panel-end {
+  border-left: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+  width: 20rem;
+}
+.app-shell-panel > * {
+  flex: 1;
+}
+@media (max-width: 768px) {
+  .app-shell-body:has(> .app-shell-panel) {
+    flex-wrap: wrap;
+  }
+  .app-shell-panel {
+    width: 100%;
+  }
 }
 .app-shell-body {
   background: var(--sds-color-background-default-secondary);
@@ -561,10 +587,158 @@
   font-weight: var(--sds-typography-weight-regular);
 }
 .template-view-switcher {
-  align-self: flex-end;
-  border: var(--sds-size-stroke-border) dashed
-    var(--sds-color-border-default-default);
+  align-items: center;
+  color: var(--sds-color-text-default-secondary);
+  display: flex;
+  font: var(--sds-font-body-small);
+  justify-content: center;
+  min-height: 1.375rem;
+}
+.template-action-bar {
+  margin: auto calc(var(--sds-size-space-800) * -1)
+    calc(var(--sds-size-space-800) * -1);
+}
+.template-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-600);
+
+  .skeleton-block {
+    width: 100%;
+  }
+  .template-view-content .skeleton-block {
+    height: 20rem;
+  }
+  > .skeleton-block {
+    height: 15rem;
+  }
+}
+.template-skeleton-tabs {
+  display: flex;
+  gap: var(--sds-size-space-600);
+
+  .skeleton {
+    width: 5rem;
+  }
+}
+
+/* Dashboard: 12 columns, 24px apart. */
+.template-dashboard-grid {
+  display: grid;
+  gap: var(--sds-size-space-600);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.template-dashboard-item {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 12;
+  min-width: 0;
+
+  > * {
+    flex: 1;
+  }
+}
+@media (min-width: 769px) {
+  .template-dashboard-item-3 {
+    grid-column: span 3;
+  }
+  .template-dashboard-item-4 {
+    grid-column: span 4;
+  }
+  .template-dashboard-item-6 {
+    grid-column: span 6;
+  }
+  .template-dashboard-item-8 {
+    grid-column: span 8;
+  }
+}
+
+/* Task flow: the step content is at most 868px wide; a summary of 320px can
+   sit beside it. The bar floats 24px above the bottom, centred under the
+   content. */
+.template-task-flow > .app-shell-body > .app-shell-main {
+  padding-bottom: var(--sds-size-space-600);
+}
+.template-task-flow-body {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--sds-size-space-600);
+
+  @media (max-width: 768px) {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+.template-task-flow-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sds-size-space-600);
+  max-width: 54.25rem;
+  min-width: 0;
+}
+.template-task-flow-summary {
+  flex: none;
+  position: sticky;
+  top: var(--sds-size-space-600);
+  width: 20rem;
+
+  @media (max-width: 768px) {
+    position: static;
+    width: auto;
+  }
+}
+.template-task-flow-bar {
+  bottom: var(--sds-size-space-600);
   box-sizing: border-box;
-  min-height: 2.5rem;
-  min-width: 8rem;
+  margin-top: auto;
+  max-width: 54.25rem;
+  position: sticky;
+  z-index: 1;
+}
+@media (min-width: 769px) {
+  .template-task-flow-bar-beside-summary {
+    max-width: calc(54.25rem + 21.5rem);
+    padding-inline-end: 21.5rem;
+  }
+}
+
+/* Overlays: the flyout sits under the top nav at the top right, 380px wide,
+   without a scrim. */
+.template-overlay-flyout {
+  max-width: calc(100vw - var(--sds-size-space-600));
+  position: fixed;
+  right: var(--sds-size-space-600);
+  top: 4.5rem;
+  width: 23.75rem;
+  z-index: var(--global-stack-dialog-container);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+/* Library: the details column is 340px. */
+.template-library-details {
+  width: 21.25rem;
+}
+
+/* Catalog: a category title over a grid of cards, three to a row. */
+.catalog-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-300);
+
+  h2 {
+    margin: 0;
+  }
+}
+.catalog-group-items {
+  display: grid;
+  gap: var(--sds-size-space-400);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  @media (max-width: 768px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
