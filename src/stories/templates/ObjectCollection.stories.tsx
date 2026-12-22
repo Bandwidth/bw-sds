@@ -8,7 +8,9 @@ import {
   FilterBar,
   FilterPanel,
   FilterRule,
+  ListRow,
   PageHeader,
+  SectionCard,
   TableFooter,
   TemplateObjectCollection,
   type TemplateObjectCollectionProps,
@@ -17,6 +19,7 @@ import {
   Button,
   InputField,
   Pagination,
+  PaginationGap,
   PaginationList,
   PaginationNext,
   PaginationPage,
@@ -24,6 +27,7 @@ import {
   SelectField,
   SelectItem,
   StatusBadge,
+  StepIndicator,
   Tab,
   TabList,
   TableBody,
@@ -32,6 +36,7 @@ import {
   TableRow,
   Tabs,
   TagKeyValue,
+  TextLink,
 } from "primitives";
 import { useState } from "react";
 import type { SortDescriptor } from "react-stately";
@@ -114,26 +119,55 @@ export const ObjectCollectionError: Story = {
   render: (args) => <ObjectCollectionExample {...args} />,
 };
 
+// The content of the states that have no table, as the Figma template draws
+// them. Empty also offers the steps to get started.
 const emptyStates = {
   empty: (
-    <EmptyState
-      message="Nothing here yet"
-      details="Supporting text that says how to get started."
-      actions={<Button>Primary action</Button>}
-    />
+    <>
+      <EmptyState
+        message="No items yet"
+        details="What this collection holds, and why to add the first one"
+        actions={
+          <>
+            <Button>Primary action</Button>
+            <TextLink href="#">Learn more</TextLink>
+          </>
+        }
+      />
+      <SectionCard variant="list" title="Get started">
+        <ListRow
+          label={
+            <StepIndicator state="complete" number={1} label="Setup step" />
+          }
+          action={<TextLink href="#">Done</TextLink>}
+        />
+        <ListRow
+          label={
+            <StepIndicator state="current" number={2} label="Setup step" />
+          }
+          action={<TextLink href="#">Start</TextLink>}
+        />
+        <ListRow
+          label={
+            <StepIndicator state="upcoming" number={3} label="Setup step" />
+          }
+          action={<TextLink href="#">Start</TextLink>}
+        />
+      </SectionCard>
+    </>
   ),
   "no-results": (
     <EmptyState
       message="No results"
-      details="No items match the filters. Change or clear them."
-      actions={<Button variant="neutral">Clear all</Button>}
+      details="Nothing matches this search or these filters"
+      actions={<Button>Clear filters</Button>}
     />
   ),
   error: (
     <EmptyState
-      message="Could not load the list"
-      details="What went wrong, and what to do about it."
-      actions={<Button variant="neutral">Try again</Button>}
+      message="This list could not be loaded"
+      details="Try again. If it keeps failing, contact support."
+      actions={<Button>Try again</Button>}
     />
   ),
 };
@@ -163,7 +197,12 @@ function ObjectCollectionExample({
         <PageHeader
           title="Collection title"
           subtitle="Item count"
-          actions={<Button>Primary action</Button>}
+          actions={
+            <>
+              <Button variant="neutral">Secondary action</Button>
+              <Button>Primary action</Button>
+            </>
+          }
         />
       }
       tabs={
@@ -248,7 +287,9 @@ function ObjectCollectionExample({
         </BulkActionBar>
       }
       tableFooter={
-        <TableFooter range="1 to 4 of 4">
+        <TableFooter
+          range={state === "loading" ? "Loading…" : "Range of total"}
+        >
           <Pagination>
             <PaginationPrevious />
             <PaginationList>
@@ -256,6 +297,10 @@ function ObjectCollectionExample({
                 1
               </PaginationPage>
               <PaginationPage href="?page=2">2</PaginationPage>
+              <PaginationPage href="?page=3">3</PaginationPage>
+              <PaginationGap />
+              <PaginationPage href="?page=67">67</PaginationPage>
+              <PaginationPage href="?page=68">68</PaginationPage>
             </PaginationList>
             <PaginationNext href="?page=2" />
           </Pagination>

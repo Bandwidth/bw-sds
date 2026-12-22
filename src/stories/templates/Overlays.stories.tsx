@@ -12,11 +12,15 @@ import { Flex } from "layout";
 import {
   Button,
   PropertyField,
+  SelectField,
+  SelectItem,
   StatusBadge,
   TableBody,
   TableCell,
   TableHead,
   TableRow,
+  Text,
+  TextSmall,
 } from "primitives";
 import { useState } from "react";
 import { ShellLeftNav, ShellTopNav } from "./templateShell";
@@ -98,7 +102,16 @@ const panels: Record<
   },
   modal: {
     title: "Modal title",
-    children: fields,
+    children: (
+      <>
+        <Text>One sentence on what this does and what will change.</Text>
+        <SelectField label="Label" placeholder="Choose one">
+          <SelectItem id="a">Option A</SelectItem>
+          <SelectItem id="b">Option B</SelectItem>
+        </SelectField>
+        <TextSmall>Affects selected count items</TextSmall>
+      </>
+    ),
     footer: (
       <>
         <Button variant="neutral">Cancel</Button>

@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import {
-  DataTable,
-  DataTableColumn,
   DropZone,
+  ListRow,
   PageHeader,
   SectionCard,
   TemplateTaskFlow,
@@ -15,18 +14,17 @@ import {
   CheckboxField,
   InputField,
   Notification,
+  ProgressBar,
   PropertyField,
   RadioField,
   RadioGroup,
+  Search,
   SelectField,
   SelectItem,
   StatusBadge,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
   Text,
   TextLink,
+  TextSmall,
   TextStrong,
 } from "primitives";
 import { useState } from "react";
@@ -121,29 +119,42 @@ export const TaskFlowThrough: StoryObj<typeof TemplateTaskFlow> = {
 
 const selectStep = (
   <SectionCard
-    title="Section title"
-    subHeading="What to choose from, e.g. available numbers"
+    title="Step title"
+    subHeading="What the person is choosing and why"
   >
-    <DataTable aria-label="Items to choose from" selectionMode="multiple">
-      <TableHead>
-        <DataTableColumn id="one" isRowHeader>
-          Column header
-        </DataTableColumn>
-        <DataTableColumn id="two">Column header</DataTableColumn>
-        <DataTableColumn id="three">Column header</DataTableColumn>
-      </TableHead>
-      <TableBody>
-        {["Item one", "Item two", "Item three", "Item four"].map((name) => (
-          <TableRow key={name} id={name}>
-            <TableCell>{name}</TableCell>
-            <TableCell>Value</TableCell>
-            <TableCell>
-              <StatusBadge status="active" />
-            </TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </DataTable>
+    <Flex gap="300">
+      <div style={{ flex: 1 }}>
+        <Search aria-label="Search" placeholder="Search" />
+      </div>
+      {["first", "second"].map((key) => (
+        <div key={key} style={{ flex: "none", width: "9rem" }}>
+          <SelectField aria-label={`Filter, ${key}`} placeholder="Filter">
+            <SelectItem id="a">Option A</SelectItem>
+            <SelectItem id="b">Option B</SelectItem>
+          </SelectField>
+        </div>
+      ))}
+    </Flex>
+    <SectionCard variant="list" aria-label="Results">
+      {[true, true, false, false, false].map((isSelected, index) => (
+        <ListRow
+          key={index}
+          leading={
+            <CheckboxField
+              aria-label={`Select result item ${index + 1}`}
+              defaultSelected={isSelected}
+            />
+          }
+          label="Result item"
+        >
+          <TextSmall>Attribute</TextSmall>
+          <TextSmall>Attribute</TextSmall>
+        </ListRow>
+      ))}
+    </SectionCard>
+    <TextSmall>
+      Selected count · <TextLink href="#">Load more results</TextLink>
+    </TextSmall>
   </SectionCard>
 );
 
@@ -204,7 +215,10 @@ const reviewStep = (
   <>
     <Notification variant="alert" icon={<IconAlertTriangle size="20" />}>
       <TextStrong>Before you submit</TextStrong>
-      <Text>Impact and anything that cannot be undone.</Text>
+      <Text>
+        Impact and anything that cannot be undone, e.g. cost, or numbers that
+        stop working.
+      </Text>
     </Notification>
     {["one", "two"].map((key) => (
       <SectionCard
@@ -217,6 +231,7 @@ const reviewStep = (
             <PropertyField label="Label" value="Value" />
             <PropertyField label="Label" value="Value" />
             <PropertyField label="Label" value="Value" />
+            <PropertyField label="Label" value="Value" />
           </Flex>
         </dl>
       </SectionCard>
@@ -226,22 +241,35 @@ const reviewStep = (
 );
 
 const resultStep = (
-  <SectionCard title="Result title" subHeading="What happened, in one line">
-    <dl style={{ margin: 0 }}>
-      <Flex direction="column" gap="300">
-        <PropertyField
-          direction="horizontal"
-          label="Succeeded"
-          value={<StatusBadge status="active" />}
-        />
-        <PropertyField
-          direction="horizontal"
-          label="Failed"
-          value={<StatusBadge status="failed" />}
-        />
-        <PropertyField direction="horizontal" label="Reference" value="Value" />
-      </Flex>
-    </dl>
+  <SectionCard title="Result title" subHeading="What happened, in one sentence">
+    <Flex alignSecondary="center" gap="300" wrap>
+      <StatusBadge status="active" />
+      <StatusBadge status="pending" />
+      <StatusBadge status="failed" />
+      <TextSmall>Counts per outcome</TextSmall>
+    </Flex>
+    <ProgressBar
+      aria-label="Progress"
+      value={25}
+      status="Status message while the rest finishes"
+    />
+    <SectionCard variant="list" aria-label="Failed items">
+      {["one", "two", "three"].map((key) => (
+        <ListRow
+          key={key}
+          fill="content"
+          label="Item"
+          action={
+            <Button variant="subtle" size="small">
+              Retry
+            </Button>
+          }
+        >
+          <StatusBadge status="failed" />
+          <TextSmall>Reason it failed and how to fix it</TextSmall>
+        </ListRow>
+      ))}
+    </SectionCard>
   </SectionCard>
 );
 
@@ -312,7 +340,7 @@ function TaskFlowExample({
       }
       primaryAction={
         step === "result"
-          ? { label: "Done", onPress: onNext }
+          ? { label: "Go to the result", onPress: onNext }
           : { label: primaryLabel[step], onPress: onNext }
       }
     >

@@ -12,7 +12,7 @@ import {
   TemplateObjectDetails,
   type TemplateObjectDetailsProps,
 } from "compositions";
-import { IconInfo, IconMoreHorizontal } from "icons";
+import { IconAlertTriangle, IconInfo, IconMoreHorizontal } from "icons";
 import { Flex } from "layout";
 import {
   AccountPath,
@@ -25,8 +25,10 @@ import {
   Notification,
   ProgressBar,
   PropertyField,
+  Search,
   SelectField,
   SelectItem,
+  Skeleton,
   StatusBadge,
   Tab,
   TableBody,
@@ -35,9 +37,11 @@ import {
   TableRow,
   TabList,
   Tabs,
+  Tag,
   TagKeyValue,
   Text,
   TextLink,
+  TextSmall,
   TextStrong,
 } from "primitives";
 import { Placeholder, ShellLeftNav, ShellTopNav } from "./templateShell";
@@ -84,7 +88,7 @@ const defaults: StoryArgs = {
   hasFocusedViews: true,
   hasMoreViews: true,
   hasCountryView: true,
-  hasWidgets: false,
+  hasWidgets: true,
   hasRightRail: true,
   hasActionBar: false,
 };
@@ -110,8 +114,8 @@ export const ObjectDetailsError: Story = {
   render: (args) => <ObjectDetailsExample {...args} />,
 };
 export const ObjectDetailsActionBar: Story = {
-  name: "Object Details (action bar and widgets)",
-  args: { ...defaults, hasActionBar: true, hasWidgets: true },
+  name: "Object Details (action bar, no widgets)",
+  args: { ...defaults, hasActionBar: true, hasWidgets: false },
   render: (args) => <ObjectDetailsExample {...args} />,
 };
 
@@ -137,9 +141,14 @@ function ObjectDetailsExample({
         header={null}
       >
         <EmptyState
-          message="Could not load this item"
-          details="What went wrong, and what to do about it."
-          actions={<Button variant="neutral">Try again</Button>}
+          message="This page could not be loaded"
+          details="Try again. If it keeps failing, contact support."
+          actions={
+            <>
+              <Button>Try again</Button>
+              <TextLink href="#">Go back</TextLink>
+            </>
+          }
         />
       </TemplateObjectDetails>
     );
@@ -160,8 +169,20 @@ function ObjectDetailsExample({
             </ButtonGroup>
           }
         >
-          <Identifier value="Object identifier" />
-          <Country code="XX" name="Country" />
+          {state === "loading" ? (
+            <>
+              <Skeleton style={{ width: "16rem" }} />
+              <Skeleton style={{ width: "8rem" }} />
+            </>
+          ) : (
+            <>
+              <Identifier value="Object identifier" />
+              <Country code="XX" name="Country" />
+              <Tag scheme="neutral" variant="secondary">
+                Type
+              </Tag>
+            </>
+          )}
         </ObjectHeader>
       }
       status={
@@ -174,7 +195,11 @@ function ObjectDetailsExample({
             }
             action={<TextLink href="#">View history</TextLink>}
           >
-            <ProgressBar aria-label="Progress" value={25} />
+            <ProgressBar
+              aria-label="Progress"
+              value={25}
+              status="Provisioning messaging…"
+            />
           </StatusRegion>
         )
       }
@@ -210,6 +235,9 @@ function ObjectDetailsExample({
                   <Tab id="overview">Overview</Tab>
                   <Tab id="view-2">View 2</Tab>
                   <Tab id="view-3">View 3</Tab>
+                  <Tab id="view-4">View 4</Tab>
+                  <Tab id="view-5">View 5</Tab>
+                  <Tab id="view-6">View 6</Tab>
                 </TabList>
               </Tabs>
               {hasMoreViews && (
@@ -265,6 +293,8 @@ function ObjectDetailsExample({
         <dl style={{ margin: 0 }}>
           <Flex wrap gap="600">
             <PropertyField label="Label" value="Value" />
+            <PropertyField label="Label" value="Value" />
+            <PropertyField label="Label" value="Value" />
             <PropertyField
               label="Label"
               value={<StatusBadge status="active" />}
@@ -277,72 +307,106 @@ function ObjectDetailsExample({
         </dl>
       </SectionCard>
       <SectionCard
-        title="Repeating group"
-        headerActions={<Button size="small">Add item</Button>}
+        title="Section title"
+        headerActions={
+          <Button size="small" variant="neutral">
+            Add item
+          </Button>
+        }
       >
-        <GroupItem
-          title="Item title"
-          action={<TextLink href="#">Edit</TextLink>}
-        >
-          <dl style={{ margin: 0 }}>
-            <PropertyField label="Label" value="Value" />
-          </dl>
-        </GroupItem>
-        <GroupItem
-          title="Item title"
-          action={<TextLink href="#">Edit</TextLink>}
-        >
-          <dl style={{ margin: 0 }}>
-            <PropertyField label="Label" value="Value" />
-          </dl>
-        </GroupItem>
+        <Flex gap="400">
+          {["one", "two"].map((key) => (
+            <GroupItem
+              key={key}
+              title="Item title"
+              action={<TextLink href="#">Edit</TextLink>}
+              style={{ flex: 1 }}
+            >
+              <dl style={{ margin: 0 }}>
+                <Flex direction="column" gap="200">
+                  <PropertyField
+                    direction="horizontal"
+                    label="Label"
+                    value="Value"
+                  />
+                  <PropertyField
+                    direction="horizontal"
+                    label="Label"
+                    value="Value"
+                  />
+                </Flex>
+              </dl>
+            </GroupItem>
+          ))}
+        </Flex>
       </SectionCard>
       <SectionCard variant="list" title="Related objects">
-        <ListRow
-          label="Related object type"
-          action={
-            <Button size="small" variant="subtle">
-              Change
-            </Button>
-          }
-        >
-          <LinkedIndicator state="linked" packageName="Package name" />
-        </ListRow>
-        <ListRow
-          label="Related object type"
-          action={
-            <Button size="small" variant="subtle">
-              Assign
-            </Button>
-          }
-        >
-          <LinkedIndicator state="none" />
-        </ListRow>
+        {(["linked", "none", "linked"] as const).map((linkState, index) => (
+          <ListRow
+            key={index}
+            fill="content"
+            label={<TextSmall>Related object type</TextSmall>}
+            action={
+              <Button size="small" variant="subtle">
+                {linkState === "none" ? "Assign" : "Change"}
+              </Button>
+            }
+          >
+            <LinkedIndicator state={linkState} packageName="Package name" />
+          </ListRow>
+        ))}
       </SectionCard>
       <SectionCard
         title="Related collection"
-        headerActions={<Button size="small">Add item</Button>}
+        subHeading="Used by count"
+        headerActions={
+          <Button size="small" variant="neutral">
+            Assign items
+          </Button>
+        }
       >
-        <DataTable aria-label="Related items">
+        <Notification variant="alert" icon={<IconAlertTriangle size="20" />}>
+          <TextStrong>Warning title</TextStrong>
+          <Text>
+            Changes here update every linked item. Overridden items are not
+            affected.
+          </Text>
+        </Notification>
+        <Search aria-label="Search" placeholder="Search" />
+        <DataTable aria-label="Related items" selectionMode="multiple">
           <TableHead>
-            <DataTableColumn id="one" isRowHeader>
+            <DataTableColumn id="one" allowsSorting isRowHeader>
               Column header
             </DataTableColumn>
-            <DataTableColumn id="two">Column header</DataTableColumn>
-            <DataTableColumn id="three">Column header</DataTableColumn>
+            <DataTableColumn id="two" allowsSorting>
+              Column header
+            </DataTableColumn>
+            <DataTableColumn id="three" allowsSorting>
+              Column header
+            </DataTableColumn>
           </TableHead>
           <TableBody>
-            {["Item one", "Item two", "Item three"].map((name) => (
-              <TableRow key={name} id={name}>
-                <TableCell>{name}</TableCell>
-                <TableCell>Value</TableCell>
-                <TableCell>
-                  <StatusBadge status="active" />
-                </TableCell>
-              </TableRow>
-            ))}
+            {(["linked", "overridden", "linked"] as const).map(
+              (linkState, index) => (
+                <TableRow key={index} id={`item-${index}`}>
+                  <TableCell>
+                    <TextLink href="#">Item name</TextLink>
+                  </TableCell>
+                  <TableCell>
+                    <LinkedIndicator
+                      state={linkState}
+                      packageName="Package name"
+                    />
+                  </TableCell>
+                  <TableCell>
+                    <StatusBadge status="active" />
+                  </TableCell>
+                </TableRow>
+              ),
+            )}
           </TableBody>
         </DataTable>
+        <TextLink href="#">View all in collection</TextLink>
       </SectionCard>
     </TemplateObjectDetails>
   );

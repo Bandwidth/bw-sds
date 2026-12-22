@@ -87,7 +87,11 @@ function DashboardExample({ state }: { state: State }) {
       header={
         <PageHeader
           title="Dashboard title"
-          subtitle={isCustomizing ? "Customizing" : "Time range"}
+          subtitle={
+            isCustomizing
+              ? "Customizing"
+              : "Dashboard description or last updated"
+          }
           actions={
             isCustomizing ? (
               <ButtonGroup align="end">
@@ -101,7 +105,19 @@ function DashboardExample({ state }: { state: State }) {
                 <Button size="small">Done</Button>
               </ButtonGroup>
             ) : (
-              <Button variant="neutral">Customize</Button>
+              <>
+                <div style={{ flex: "none", width: "10rem" }}>
+                  <SelectField aria-label="Dashboard" placeholder="Dashboard">
+                    <SelectItem id="a">Dashboard</SelectItem>
+                  </SelectField>
+                </div>
+                <div style={{ flex: "none", width: "10rem" }}>
+                  <SelectField aria-label="Time range" placeholder="Time range">
+                    <SelectItem id="a">Time range</SelectItem>
+                  </SelectField>
+                </div>
+                <Button variant="neutral">Customize</Button>
+              </>
             )
           }
         />
