@@ -1,0 +1,17 @@
+import { Button, Typography } from "@bw/alloy-react";
+import { ButtonDanger } from "primitives";
+
+export function Remove({ remove }: { remove: () => void }) {
+  return (
+    <>
+      <Typography variant="h1">Remove the number</Typography>
+      <Button size="sm" aria-label="Remove the number" color="danger">
+        Remove
+      </Button>
+      <Button color="neutral">Remove</Button>
+      <Button color="danger" />
+    </>
+  );
+}
+
+export const danger = { component: ButtonDanger };

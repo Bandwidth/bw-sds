@@ -11,12 +11,13 @@ import { join } from "node:path";
 import {
   REASONS,
   describeRowPlan,
-  isInstruction,
+  fixedProp,
   linePlan,
   loadMap,
   repoRoot,
   rowPlan,
   switchKind,
+  trapIndex,
 } from "./lib/rules.mjs";
 
 const map = loadMap();
@@ -27,7 +28,8 @@ const registryPath = join(
 const transforms = existsSync(registryPath)
   ? (await import(registryPath)).transforms
   : {};
-const options = { transforms };
+const trapsByName = trapIndex(map);
+const options = { transforms, traps: trapsByName };
 
 const code = (text) => `\`${text}\``;
 const cell = (text) =>
@@ -80,39 +82,75 @@ add(
     "3. **Work through the by-hand list.** Everything the codemod leaves alone is printed as `file:line component prop: why`, with the map's note as the how-to. The reasons are listed below.",
   ].join("\n"),
 );
-add("What the codemod does with a row:");
+add(
+  "The map itself says what a codemod may do, in a `codemod` field on every row and every prop line (`meta.for_a_codemod` in the map describes the values). The codemod reads that field and nothing else to decide; it does not work anything out from the status, the confidence or the notes.",
+);
+add("What the codemod does with a row, by its `codemod` value:");
 add(
   [
-    "- **codemod**: the import and the element are renamed, and each prop follows its line.",
-    "- **codemod, transform**: one of the hand-written transforms in `scripts/alloy/codemod/transforms/` rewrites the structure. Where the code is written in a way the transform does not cover, the element is left and listed.",
-    "- **by hand**: left as it is and listed, with the reason.",
-    "- **stays**: Alloy has no counterpart, or it is a marketing block. Left as it is and named once in the summary.",
+    "- **apply lines**: the import and the element are renamed, the props the map fixes on the Alloy side (`alloy_fixed_props`) are added, and each prop follows its line. Shown as **codemod** in the tables.",
+    "- **by hand**: left as it is and listed with the map's reason: the pairing is a guess (`guess`), the structure differs (`no transform`, with the map's `structure` sentence), or it is built from several Alloy components or driven by data (`composed`). Where one of the hand-written transforms in `scripts/alloy/codemod/transforms/` covers the row, the transform rewrites the structure instead (**codemod, transform**); where the code is written in a way the transform does not cover, the element is left and listed.",
+    "- **refuse**: Alloy has no counterpart. Left as it is and named once in the summary (**stays**).",
+    "- **skip**: a marketing block. Left as it is and named once in the summary (**stays**).",
   ].join("\n"),
 );
 add("What the codemod does with a prop line of a switched element:");
 add(
   [
-    "- status `same`: nothing.",
-    "- status `renamed` or `values differ`, pointing at one prop of the counterpart: the attribute is renamed and literal values are mapped. This covers the react-aria convention names (`isDisabled`, `onPress`, `isInvalid`, `description`, `errorMessage` and the like), which the map lists per component.",
-    `- by hand: ${[
-      "different shape",
-      "bwsds only",
-      "needs a person",
-      "several props to one",
-      "children to prop",
-      "prop to children",
+    "- **keep**: nothing.",
+    "- **rename**, **map values**, **rename and map values**: the attribute is renamed and literal values are mapped from `values`. A value the map gives an instruction for (`value_instructions`) or lists as not mapped is left and listed.",
+    `- **no target**: left and listed (\`bwsds only\`: ${REASONS["bwsds only"]}).`,
+    `- **by hand**: left and listed, by the map's reason: ${[
       "guess",
+      "different shape",
       "value not mapped",
+      "attribute",
+    ]
+      .map((reason) => `${REASONS[reason]} (\`${reason}\`)`)
+      .join("; ")}.`,
+    `- Listed as well: ${[
       "value not literal",
       "not in the map",
-      "attribute",
+      "several props to one",
+      "fixed prop",
+      "required in Alloy",
+      "spread props",
     ]
       .map((reason) => `${REASONS[reason]} (\`${reason}\`)`)
       .join("; ")}.`,
   ].join("\n"),
 );
 add(
-  "`auto` in the map says a line was derived by the map's generator (same name, or a convention name). It is not what decides whether the codemod applies a line; the rules above are.",
+  "A convention name (`isDisabled`, `onPress`, `isRequired` and the like) is renamed where its line says `rename`, and held back where the map marks that line a guess. `auto` in the map says a line was derived by the map's generator; it is not permission.",
+);
+add("Three more fields of the map are obeyed:");
+add(
+  [
+    "- **traps** (section Name traps): a component is never renamed to the Alloy name its trap warns about; a trapped prop is never renamed, and when Alloy has a prop of the same name with another meaning, the element that carries it is not switched at all. `--apply-guesses` does not pass a trap.",
+    "- **only_inside**: a row whose mapping holds only inside a parent is switched only there; anywhere else it is listed (`only inside`).",
+    "- **icons.bwsds_module**: the module icon imports are recognised by.",
+  ].join("\n"),
+);
+add(
+  "Where the codemod is stricter than the map, because the map leaves it open:",
+);
+add(
+  [
+    `- A row marked "apply lines" whose Alloy counterpart is not exported from the package is by hand (\`not exported\`): ${
+      exportsList
+        .filter(([, row]) => row.codemod === "apply lines" && !row.alloy.public)
+        .map(([name]) => code(name))
+        .join(", ") || "none now"
+    }.`,
+    `- A text style the text table marks by hand is by hand whatever its row says (\`text by hand\`): ${
+      exportsList
+        .filter(([, row]) => row.codemod === "apply lines" && row.text?.by_hand)
+        .map(([name]) => code(name))
+        .join(", ") || "none now"
+    }.`,
+    "- A rename is applied only when the line points at exactly one prop of the counterpart itself and neither side is `children`; a value is mapped only when it is written as a literal.",
+    '- `--apply-guesses` applies what the map holds back only because the pairing is a guess: a guessed row is switched, and a guessed line follows its status (same name kept, renamed, values mapped). Everything applied that way is printed under "changed, and worth a look".',
+  ].join("\n"),
 );
 
 // ---- (b) One table per level ----------------------------------------------
@@ -134,10 +172,12 @@ const componentRow = (component) => {
       ? `none (nearest ${code(component.nearest)})`
       : "none";
   const how = row
-    ? describeRowPlan(rowPlan(row, options))
-    : component.alloy
-      ? "nothing to switch yet"
-      : `stays: ${REASONS[switchKind(component) === "marketing" ? "marketing" : "no counterpart"]}`;
+    ? describeRowPlan(rowPlan(row, options), row)
+    : component.codemod === "skip"
+      ? `stays: ${REASONS.marketing}`
+      : component.codemod === "refuse"
+        ? `stays: ${REASONS["no counterpart"]}`
+        : "nothing to switch yet";
   return [
     component.figma_name,
     bwsds,
@@ -190,48 +230,95 @@ add(
           : "none",
       row.match,
       row.confidence,
-      describeRowPlan(rowPlan(row, options)),
+      describeRowPlan(rowPlan(row, options), row),
     ]),
   ),
 );
 
-// ---- (c) Props that are not the same --------------------------------------
+// ---- (c) Props the codemod does not simply keep ----------------------------
 add("## Props that differ");
 add(
-  "Per bw-sds export with an Alloy counterpart, the prop lines that are not `same`. Props with the same name and values are left out, and so are the props only Alloy has (their number is given, and the required ones are named).",
+  "Per bw-sds export with an Alloy counterpart, the prop lines whose `codemod` is not `keep`, with what the codemod does. Props that are kept are left out, and so are the props only Alloy has (their number is given, and the required ones are named). A row the codemod leaves alone is listed too: its lines are what the person switching it needs.",
 );
-const valuesText = (values) =>
-  Object.entries(values)
-    .map(
-      ([from, to]) => `${code(from)} to ${isInstruction(to) ? to : code(to)}`,
-    )
-    .join(", ");
+const valuesText = (line) =>
+  [
+    ...Object.entries(line.values ?? {}).map(
+      ([from, to]) => `${code(from)} to ${code(to)}`,
+    ),
+    ...Object.entries(line.value_instructions ?? {}).map(
+      ([from, to]) => `${code(from)}: ${to.replace(/^\(|\)$/g, "")} (by hand)`,
+    ),
+    ...(line.values_not_mapped ?? []).map(
+      (from) => `${code(from)}: no Alloy value (by hand)`,
+    ),
+  ].join(", ");
+const names = (lines) => lines.map((line) => code(line.bwsds)).join(", ");
 for (const [name, row] of exportsList) {
   if (!row.alloy) continue;
-  const lines = row.props.filter((line) => line.status !== "same");
+  const lines = row.props.filter((line) => line.codemod !== "keep");
   const required = row.alloy_only.required;
   if (lines.length === 0 && required.length === 0 && !row.note) continue;
   const plan = rowPlan(row, options);
   add(`### ${code(name)} to ${code(row.alloy.export)}`);
-  const head = [`${row.match}, ${row.confidence}; ${describeRowPlan(plan)}.`];
+  const head = [
+    `${row.match}, ${row.confidence}; ${describeRowPlan(plan, row)}.`,
+  ];
+  if (row.structure) head.push(`Structure: ${row.structure}.`);
+  if (row.only_inside) {
+    head.push(
+      `Only inside ${row.only_inside.bwsds_parents.map(code).join(" or ")}.${note(row.only_inside.note)}`,
+    );
+  }
+  if (plan.kind !== "switch" && row.alloy_fixed_props) {
+    head.push(
+      `Set on the Alloy side: ${Object.entries(row.alloy_fixed_props)
+        .map(([prop, value]) => code(fixedProp(prop, value)))
+        .join(" ")}.`,
+    );
+  }
   if (row.note) head.push(row.note);
   add(head.join(" "));
   const bullets = [];
-  for (const line of lines.filter((l) => l.status !== "bwsds only")) {
-    const linePlanned = linePlan(row, line);
-    const how =
-      linePlanned.kind === "rename"
-        ? "codemod"
-        : `by hand (${linePlanned.reason})`;
+  // A guess on a prop with the same name, a DOM attribute and a prop with no
+  // target each say the same thing for every prop: one bullet per kind.
+  const sameGuess = [];
+  const attributes = [];
+  const only = [];
+  for (const line of lines) {
+    const planned = linePlan(row, line, options);
+    if (line.codemod === "no target") {
+      only.push(line);
+    } else if (planned.reason === "attribute") {
+      attributes.push(line);
+    } else if (
+      planned.reason === "guess" &&
+      line.status === "same" &&
+      !line.note
+    ) {
+      sameGuess.push(line);
+    } else {
+      const how =
+        planned.kind === "rename"
+          ? "codemod"
+          : `by hand (${planned.reason})${planned.reason === "name trap" ? `: ${planned.note}` : ""}`;
+      const values = valuesText(line);
+      bullets.push(
+        `- ${code(line.bwsds)} to ${code(line.alloy)}: ${line.status}, ${line.confidence}; ${how}.${values ? ` Values: ${values}.` : ""}${note(line.note)}`,
+      );
+    }
+  }
+  if (sameGuess.length) {
     bullets.push(
-      `- ${code(line.bwsds)} to ${code(line.alloy)}: ${line.status}, ${line.confidence}; ${how}.${line.values ? ` Values: ${valuesText(line.values)}.` : ""}${note(line.note)}`,
+      `- Same name in Alloy, held back as a guess: ${names(sameGuess)}.`,
     );
   }
-  const only = lines.filter((line) => line.status === "bwsds only");
-  if (only.length) {
+  if (attributes.length) {
     bullets.push(
-      `- Only in bw-sds, by hand: ${only.map((line) => code(line.bwsds)).join(", ")}.`,
+      `- DOM attributes bw-sds code passes; ${REASONS.attribute}: ${names(attributes)}.`,
     );
+  }
+  if (only.length) {
+    bullets.push(`- Only in bw-sds, by hand: ${names(only)}.`);
   }
   if (row.alloy_only.count) {
     bullets.push(
@@ -241,82 +328,140 @@ for (const [name, row] of exportsList) {
   if (bullets.length) add(bullets.join("\n"));
 }
 
-// ---- (d) Name traps -------------------------------------------------------
-add("## Name traps");
+// ---- Templates ------------------------------------------------------------
+const headerRows = exportsList.filter(([, row]) =>
+  row.props.some(
+    (line) =>
+      line.bwsds === "header" &&
+      line.status === "different shape" &&
+      line.codemod === "by hand",
+  ),
+);
+add("## Templates: the header is switched by hand");
 add(
-  "Names that exist on both sides and are not each other's counterpart. This is why nothing is switched by matching names.",
+  `A bw-sds template has a \`header\` slot: a node, usually a \`PageHeader\`. The Alloy template takes \`header\` as an object of \`Header\` props, which it hands to \`Page\`. The map marks that line a change of shape, so the codemod leaves \`header\` as written and lists it; the person switching the screen turns the node's props into the object. This holds for ${headerRows.map(([name]) => code(name)).join(", ")}.`,
 );
-const alloyNames = new Set([
-  ...map.alloy_without_bwsds,
-  ...exportsList
-    .filter(([, row]) => row.alloy?.public)
-    .map(([, row]) => row.alloy.export),
-]);
-const byLower = new Map(
-  [...alloyNames].map((name) => [name.toLowerCase(), name]),
-);
-const traps = [];
-for (const [name, row] of exportsList) {
-  const twin = byLower.get(name.toLowerCase());
-  if (twin && row.alloy?.export !== twin) {
-    traps.push(
-      `- bw-sds ${code(name)} is not Alloy ${code(twin)}. ${row.alloy ? `Its counterpart is ${code(row.alloy.export)}.` : "It has no counterpart."}${row.note ? ` ${row.note}` : ""}`,
-    );
-  }
-}
-const fieldTwins = new Map();
-for (const [name, row] of exportsList) {
-  if (!row.alloy?.public) continue;
-  const twin = byLower.get(`${row.alloy.export}Field`.toLowerCase());
-  if (!twin || twin === row.alloy.export) continue;
-  if (!fieldTwins.has(twin))
-    fieldTwins.set(twin, { alloy: row.alloy.export, from: [] });
-  fieldTwins.get(twin).from.push(name);
-}
-for (const [twin, { alloy, from }] of fieldTwins) {
-  traps.push(
-    `- Alloy exports both ${code(alloy)} and ${code(twin)}. The counterpart of bw-sds ${from.map(code).join(", ")} is ${code(alloy)}, not ${code(twin)}.`,
-  );
-}
-add(traps.join("\n"));
-add(
-  `Icons have the same trap: ${count(map.icons.same_name_different_picture.length, "icon name")} exist on both sides and draw different things (section Icons).`,
-);
-
-// ---- (e) Gaps -------------------------------------------------------------
-const gaps = map.components.filter(
-  (component) => switchKind(component) === "no-counterpart",
-);
-const gapNote = (component) => rowOf(component)?.note ?? component.note ?? "";
-const gapName = (component) =>
-  `${component.figma_name}${component.bwsds?.export ? ` (${code(component.bwsds.export)})` : component.planned_export ? ` (planned ${code(component.planned_export)})` : ""}`;
-const lacks = gaps.filter((component) => !component.nearest);
-const composable = gaps.filter((component) => component.nearest);
-add(`## App components with no Alloy counterpart (${gaps.length})`);
-add(
-  "These stay bw-sds components after a switch, until Alloy gains a counterpart or the screen is rebuilt from Alloy parts. The map has no field that says which of the two it is; the split below is by its `nearest` field: where the map names a nearest Alloy component, its note says how the same thing is put together in Alloy.",
-);
-add(`### Alloy lacks it (${lacks.length})`);
-add(
-  lacks
-    .map((component) => `- ${gapName(component)}. ${gapNote(component)}`)
-    .join("\n"),
-);
-add(`### Can be put together from Alloy components (${composable.length})`);
 add(
   table(
-    ["Component", "Nearest in Alloy", "How (the map's note)"],
-    composable.map((component) => [
-      gapName(component),
-      code(component.nearest),
-      gapNote(component),
+    ["bw-sds template", "Alloy", "The map's note on `header`"],
+    headerRows.map(([name, row]) => [
+      code(name),
+      `${code(row.alloy.export)} (${importOf(row.alloy)})`,
+      row.props.find((line) => line.bwsds === "header").note,
     ]),
   ),
 );
 
+// ---- (d) Name traps -------------------------------------------------------
+add("## Name traps");
+add(
+  "From the map's `traps` list: names a codemod must refuse to carry over by name. This is why nothing is switched by matching names. The codemod never writes the name in the second column for the export in the first.",
+);
+const componentTraps = map.traps.filter((trap) => trap.kind === "component");
+const propTraps = map.traps.filter((trap) => trap.kind === "prop");
+const pointerTraps = map.traps.filter((trap) => trap.kind === "pointer");
+add(
+  table(
+    ["bw-sds export", "Not Alloy's", "Use", "Why"],
+    componentTraps.map((trap) => [
+      code(trap.bwsds),
+      code(trap.alloy_same_name),
+      trap.use ? code(trap.use) : "nothing: no counterpart",
+      trap.why,
+    ]),
+  ),
+);
+add("Props:");
+add(
+  table(
+    ["bw-sds prop", "Not Alloy's", "Use", "Why", "What the codemod does"],
+    propTraps.map((trap) => [
+      code(trap.bwsds),
+      trap.alloy_same_name ? code(trap.alloy_same_name) : "(no such prop)",
+      trap.use ? code(trap.use) : "",
+      trap.why,
+      trap.alloy_same_name
+        ? "an element that carries it is not switched, and is listed"
+        : "never renamed, always listed",
+    ]),
+  ),
+);
+add("And two whole lists:");
+add(
+  pointerTraps.map((trap) => `- ${code(trap.where)}: ${trap.why}.`).join("\n"),
+);
+add(
+  `For the icons that is ${count(map.icons.same_name_different_picture.length, "icon name")} (section Icons); for the text styles the table in section Text styles.`,
+);
+
+// ---- (e) Gaps -------------------------------------------------------------
+// The map's `gap` says which kind of gap a row with no counterpart is.
+const gaps = exportsList.filter(([, row]) => row.codemod === "refuse");
+const figmaNameOf = new Map(
+  map.components
+    .filter((component) => component.bwsds?.export)
+    .map((component) => [component.bwsds.export, component.figma_name]),
+);
+const gapRow = ([name, row]) => [
+  code(name),
+  figmaNameOf.get(name) ?? "",
+  row.nearest ? code(row.nearest) : "",
+  row.note,
+];
+const lacks = gaps.filter(([, row]) => row.gap === "Alloy lacks it");
+const coveredKinds = [
+  "compose from Alloy components",
+  "built into an Alloy component",
+  "native element",
+];
+const unknownGaps = gaps.filter(
+  ([, row]) => row.gap !== "Alloy lacks it" && !coveredKinds.includes(row.gap),
+);
+if (unknownGaps.length) {
+  throw new Error(
+    `Unknown gap value in the map: ${unknownGaps.map(([name, row]) => `${name}: "${row.gap}"`).join(", ")}`,
+  );
+}
+add(`## bw-sds exports with no Alloy counterpart (${gaps.length})`);
+add(
+  `The map marks these \`refuse\`: the codemod leaves them as they are. Its \`gap\` field says which of two things that means. ${gaps.filter(([name]) => figmaNameOf.has(name)).length} of them are Figma components (named in the second column); the rest are parts and helpers.`,
+);
+add(`### Alloy lacks it (${lacks.length})`);
+add(
+  "These stay bw-sds components after a switch, until Alloy gains a counterpart.",
+);
+add(
+  table(
+    ["bw-sds export", "Figma component", "Nearest in Alloy", "The map's note"],
+    lacks.map(gapRow),
+  ),
+);
+add(
+  `### Can be put together from Alloy, or is a native element (${gaps.length - lacks.length})`,
+);
+add(
+  "Nothing is missing in Alloy for these; the screen is written differently there. The note says how.",
+);
+for (const kind of coveredKinds) {
+  const rows = gaps.filter(([, row]) => row.gap === kind);
+  if (!rows.length) continue;
+  add(`**${capital(kind)}** (${rows.length})`);
+  add(
+    table(
+      [
+        "bw-sds export",
+        "Figma component",
+        "Nearest in Alloy",
+        "The map's note",
+      ],
+      rows.map(gapRow),
+    ),
+  );
+}
+
 // ---- (f) Marketing blocks -------------------------------------------------
 const marketing = map.components.filter(
-  (component) => switchKind(component) === "marketing",
+  (component) => component.codemod === "skip",
 );
 add(
   `## Marketing blocks (${marketing.length}): not part of the app, no switch needed`,
@@ -374,11 +519,65 @@ if (taken.length) {
   );
 }
 
+// ---- Navigation -----------------------------------------------------------
+const navigation = map.navigation;
+add("## Navigation entries");
+add(
+  `Alloy's navigation is data: ${Object.entries(navigation.alloy_components)
+    .map(
+      ([name, component]) =>
+        `${code(name)} takes ${code(component.prop)} (${component.use_for})`,
+    )
+    .join("; ")}. ${navigation.active_item}`,
+);
+add(
+  `No transform writes the entries yet, so these rows are by hand; the map's \`navigation\` block gives what a person (or a later transform) needs. The keys of one bw-sds ${code(navigation.bwsds_item_type.name)} (${navigation.bwsds_item_type.used_by.map(code).join(", ")}) against one Alloy entry:`,
+);
+add(
+  table(
+    ["bw-sds key", "Alloy key", "Codemod", "Note"],
+    navigation.item_keys.map((key) => [
+      code(key.bwsds),
+      key.alloy ? code(key.alloy) : "none",
+      key.codemod,
+      key.note ?? "",
+    ]),
+  ),
+);
+add("Which Alloy component applies:");
+add(
+  Object.entries(navigation.which_applies)
+    .map(([name, target]) => `- ${code(name)}: ${target}.`)
+    .join("\n"),
+);
+add(
+  "Where the navigation is written as elements, their props become keys of one entry:",
+);
+add(
+  table(
+    ["bw-sds element", "Into", "Props to keys", "Dropped"],
+    Object.entries(navigation.element_props_to_item_keys).map(
+      ([name, { into, ...props }]) => [
+        code(name),
+        code(into),
+        Object.entries(props)
+          .filter(([, key]) => key)
+          .map(([prop, key]) => `${code(prop)} to ${key}`)
+          .join(", "),
+        Object.entries(props)
+          .filter(([, key]) => !key)
+          .map(([prop]) => code(prop))
+          .join(", "),
+      ],
+    ),
+  ),
+);
+
 // ---- (h) Icons and text ---------------------------------------------------
 const icons = map.icons;
 add("## Icons");
 add(
-  `Rule: ${icons.rule.replace(/<[^>]+>/g, (tag) => code(tag))}, imported from ${code(icons.alloy_import)}. The name comes only from the table in the map (\`icons.names\`), never from the bw-sds name. ${icons.note.split(". ")[0]}. Of the ${icons.totals.total} bw-sds icons, ${icons.totals.matched} have the same name in Alloy, ${icons.totals["matched under another name"]} another name, and ${icons.totals.missing} are missing. ${capital(icons.checked)}.`,
+  `Rule: ${icons.rule.replace(/<[^>]+>/g, (tag) => code(tag))}: the bw-sds icon is imported from ${code(icons.bwsds_module)}, Alloy's ${code(icons.alloy)} from ${code(icons.alloy_import)}. The name comes only from the table in the map (\`icons.names\`), never from the bw-sds name. ${icons.note.split(". ")[0]}. Of the ${icons.totals.total} bw-sds icons, ${icons.totals.matched} have the same name in Alloy, ${icons.totals["matched under another name"]} another name, and ${icons.totals.missing} are missing. ${capital(icons.checked)}.`,
 );
 add(
   `These ${icons.same_name_different_picture.length} names exist in Alloy's set and draw something else there:`,
@@ -403,6 +602,9 @@ add(
 const text = map.text;
 add("## Text styles");
 add(text.decision);
+add(
+  "The variant reaches the codemod as a fixed prop of the row (`alloy_fixed_props`), so a switched text style is a rename plus that prop.",
+);
 add(
   table(
     ["bw-sds style", "Size, weight", "Switches to", "By hand"],
@@ -444,5 +646,5 @@ writeFileSync(
   `${out.join("\n").trimEnd()}\n`,
 );
 console.log(
-  `Wrote ALLOY-MAPPING.md: ${map.components.length} components, ${exportsList.length} exports, ${traps.length} name traps, ${gaps.length} gaps, ${marketing.length} marketing blocks`,
+  `Wrote ALLOY-MAPPING.md: ${map.components.length} components, ${exportsList.length} exports, ${componentTraps.length + propTraps.length} name traps, ${gaps.length} exports with no counterpart, ${marketing.length} marketing blocks`,
 );

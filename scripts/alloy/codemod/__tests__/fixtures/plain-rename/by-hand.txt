@@ -1,1 +1,3 @@
-
+6  InputField  label  guess
+6  InputField  name  guess
+6  InputField  placeholder  guess

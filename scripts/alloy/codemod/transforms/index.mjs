@@ -6,38 +6,34 @@
 //                                    it does not cover (nothing is changed then)
 //   parts                            exports that belong inside that element;
 //                                    they are left alone with it when it bails
-//   asChildren(ctx, parent, children, prop)
-//                                    turns the children of a switched element
-//                                    into the text of one attribute
-//   childrenAsText                   plain text children may move to the prop
-//                                    the map names, although the line has a note
 //
-// The map marks 20 exports "hand-written transform". Those without an entry
-// here are not mechanical and go on the by-hand list with the map's note:
-// Navigation, NavigationButton, NavigationPill (the map gives no keys for the
-// entries of `items`), MenuTrigger, MenuButton, MenuPopover (Alloy's menu draws
-// its own trigger), DialogButton, DialogClose, Description, FieldError.
-// Card, DialogModal, Tab and TableFooter are here although the map says
-// "codemod from this map": a rename does not cover their structure.
+// A transform is how a row the map marks `codemod: "by hand"` is switched
+// after all: the map says its lines may not be applied one by one, and its
+// `switch` says "hand-written transform". The transform answers for the
+// structure; the props it does not move itself still follow their lines.
+//
+// The map has 33 such rows. Those without an entry here go on the by-hand
+// list with the map's `structure` sentence or its note: IconButton and
+// DestructiveIconButton (the icon child becomes an icon name), Tooltip,
+// Navigation, NavigationButton, NavigationPill and LeftNav (entries of
+// `items`; the map's `navigation` block now gives the keys), MenuItem,
+// MenuTrigger, MenuButton, MenuPopover, AccordionItem, DialogButton,
+// DialogClose, Description, FieldError. TabList, Tab, TabPanel and the parts
+// of a Pagination are rewritten by the transform of the element around them.
 import { card } from "./card.mjs";
 import { dialog, dialogModal, dialogTitle } from "./dialog.mjs";
-import { pagination, paginationPart, tableFooter } from "./pagination.mjs";
-import { selectOptions } from "./select-options.mjs";
-import { tab, tabs } from "./tabs.mjs";
+import { pagination, tableFooter } from "./pagination.mjs";
+import { selectField, selectItem } from "./select-options.mjs";
+import { tabs } from "./tabs.mjs";
 
 export const transforms = {
   Tabs: tabs,
-  Tab: tab,
   DialogModal: dialogModal,
   Dialog: dialog,
   DialogTitle: dialogTitle,
-  SelectItem: selectOptions,
+  SelectField: selectField,
+  SelectItem: selectItem,
   Pagination: pagination,
-  PaginationList: paginationPart,
-  PaginationPage: paginationPart,
-  PaginationNext: paginationPart,
-  PaginationPrevious: paginationPart,
-  PaginationGap: paginationPart,
   TableFooter: tableFooter,
   Card: card,
 };

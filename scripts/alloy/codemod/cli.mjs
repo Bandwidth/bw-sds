@@ -5,7 +5,8 @@
 //
 //   (no flag)        dry run: prints what would change and the by-hand list
 //   --write          changes the files (and runs Prettier on them when it is installed)
-//   --apply-guesses  also applies rows and prop lines the map marks as a guess
+//   --apply-guesses  also applies the rows and prop lines the map holds back
+//                    only because the pairing is a guess (never a trap)
 //   --json           prints the result as JSON instead of text
 //
 // What is applied and what is left for a person is decided in
@@ -97,6 +98,8 @@ const total = {
   textStyles: 0,
   icons: 0,
   transformed: 0,
+  parts: 0,
+  fixedProps: 0,
   propsRenamed: 0,
   valuesMapped: 0,
   childrenToProp: 0,
@@ -125,10 +128,21 @@ for (const result of results) {
     total.unknown[name] = (total.unknown[name] ?? 0) + 1;
 }
 total.switched =
-  total.elements + total.textStyles + total.icons + total.transformed;
+  total.elements +
+  total.textStyles +
+  total.icons +
+  total.transformed +
+  total.parts;
+
+// A pipe takes a long report in pieces; leaving before the last piece is
+// written cuts the report short, so the exit waits for the write.
+const finish = async (text) => {
+  await new Promise((resolve) => process.stdout.write(`${text}\n`, resolve));
+  process.exit(total.failed ? 1 : 0);
+};
 
 if (flags.has("--json")) {
-  console.log(
+  await finish(
     JSON.stringify(
       {
         options: { write, applyGuesses: options.applyGuesses },
@@ -139,7 +153,6 @@ if (flags.has("--json")) {
       2,
     ),
   );
-  process.exit(total.failed ? 1 : 0);
 }
 
 // ---- Report ---------------------------------------------------------------
@@ -156,11 +169,15 @@ for (const result of results) {
   }
   const { stats } = result;
   const switched =
-    stats.elements + stats.textStyles + stats.icons + stats.transformed;
+    stats.elements +
+    stats.textStyles +
+    stats.icons +
+    stats.transformed +
+    stats.parts;
   if (!result.changed && !result.byHand.length) continue;
   out.push(result.file);
   out.push(
-    `  switched ${switched} element(s): ${stats.elements} by rename, ${stats.transformed} by transform, ${stats.textStyles} text, ${stats.icons} icon(s); ${stats.propsRenamed} prop(s) renamed, ${stats.valuesMapped} value(s) mapped, ${stats.childrenToProp} children moved to a prop`,
+    `  switched ${switched} element(s): ${stats.elements} by rename, ${stats.transformed} by transform (and ${stats.parts} inside them), ${stats.textStyles} text, ${stats.icons} icon(s); ${stats.propsRenamed} prop(s) renamed, ${stats.fixedProps} fixed prop(s) set, ${stats.valuesMapped} value(s) mapped, ${stats.childrenToProp} children moved to a prop`,
   );
   if (result.byHand.length) {
     out.push("  by hand:");
@@ -186,10 +203,10 @@ out.push(
   `  files: ${total.files} read, ${total.filesChanged} ${write ? "changed" : "would change"}${total.failed ? `, ${total.failed} failed` : ""}`,
 );
 out.push(
-  `  elements switched: ${total.switched} (${total.elements} by rename, ${total.transformed} by transform, ${total.textStyles} text styles, ${total.icons} icons)`,
+  `  elements switched: ${total.switched} (${total.elements} by rename, ${total.transformed} by transform and ${total.parts} inside them, ${total.textStyles} text styles, ${total.icons} icons)`,
 );
 out.push(
-  `  props renamed: ${total.propsRenamed}; values mapped: ${total.valuesMapped}; children moved to a prop: ${total.childrenToProp}; names renamed outside elements: ${total.valueReferences}`,
+  `  props renamed: ${total.propsRenamed}; fixed props set: ${total.fixedProps}; values mapped: ${total.valuesMapped}; children moved to a prop: ${total.childrenToProp}; names renamed outside elements: ${total.valueReferences}`,
 );
 if (total.onGuess) out.push(`  applied on a guess: ${total.onGuess}`);
 out.push(`  by hand: ${total.byHand}`);
@@ -219,5 +236,4 @@ if (unknown.length) {
 if (write && !prettier)
   out.push("  Prettier was not found: format the changed files.");
 if (!write) out.push("  Nothing was written. Add --write to change the files.");
-console.log(out.join("\n"));
-process.exit(total.failed ? 1 : 0);
+await finish(out.join("\n"));

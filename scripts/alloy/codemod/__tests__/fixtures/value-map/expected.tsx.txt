@@ -5,12 +5,12 @@ export function Row({ size }: { size: "small" | "medium" }) {
     <>
       <Button size="sm">Save</Button>
       <Button size={size}>Save</Button>
-      <Badge type="success" />
-      <Badge type="error">Failed</Badge>
-      <Tag color="success">New</Tag>
+      <Badge status="active" />
+      <Badge status={"failed"}>Failed</Badge>
+      <Tag scheme="positive">New</Tag>
       <RadioGroup label="Plan" inlineOptions />
       <RadioGroup label="Plan" inlineOptions={false} />
-      <TableSortCell sortDirection="asc">Name</TableSortCell>
+      <TableSortCell sort="ascending">Name</TableSortCell>
       <TableSortCell sort="none">Name</TableSortCell>
     </>
   );

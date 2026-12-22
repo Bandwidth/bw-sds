@@ -1,2 +1,2 @@
 8  TextSmall  -  text by hand
-9  TextEmphasis  -  no text variant
+9  TextEmphasis  -  guess

@@ -1,0 +1,3 @@
+10  ButtonDanger  color  not in the map
+10  ButtonDanger  color  fixed prop
+16  ButtonDanger  -  used as a value

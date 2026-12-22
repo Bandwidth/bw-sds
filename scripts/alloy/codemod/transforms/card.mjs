@@ -6,6 +6,8 @@
 // The body's name, its prop and the two values come from the map's line for
 // `direction`. Everything else on the Card follows its lines as usual (most of
 // it is by hand: the map has no Alloy prop for padding, align or the asset).
+// A Card that carries `variant` is not converted at all: the map lists
+// `Card.variant` as a trap, because Alloy's `variant` means something else.
 import { Bail, literalOf, meaningfulChildren } from "../engine.mjs";
 
 export const card = {

@@ -1,0 +1,18 @@
+import { Table, TableBody, TableHead, TableSortCell } from "@bw/alloy-react";
+import { TableColumn } from "primitives";
+
+export function Numbers({ extra }: { extra: string[] }) {
+  return (
+    <Table>
+      <TableHead>
+        <TableSortCell>Number</TableSortCell>
+        {extra.map((name) => (
+          <TableSortCell key={name}>{name}</TableSortCell>
+        ))}
+      </TableHead>
+      <TableBody />
+    </Table>
+  );
+}
+
+export const loose = <TableColumn>City</TableColumn>;
