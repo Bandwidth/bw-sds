@@ -55,7 +55,7 @@ function examplePanel(type: PanelType) {
     return (
       <OverlayPanel
         type="modal"
-        title="Modal title"
+        heading="Modal title"
         footer={
           <>
             <Button variant="neutral" slot="close">
@@ -73,7 +73,7 @@ function examplePanel(type: PanelType) {
     return (
       <OverlayPanel
         type="flyout"
-        title="Flyout title"
+        heading="Flyout title"
         footer={<Button size="small">Primary action</Button>}
       >
         {rows}
@@ -83,7 +83,7 @@ function examplePanel(type: PanelType) {
   return (
     <OverlayPanel
       type="side-panel"
-      title="Item title"
+      heading="Item title"
       footer={
         <>
           <Button variant="neutral">Action</Button>

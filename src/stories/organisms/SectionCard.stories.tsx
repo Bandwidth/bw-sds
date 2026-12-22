@@ -20,7 +20,7 @@ type StoryArgs = {
   variant: "card" | "list";
   hasHeader: boolean;
   title: string;
-  subtitle: string;
+  subHeading: string;
   hasActions: boolean;
 };
 
@@ -53,7 +53,7 @@ export const StorySectionCard: StoryObj<StoryArgs> = {
     variant: "card",
     hasHeader: true,
     title: "Section title",
-    subtitle: "",
+    subHeading: "",
     hasActions: false,
   },
   argTypes: {
@@ -61,12 +61,12 @@ export const StorySectionCard: StoryObj<StoryArgs> = {
     hasHeader: { control: "boolean" },
     hasActions: { control: "boolean" },
   },
-  render: ({ variant, hasHeader, title, subtitle, hasActions }) => (
+  render: ({ variant, hasHeader, title, subHeading, hasActions }) => (
     <SectionCard
       variant={variant}
       title={hasHeader ? title : undefined}
-      subtitle={subtitle || undefined}
-      actions={
+      subHeading={subHeading || undefined}
+      headerActions={
         hasActions ? (
           <Button size="small" variant="neutral">
             Edit
@@ -89,8 +89,8 @@ export const StorySectionCardAll: StoryObj<typeof SectionCard> = {
       </SectionCard>
       <SectionCard
         title="Section title"
-        subtitle="Supporting text for the section."
-        actions={
+        subHeading="Supporting text for the section."
+        headerActions={
           <Button size="small" variant="neutral">
             Edit
           </Button>

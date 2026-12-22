@@ -14,15 +14,15 @@ const type = instance.getEnum("Type", {
 const content = instance.getSlot("Content");
 const footer = instance.getSlot("Footer");
 
-// The header is a nested Section header. OverlayPanel takes the title as a
-// prop and renders the close button itself, so the Icon Button in the
+// The header is a nested Section header. OverlayPanel takes its title as the
+// `heading` prop and renders the close button itself, so the Icon Button in the
 // header's Actions slot is not emitted.
 const header = instance.findInstance("Section header");
-let title;
+let heading;
 if (header.type === "INSTANCE") {
   const titleLayer = header.findInstance("Title");
   if (titleLayer.type === "INSTANCE") {
-    title = titleLayer.getString("Text");
+    heading = titleLayer.getString("Text");
   }
 }
 const footerProp =
@@ -33,7 +33,7 @@ export default {
   imports: ['import { OverlayPanel } from "compositions";'],
   example: figma.code`<OverlayPanel
       ${rp("type", type)}
-      ${rp("title", title)}
+      ${rp("heading", heading)}
       ${footerProp}
     >
       ${content}

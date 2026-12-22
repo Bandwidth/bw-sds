@@ -415,6 +415,13 @@
     background: var(--sds-color-background-default-secondary);
   }
 }
+.data-table-card-flush {
+  border-inline-width: 0;
+  border-radius: 0;
+}
+.data-table-card-flush-full {
+  border-width: 0;
+}
 .data-table-loading-line {
   border-bottom: var(--sds-size-stroke-border) solid
     var(--sds-color-border-default-default);

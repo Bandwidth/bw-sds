@@ -108,7 +108,7 @@ export const ObjectDetails: Story = {
       </SectionCard>
       <SectionCard
         title="Repeating group"
-        actions={<Button size="small">Add item</Button>}
+        headerActions={<Button size="small">Add item</Button>}
       >
         <GroupItem
           title="Item title"

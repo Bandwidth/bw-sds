@@ -27,9 +27,9 @@ import { OverlayPanel, type OverlayPanelProps } from "./OverlayPanel";
  */
 export type FilterPanelProps = Omit<
   OverlayPanelProps,
-  "type" | "title" | "footer" | "animationDirection"
+  "type" | "heading" | "footer" | "animationDirection"
 > & {
-  title?: ReactNode;
+  heading?: ReactNode;
   /** FilterRules, one per filter. */
   children?: ReactNode;
   /** Shows the panel over the page when set. Leave undefined to render in place. */
@@ -50,7 +50,7 @@ export type FilterPanelProps = Omit<
   isApplyDisabled?: boolean;
 };
 export function FilterPanel({
-  title = "Filters",
+  heading = "Filters",
   isOpen,
   onOpenChange,
   onAddFilter,
@@ -71,7 +71,7 @@ export function FilterPanel({
       {...props}
       type="side-panel"
       animationDirection="left"
-      title={title}
+      heading={heading}
       className={clsx(className, "filter-panel")}
       footer={
         <>
