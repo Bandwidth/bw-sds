@@ -1,6 +1,6 @@
 // url=<FIGMA_DIALOG_DIALOG>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Dialog/Dialog.tsx
-// component=Dialog
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Dialog/Dialog.tsx
+// component=DialogModal
 
 import figma from "figma"
 

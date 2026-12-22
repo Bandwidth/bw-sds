@@ -4,7 +4,7 @@ import { ComponentPropsWithoutRef } from "react";
 import "./stepIndicator.css";
 
 export type StepIndicatorProps = Omit<
-  ComponentPropsWithoutRef<"div">,
+  ComponentPropsWithoutRef<"span">,
   "children"
 > & {
   state?: "complete" | "current" | "upcoming";
@@ -25,7 +25,8 @@ export type StepIndicatorProps = Omit<
 };
 /**
  * Figma: "Step indicator" (5025:4977). One step of a flow: a numbered marker
- * and its label. A row of these makes the Stepper molecule.
+ * and its label. A row of these makes the Stepper molecule. It is a span so
+ * that the Stepper can put it inside a button.
  */
 export function StepIndicator({
   state = "upcoming",
@@ -37,7 +38,7 @@ export function StepIndicator({
   ...props
 }: StepIndicatorProps) {
   return (
-    <div
+    <span
       aria-current={state === "current" ? "step" : undefined}
       {...props}
       className={clsx(
@@ -58,6 +59,6 @@ export function StepIndicator({
       >
         {label}
       </span>
-    </div>
+    </span>
   );
 }

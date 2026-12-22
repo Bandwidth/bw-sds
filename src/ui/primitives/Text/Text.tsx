@@ -2,7 +2,7 @@ import { clsx } from "clsx";
 import { useMediaQuery } from "hooks";
 import { Flex } from "layout";
 import { Link } from "primitives";
-import { ComponentPropsWithoutRef, ReactNode } from "react";
+import { ComponentPropsWithoutRef, ReactNode, useId } from "react";
 import {
   Text as RACText,
   type TextProps as RACTextProps,
@@ -324,11 +324,25 @@ export function TextList({
     "text-list",
     `text-list-density-${density}`,
   );
+  const titleId = useId();
+  if (!title) {
+    return (
+      <ul className={classNames} {...props}>
+        {children}
+      </ul>
+    );
+  }
+  // The title sits above the list, not in it, so it gets no bullet and the
+  // list is announced with the title as its name.
   return (
-    <ul className={classNames} {...props}>
-      {title && <li className="text-list-title">{title}</li>}
-      {children}
-    </ul>
+    <div className={clsx("text-list-group", `text-list-density-${density}`)}>
+      <div className="text-list-title" id={titleId}>
+        {title}
+      </div>
+      <ul className={classNames} aria-labelledby={titleId} {...props}>
+        {children}
+      </ul>
+    </div>
   );
 }
 

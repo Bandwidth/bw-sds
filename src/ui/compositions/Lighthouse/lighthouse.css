@@ -238,6 +238,24 @@
     background: var(--sds-color-border-positive-default);
   }
 }
+.stepper-step-button {
+  background: none;
+  border: 0;
+  border-radius: var(--sds-size-radius-200);
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+
+  &[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+  &:focus-visible {
+    outline: var(--sds-size-stroke-focus-ring) solid
+      var(--sds-color-border-brand-default);
+    outline-offset: var(--sds-size-space-050);
+  }
+}
 .stepper-compact {
   display: inline-flex;
   gap: 0;

@@ -1,14 +1,18 @@
 // url=<FIGMA_TEXT_TEXT_CONTENT_TITLE>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Text/Text.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Text/Text.tsx
 // component=TextContentTitle
 
 import figma from "figma"
 
 const align = figma.selectedInstance.getEnum("Align", {
+  Start: undefined,
   Center: "center",
 })
 const title = figma.selectedInstance.getString("Title")
-const subtitle = figma.selectedInstance.getString("Subtitle")
+const subtitle = figma.selectedInstance.getBoolean("Has Subtitle", {
+  true: figma.selectedInstance.getString("Subtitle"),
+  false: undefined,
+})
 
 export default {
   id: "TextContentTitle",

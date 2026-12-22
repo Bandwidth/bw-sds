@@ -347,57 +347,94 @@ export function ColumnHeader({
 
 /**
  * Figma: "Stepper" (5048:8295). Where the person is in a task flow: one
- * StepIndicator per step, joined by connectors. Two to six steps. The props
- * carry the names Alloy's task flow uses (steps, currentStep, allStepsDone).
+ * StepIndicator per step, joined by connectors. Two to six steps.
+ *
+ * The props are those of Alloy's ProgressTracker (steps, activeIndex,
+ * onStepClick), so a switch to Alloy is a rename of the component. Figma draws
+ * three looks: done, current and upcoming. "unlocked" and "locked" both draw
+ * as upcoming; a locked step cannot be clicked. Figma's "Current=Done" is every
+ * step "completed" with an activeIndex outside the list (-1).
  */
+export type StepperStepState = "completed" | "unlocked" | "locked";
+export type StepperStep = {
+  state: StepperStepState;
+  /** Name of the step. Without one the step is read as "Step 2". */
+  label?: string;
+};
 export type StepperProps = Omit<ComponentPropsWithoutRef<"ol">, "children"> & {
-  /** Names of the steps, in order. */
-  steps: string[];
-  /** Position of the current step, counted from 1. */
-  currentStep: number;
-  /** True on the result step: every step is marked as done. */
-  allStepsDone?: boolean;
-  /** Markers only, joined by short connectors. Used in the TaskActionBar. */
+  /** The steps, in order, each with its state and name. */
+  steps: StepperStep[];
+  /** Index of the current step, counted from 0. -1 when no step is current. */
+  activeIndex: number;
+  /**
+   * Called with the index of a step when it is clicked. Leave it out for a
+   * stepper that only shows progress.
+   */
+  onStepClick?: (stepIndex: number) => void;
+  /**
+   * Figma's "Compact": markers only, joined by short connectors, as in the
+   * TaskActionBar. Alloy has no such prop; there a tracker is compact when its
+   * steps have no label.
+   */
   compact?: boolean;
 };
 export function Stepper({
   steps,
-  currentStep,
-  allStepsDone = false,
+  activeIndex,
+  onStepClick,
   compact = false,
   className,
   ...props
 }: StepperProps) {
-  const currentIndex = allStepsDone ? steps.length : currentStep - 1;
+  const activeStep = steps[activeIndex];
+  const allStepsDone =
+    !activeStep && steps.every((step) => step.state === "completed");
+  const defaultLabel = activeStep
+    ? `Step ${activeIndex + 1} of ${steps.length}` +
+      (activeStep.label ? `: ${activeStep.label}` : "")
+    : allStepsDone
+      ? `All ${steps.length} steps done`
+      : "Progress";
   return (
     <ol
-      aria-label={
-        allStepsDone
-          ? `All ${steps.length} steps done`
-          : `Step ${currentStep} of ${steps.length}: ${steps[currentIndex] ?? ""}`
-      }
+      aria-label={defaultLabel}
       {...props}
       className={clsx(className, "stepper", compact && "stepper-compact")}
     >
-      {steps.map((label, index) => {
+      {steps.map((step, index) => {
         const state =
-          index < currentIndex
-            ? "complete"
-            : index === currentIndex
-              ? "current"
+          index === activeIndex
+            ? "current"
+            : step.state === "completed"
+              ? "complete"
               : "upcoming";
+        const indicator = (
+          <StepIndicator
+            state={state}
+            number={index + 1}
+            label={step.label ?? `Step ${index + 1}`}
+            compact={compact}
+            hasLabel={!compact && Boolean(step.label)}
+          />
+        );
+        const isLocked = step.state === "locked";
         return (
           <li
             key={index}
             className={clsx("stepper-step", `stepper-step-${state}`)}
           >
-            <StepIndicator
-              state={state}
-              number={index + 1}
-              label={label}
-              compact={compact}
-              hasLabel={!compact}
-            />
+            {onStepClick ? (
+              <button
+                type="button"
+                className="stepper-step-button"
+                aria-disabled={isLocked ? true : undefined}
+                onClick={isLocked ? undefined : () => onStepClick(index)}
+              >
+                {indicator}
+              </button>
+            ) : (
+              indicator
+            )}
           </li>
         );
       })}

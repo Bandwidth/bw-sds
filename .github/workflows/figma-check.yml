@@ -1,0 +1,23 @@
+# Checks the Code Connect files on every pull request. Needs no token: it
+# compares the files with the Figma snapshot in src/figma/inventory.json and
+# parses them with the Code Connect CLI, offline.
+name: Check Code Connect
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+      - run: npm ci
+      # Fails when a file reads a Figma property or value that does not exist,
+      # names a React export that does not exist, or cannot be parsed.
+      - run: npm run check:figma
+      # The coverage table, for the log. It does not fail the check.
+      - run: npm run coverage

@@ -1,13 +1,17 @@
 // url=<FIGMA_AVATARS_AVATAR>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Avatar/Avatar.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Avatar/Avatar.tsx
 // component=Avatar
 
 import figma from "figma";
 
 const instance = figma.selectedInstance;
 const rp = figma.helpers.react.renderProp;
-const square = instance.getEnum("Shape", { Square: true });
-const size = instance.getEnum("Size", { Large: "large", Small: "small" });
+const square = instance.getEnum("Shape", { Circle: undefined, Square: true });
+const size = instance.getEnum("Size", {
+  Large: "large",
+  Medium: undefined,
+  Small: "small",
+});
 const initials = instance.getEnum("Type", {
   Initial: instance.getString("Initials"),
 });
@@ -23,7 +27,7 @@ export default {
       ${rp("square", square)}
       ${rp("initials", initials)}
       ${rp("size", size)}
-      ${rp("src", src ? "placeholder" : undefined)}
+      ${rp("src", src ? figma.helpers.react.identifier("placeholder") : undefined)}
     />`,
   metadata: { nestable: true },
 };

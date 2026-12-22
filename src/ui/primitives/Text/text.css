@@ -70,6 +70,24 @@
   font: var(--sds-font-title-page);
 }
 
+.text-list-group {
+  display: flex;
+  flex-direction: column;
+
+  &.text-list-density-default {
+    gap: var(--sds-size-space-300);
+    .text-list-title {
+      padding-bottom: var(--sds-size-space-400);
+    }
+  }
+  &.text-list-density-tight {
+    gap: var(--sds-size-space-200);
+    .text-list-title {
+      padding-bottom: var(--sds-size-space-100);
+    }
+  }
+}
+
 .text-list {
   display: flex;
   flex-direction: column;
@@ -77,16 +95,10 @@
 
   &.text-list-density-default {
     gap: var(--sds-size-space-300);
-    .text-list-title {
-      margin-bottom: var(--sds-size-space-400);
-    }
   }
 
   &.text-list-density-tight {
     gap: var(--sds-size-space-200);
-    .text-list-title {
-      margin-bottom: var(--sds-size-space-100);
-    }
   }
 
   &.text-link-list {

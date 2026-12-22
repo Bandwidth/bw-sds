@@ -22,7 +22,7 @@ import {
   Toolbar as RACToolbar,
   type ToolbarProps as RACToolbarProps,
 } from "react-aria-components";
-import { Stepper } from "./Molecules";
+import { Stepper, type StepperStepState } from "./Molecules";
 import "./taskActionBar.css";
 
 /** One button of the bar. Alloy: TemplateTaskFlowAction. */
@@ -42,6 +42,22 @@ export type TaskNamedAction = TaskAction & { label: string };
 
 /** A task with one step has nothing to show progress on. */
 const MIN_STEPS_FOR_STEPPER = 2;
+
+const NO_ACTIVE_STEP = -1;
+
+/**
+ * The state the Stepper takes for one step, as Alloy's task flow works it
+ * out: done steps are completed, the current step is unlocked, the ones
+ * after it are locked.
+ */
+function stepState(
+  index: number,
+  currentIndex: number,
+  allStepsDone: boolean,
+): StepperStepState {
+  if (allStepsDone || index < currentIndex) return "completed";
+  return index === currentIndex ? "unlocked" : "locked";
+}
 
 export type TaskActionBarProps = Omit<
   RACToolbarProps,
@@ -96,9 +112,11 @@ export function TaskActionBar({
       {hasStepper && (
         <Stepper
           compact
-          steps={steps}
-          currentStep={currentStep}
-          allStepsDone={allStepsDone}
+          steps={steps.map((label, index) => ({
+            label,
+            state: stepState(index, currentStep - 1, allStepsDone),
+          }))}
+          activeIndex={allStepsDone ? NO_ACTIVE_STEP : currentStep - 1}
         />
       )}
       {hasActions && (

@@ -1,5 +1,5 @@
 // url=<FIGMA_INPUTS_SLIDER_FIELD>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Slider/Slider.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Slider/Slider.tsx
 // component=SliderField
 
 import figma from "figma";
@@ -7,8 +7,14 @@ import figma from "figma";
 const instance = figma.selectedInstance;
 const rp = figma.helpers.react.renderProp;
 
-const isDisabled = instance.getEnum("State", { Disabled: true });
-const label = instance.getString("Label");
+const isDisabled = instance.getEnum("State", {
+  Default: undefined,
+  Disabled: true,
+});
+const label = instance.getBoolean("Has Label", {
+  true: instance.getString("Label"),
+  false: undefined,
+});
 const description = instance.getBoolean("Has Description", {
   true: instance.getString("Description"),
   false: undefined,
