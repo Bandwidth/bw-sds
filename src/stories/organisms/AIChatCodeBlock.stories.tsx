@@ -4,9 +4,10 @@ import { code, highlight } from "./aiChatPlaceholders";
 
 /**
  * Organism part. A block of code in a conversation: numbered lines, the code
- * (the Figma `Code` slot, passed as children) and a copy button. A string
- * shows in one colour; elements with highlight.js class names take the
- * colours of the Figma sample.
+ * and a copy button. Pass the code as the `code` string (with `language`, as
+ * Alloy's CodeBlock does) and it shows in one colour. To show it coloured,
+ * pass already highlighted markup as children (the Figma `Code` slot):
+ * elements with highlight.js class names take the colours of the Figma sample.
  */
 const meta: Meta<typeof AIChatCodeBlock> = {
   component: AIChatCodeBlock,
@@ -26,12 +27,12 @@ type Story = StoryObj<typeof AIChatCodeBlock>;
 
 export const StoryAIChatCodeBlock: Story = {
   name: "AI Chat Code Block",
-  args: { children: highlight(code), copyButton: true },
+  args: { code, language: "typescript", copyButton: true },
 };
 
-export const StoryAIChatCodeBlockPlain: Story = {
-  name: "AI Chat Code Block (plain string)",
-  args: { children: 'const greeting = "Hello";\nconsole.log(greeting);' },
+export const StoryAIChatCodeBlockHighlighted: Story = {
+  name: "AI Chat Code Block (highlighted children)",
+  args: { children: highlight(code) },
 };
 
 export const StoryAIChatCodeBlockNoCopy: Story = {

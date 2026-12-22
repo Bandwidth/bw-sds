@@ -5,11 +5,24 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const code = instance.getSlot("Code");
+
+// The Code slot normally holds one text layer, which becomes the `code`
+// string. The text layer before it is the line numbers, which AIChatCodeBlock
+// works out itself. A slot holding anything else is passed as children.
+const slot = instance.getSlot("Code");
+const texts = instance.findLayers((node) => node.type === "TEXT");
+const codeLayer = texts.length > 1 ? texts[texts.length - 1] : undefined;
+const code =
+  codeLayer && codeLayer.type === "TEXT"
+    ? codeLayer.textContent.replace(/[`\\]|\$\{/g, (match) => `\\${match}`)
+    : undefined;
 
 export default {
   id: "AIChatCodeBlock",
   imports: ['import { AIChatCodeBlock } from "compositions";'],
-  example: figma.code`<AIChatCodeBlock>${code}</AIChatCodeBlock>`,
+  example:
+    code !== undefined
+      ? figma.code`<AIChatCodeBlock code={\`${code}\`} />`
+      : figma.code`<AIChatCodeBlock>${slot}</AIChatCodeBlock>`,
   metadata: { nestable: true },
 };

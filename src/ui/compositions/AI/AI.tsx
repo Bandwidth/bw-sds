@@ -217,10 +217,18 @@ export type AIChatCodeBlockProps = Omit<
   ComponentPropsWithoutRef<"div">,
   "children"
 > & {
+  /** The code, as plain text. It shows in one colour. */
+  code?: string;
   /**
-   * The code. A string shows in one colour. To colour it, pass elements with
-   * highlight.js class names (`hljs-keyword`, `hljs-string`, `hljs-title`,
-   * `hljs-number`, `hljs-attr`, `hljs-comment`); they take the Figma colours.
+   * The language of the code, such as "typescript". It is set on the code
+   * element as `language-…` for a highlighter to read; nothing is coloured here.
+   */
+  language?: string;
+  /**
+   * Code that is already highlighted, in place of `code` (the Figma `Code`
+   * slot). Elements with highlight.js class names (`hljs-keyword`,
+   * `hljs-string`, `hljs-title`, `hljs-number`, `hljs-attr`, `hljs-comment`)
+   * take the Figma colours. Ignored when `code` is given.
    */
   children?: ReactNode;
   /** Shows the copy button. On unless set to false. */
@@ -235,6 +243,8 @@ export type AIChatCodeBlockProps = Omit<
  */
 export function AIChatCodeBlock({
   className,
+  code,
+  language,
   children,
   copyButton = true,
   "aria-label": ariaLabel = "Code",
@@ -244,15 +254,16 @@ export function AIChatCodeBlock({
   const timer = useRef<ReturnType<typeof setTimeout>>();
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const code = textOf(children).replace(/\n$/, "");
-  const lineNumbers = code
+  const content = code ?? children;
+  const text = textOf(content).replace(/\n$/, "");
+  const lineNumbers = text
     .split("\n")
     .map((_, index) => index + 1)
     .join("\n");
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(code);
+      await navigator.clipboard.writeText(text);
     } catch {
       return;
     }
@@ -273,7 +284,7 @@ export function AIChatCodeBlock({
         role="region"
         tabIndex={0}
       >
-        <code>{children}</code>
+        <code className={language && `language-${language}`}>{content}</code>
       </pre>
       {copyButton && (
         <IconButton
@@ -319,7 +330,7 @@ export function AIConversation({ className, ...props }: AIConversationProps) {
 export type AISidebarItemProps = {
   children?: ReactNode;
   /** Marks the chat that is open. */
-  active?: boolean;
+  isSelected?: boolean;
   /** Makes the item a link. Without it the item is a button. */
   href?: string;
   onPress?: () => void;
@@ -329,7 +340,7 @@ export type AISidebarItemProps = {
 /** One chat in the list of an `AISidebar`. */
 export function AISidebarItem({
   children,
-  active = false,
+  isSelected = false,
   href,
   onPress,
   className,
@@ -337,13 +348,13 @@ export function AISidebarItem({
   const classNames = clsx(
     className,
     "ai-sidebar-item-action",
-    active && "ai-sidebar-item-active",
+    isSelected && "ai-sidebar-item-selected",
   );
   return (
     <li className="ai-sidebar-item">
       {href ? (
         <AnchorOrButton
-          aria-current={active ? "page" : undefined}
+          aria-current={isSelected ? "page" : undefined}
           className={classNames}
           href={href}
           onPress={onPress}
@@ -352,7 +363,7 @@ export function AISidebarItem({
         </AnchorOrButton>
       ) : (
         <AnchorOrButton
-          aria-current={active ? "true" : undefined}
+          aria-current={isSelected ? "true" : undefined}
           className={classNames}
           onPress={onPress}
         >

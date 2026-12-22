@@ -99,7 +99,7 @@ export const chatBoxActions = (
 
 export const chats = (
   <>
-    <AISidebarItem active>Analog Clock React app</AISidebarItem>
+    <AISidebarItem isSelected>Analog Clock React app</AISidebarItem>
     <AISidebarItem>Simple Design System</AISidebarItem>
     <AISidebarItem>Figma variable planning</AISidebarItem>
     <AISidebarItem>OKCLH token algorithm</AISidebarItem>

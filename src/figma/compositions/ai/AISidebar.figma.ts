@@ -8,7 +8,7 @@ const instance = figma.selectedInstance;
 const rp = figma.helpers.react.renderProp;
 
 // The Block slot holds the list of chats. In code each one is an
-// AISidebarItem, and the open chat takes `active`.
+// AISidebarItem, and the open chat takes `isSelected`.
 const chats = instance.getSlot("Block");
 
 // The title, list heading and account name are text layers, not properties.

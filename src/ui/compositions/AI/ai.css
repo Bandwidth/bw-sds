@@ -314,7 +314,7 @@
     outline: var(--global-focus-ring-size) solid var(--global-focus-ring-color);
     outline-offset: var(--sds-size-stroke-border);
   }
-  &.ai-sidebar-item-active {
+  &.ai-sidebar-item-selected {
     background: var(--sds-color-background-default-default);
   }
 }

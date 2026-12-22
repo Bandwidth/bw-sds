@@ -62,7 +62,7 @@ export const StoryAISidebarLinks: Story = {
     ...StoryAISidebar.args,
     children: (
       <>
-        <AISidebarItem href="#one" active>
+        <AISidebarItem href="#one" isSelected>
           A chat with a name that is longer than the sidebar is wide
         </AISidebarItem>
         <AISidebarItem href="#two">Second chat</AISidebarItem>
