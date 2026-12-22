@@ -9,7 +9,6 @@ const defaultOpen = instance.getEnum("Open", {
   False: undefined,
   True: "defaultOpen",
 });
-const menuContent = instance.getSlot("Menu content");
 
 // AppSuite takes its apps as data (`items`). When the Menu content slot
 // holds Navigation Buttons, each is read into one item; any other slot
@@ -42,10 +41,19 @@ const item6 = itemAt(5);
 const item7 = itemAt(6);
 const item8 = itemAt(7);
 const hasItems = buttons.length > 0;
+// The closed App suite hides its Menu content slot, and a hidden slot has no
+// snippet. So the slot is read only when the menu is drawn open and holds no
+// Navigation Buttons; a closed App suite whose buttons cannot be read shows
+// where the apps go.
+const isOpen = defaultOpen !== undefined;
+const menuContent =
+  !hasItems && isOpen ? instance.getSlot("Menu content") : undefined;
 const itemsProp = hasItems
   ? figma.code`items={[${item1}${item2}${item3}${item4}${item5}${item6}${item7}${item8}
       ]}`
-  : "";
+  : isOpen
+    ? ""
+    : "items={[/* The apps: label, icon, to, isSelected */]}";
 const hasChildren = !hasItems && menuContent && menuContent.length > 0;
 
 export default {
