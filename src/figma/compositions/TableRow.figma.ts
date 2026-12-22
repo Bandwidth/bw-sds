@@ -65,6 +65,20 @@ const examples = {
 </TableRow>`,
 };
 const isHead = type === "header" || type === "linked-header";
+// An Icon Button's snippet brings its own import, but not the import of the
+// icon inside it (imports are taken one level down only), so the row names
+// the icons of its buttons itself.
+const iconImports: string[] = [];
+for (const layerName of ["Icon Button", "Save row", "Cancel row"]) {
+  const button = instance.findInstance(layerName);
+  if (button.type !== "INSTANCE" || button.codeConnectId() !== "IconButton") {
+    continue;
+  }
+  const icon = button.getInstanceSwap("Icon");
+  const name = icon && icon.type === "INSTANCE" ? icon.codeConnectId() : null;
+  const line = "import { " + name + ' } from "icons";';
+  if (name && !iconImports.includes(line)) iconImports.push(line);
+}
 
 export default {
   id: "TableRow",
@@ -72,7 +86,7 @@ export default {
     isHead
       ? 'import { DataTableColumn } from "compositions";'
       : 'import { TableCell, TableRow } from "primitives";',
-    ...(isHead ? ['import { TableHead } from "primitives";'] : []),
+    ...(isHead ? ['import { TableHead } from "primitives";'] : iconImports),
   ],
   example: examples[type as keyof typeof examples],
   metadata: { nestable: true },

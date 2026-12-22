@@ -20,6 +20,7 @@ const header = instance.findInstance("Section header");
 let title;
 let subHeading;
 let actions;
+let hasActions = false;
 if (hasHeader && header.type === "INSTANCE") {
   const titleLayer = header.findInstance("Title");
   if (titleLayer.type === "INSTANCE") {
@@ -30,9 +31,22 @@ if (hasHeader && header.type === "INSTANCE") {
     subHeading = subtitleLayer.getString("Text");
   }
   actions = header.getSlot("Actions");
+  // An Actions slot that holds only a spacer has nothing to pass on. The slot
+  // has something when a component sits inside it; as a second way of
+  // counting, the header holds more components than its title and subtitle.
+  const inSlot = header.findConnectedInstances(() => true, {
+    path: ["Actions"],
+  });
+  const texts = [titleLayer, subtitleLayer].filter(
+    (layer) => layer.type === "INSTANCE" && layer.hasCodeConnect(),
+  );
+  const inHeader = header.findConnectedInstances(() => true);
+  hasActions = inSlot.length > 0 || inHeader.length > texts.length;
 }
 const actionsProp =
-  actions && actions.length > 0 ? figma.code`headerActions={<>${actions}</>}` : "";
+  hasActions && actions && actions.length > 0
+    ? figma.code`headerActions={<>${actions}</>}`
+    : "";
 
 export default {
   id: "SectionCard",

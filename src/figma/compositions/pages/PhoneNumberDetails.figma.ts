@@ -4,24 +4,15 @@
 
 import figma from "figma";
 
-const instance = figma.selectedInstance;
 // The page has no Figma properties: its content is fixed sample data. Only
-// the shell is passed in, found by Code Connect id and rendered by its own
-// file.
-function nested(id: string) {
-  const found = instance.findConnectedInstance(id);
-  return found && found.type === "INSTANCE"
-    ? found.executeTemplate().example
-    : undefined;
-}
-function slotProp(name: string, snippet: unknown) {
-  return snippet ? figma.code`\n  ${name}={${snippet}}` : "";
-}
-
+// the shell is passed in. Like the templates, the page names its two navs by
+// component and leaves rendering them to their own Code Connect files.
 export default {
   id: "PhoneNumberDetails",
   imports: ['import { PhoneNumberDetails } from "compositions";'],
-  example: figma.code`<PhoneNumberDetails${slotProp("topNav", nested("TopNav"))}${slotProp("leftNav", nested("LeftNav"))}
+  example: figma.code`<PhoneNumberDetails
+  topNav={<TopNav />}
+  leftNav={<LeftNav />}
 />`,
   metadata: { nestable: true },
 };
