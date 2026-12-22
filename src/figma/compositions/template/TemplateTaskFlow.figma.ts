@@ -5,6 +5,13 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
+// A slot shown by the name of the component that goes in it. The component is
+// not rendered here: its own Code Connect file does that when it is selected,
+// and rendering whole regions inside a page-sized template ran Figma's
+// template runtime out of memory.
+function named(prop: string, component: string, isOn: boolean = true) {
+  return isOn ? "\n  " + prop + "={<" + component + " />}" : "";
+}
 // A nested component, found by its Code Connect id and rendered by its own
 // file. Ids are used, not layer names, so a renamed layer changes nothing.
 function nested(id: string) {
@@ -111,7 +118,7 @@ const actions =
 export default {
   id: "TemplateTaskFlow",
   imports: ['import { TemplateTaskFlow } from "compositions";'],
-  example: figma.code`<TemplateTaskFlow${slotProp("topNav", nested("TopNav"))}${slotProp("leftNav", nested("LeftNav"), hasLeftNav)}
+  example: figma.code`<TemplateTaskFlow${named("topNav", "TopNav")}${named("leftNav", "LeftNav", hasLeftNav)}
   step="${step}"${stepsProp}${hasStepHeading && !isResult ? figma.code`\n  hasStepHeading` : ""}${slotProp("header", nested("PageHeader"))}${slotProp("summary", summary, hasSummary)}${actions}
 >
   ${content}

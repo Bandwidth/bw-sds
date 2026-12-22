@@ -5,6 +5,13 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
+// A slot shown by the name of the component that goes in it. The component is
+// not rendered here: its own Code Connect file does that when it is selected,
+// and rendering whole regions inside a page-sized template ran Figma's
+// template runtime out of memory.
+function named(prop: string, component: string, isOn: boolean = true) {
+  return isOn ? "\n  " + prop + "={<" + component + " />}" : "";
+}
 // A nested component, found by its Code Connect id and rendered by its own
 // file. Ids are used, not layer names, so a renamed layer changes nothing.
 // A region that is off is not searched for: a search that finds nothing walks
@@ -69,7 +76,7 @@ const children = state === "error" ? nested("EmptyState") : content;
 export default {
   id: "TemplateObjectDetails",
   imports: ['import { TemplateObjectDetails } from "compositions";'],
-  example: figma.code`<TemplateObjectDetails${slotProp("topNav", nested("TopNav"))}${slotProp("leftNav", nested("LeftNav"))}${state ? figma.code`\n  state="${state}"` : ""}${showAnnotations && hasRegions ? figma.code`\n  showRegions` : ""}${slotProp("header", nested("ObjectHeader", state !== "error"))}${slotProp("status", nested("StatusRegion", hasRegions && hasStatusRegion))}${slotProp("notification", nested("Notification", hasRegions && showNotification))}${hasViews ? figma.code`\n  views={<>${tabs}${moreViews}${countryView}</>}` : ""}${hasRegions && hasWidgets ? figma.code`\n  widgets={<>{/* Widgets */}</>}` : ""}${slotProp("aside", aside)}${slotProp("actionBar", nested("ActionBar", state !== "error" && hasActionBar))}
+  example: figma.code`<TemplateObjectDetails${named("topNav", "TopNav")}${named("leftNav", "LeftNav")}${state ? figma.code`\n  state="${state}"` : ""}${showAnnotations && hasRegions ? figma.code`\n  showRegions` : ""}${named("header", "ObjectHeader", state !== "error")}${slotProp("status", nested("StatusRegion", hasRegions && hasStatusRegion))}${slotProp("notification", nested("Notification", hasRegions && showNotification))}${hasViews ? figma.code`\n  views={<>${tabs}${moreViews}${countryView}</>}` : ""}${hasRegions && hasWidgets ? figma.code`\n  widgets={<>{/* Widgets */}</>}` : ""}${slotProp("aside", aside)}${slotProp("actionBar", nested("ActionBar", state !== "error" && hasActionBar))}
 >
   ${children}
 </TemplateObjectDetails>`,

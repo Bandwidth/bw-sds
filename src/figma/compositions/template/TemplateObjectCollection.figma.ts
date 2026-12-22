@@ -5,6 +5,13 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
+// A slot shown by the name of the component that goes in it. The component is
+// not rendered here: its own Code Connect file does that when it is selected,
+// and rendering whole regions inside a page-sized template ran Figma's
+// template runtime out of memory.
+function named(prop: string, component: string, isOn: boolean = true) {
+  return isOn ? "\n  " + prop + "={<" + component + " />}" : "";
+}
 // A nested component, found by its Code Connect id and rendered by its own
 // file. Ids are used, not layer names, so a renamed layer changes nothing.
 function nested(id: string) {
@@ -42,7 +49,7 @@ const showBulkActions = hasSelection && !state;
 export default {
   id: "TemplateObjectCollection",
   imports: ['import { TemplateObjectCollection } from "compositions";'],
-  example: figma.code`<TemplateObjectCollection${slotProp("topNav", nested("TopNav"))}${slotProp("leftNav", nested("LeftNav"))}${state ? figma.code`\n  state="${state}"` : ""}${slotProp("header", nested("PageHeader"))}${slotProp("tabs", nested("Tabs"), hasTabs)}${hasWidgets && widgets ? figma.code`\n  widgets={<>${widgets}</>}` : ""}${hasViewSwitcher ? figma.code`\n  viewSwitcher="a way to switch views"` : ""}${slotProp("filters", nested("FilterBar"), hasFilters)}${slotProp("filterPanel", nested("FilterPanel"), hasFilterPanel)}${showBulkActions ? figma.code`\n  hasSelection` : ""}${slotProp("bulkActions", nested("BulkActionBar"), showBulkActions)}
+  example: figma.code`<TemplateObjectCollection${named("topNav", "TopNav")}${named("leftNav", "LeftNav")}${state ? figma.code`\n  state="${state}"` : ""}${slotProp("header", nested("PageHeader"))}${slotProp("tabs", nested("Tabs"), hasTabs)}${hasWidgets && widgets ? figma.code`\n  widgets={<>${widgets}</>}` : ""}${hasViewSwitcher ? figma.code`\n  viewSwitcher="a way to switch views"` : ""}${slotProp("filters", nested("FilterBar"), hasFilters)}${slotProp("filterPanel", nested("FilterPanel"), hasFilterPanel)}${showBulkActions ? figma.code`\n  hasSelection` : ""}${slotProp("bulkActions", nested("BulkActionBar"), showBulkActions)}
 >
   ${content}
 </TemplateObjectCollection>`,
