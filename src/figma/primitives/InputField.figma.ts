@@ -1,12 +1,14 @@
 // url=<FIGMA_INPUTS_INPUT_FIELD>
 // source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Input/Input.tsx
 // component=InputField
-// Not mapped: "Has Error": error text toggle; code shows errorMessage whenever the field is invalid, so the snippet follows State
 
 import figma from "figma";
 
 const instance = figma.selectedInstance;
 const hasLabel = instance.getPropertyValue("Has Label");
+// "Has Error" shows or hides the error text. Code shows errorMessage only
+// while the field is invalid, so it is written for State=Error with the text on.
+const hasError = instance.getBoolean("Has Error");
 
 const isDisabled = instance.getEnum("State", {
   Default: undefined,
@@ -31,7 +33,7 @@ const isInvalid = hasLabel
 const errorMessage = hasLabel
   ? instance.getEnum("State", {
       Default: undefined,
-      Error: instance.getString("Error"),
+      Error: hasError ? instance.getString("Error") : undefined,
       Disabled: undefined,
     })
   : undefined;

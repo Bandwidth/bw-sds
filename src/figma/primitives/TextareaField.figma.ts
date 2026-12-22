@@ -1,12 +1,14 @@
 // url=<FIGMA_INPUTS_TEXTAREA_FIELD>
 // source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Textarea/Textarea.tsx
 // component=TextareaField
-// Not mapped: "Has Error": error text toggle; code shows errorMessage whenever the field is invalid, so the snippet follows State
 
 import figma from "figma";
 
 const instance = figma.selectedInstance;
 const hasLabel = instance.getPropertyValue("Has Label");
+// "Has Error" shows or hides the error text. Code shows errorMessage only
+// while the field is invalid, so it is written for State=Error with the text on.
+const hasError = instance.getBoolean("Has Error");
 
 const rp = figma.helpers.react.renderProp;
 
@@ -33,7 +35,7 @@ const isInvalid = hasLabel
 const errorMessage = hasLabel
   ? instance.getEnum("State", {
       Default: undefined,
-      Error: instance.getString("Error"),
+      Error: hasError ? instance.getString("Error") : undefined,
       Disabled: undefined,
     })
   : undefined;

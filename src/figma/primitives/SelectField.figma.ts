@@ -1,13 +1,15 @@
 // url=<FIGMA_INPUTS_SELECT_FIELD>
 // source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Select/Select.tsx
 // component=SelectField
-// Not mapped: "Has Error": error text toggle; code shows errorMessage whenever the field is invalid, so the snippet follows State
 // Not mapped: "Open": shows the option list open for illustration; opening is interaction in code
 
 import figma from "figma";
 
 const instance = figma.selectedInstance;
 const hasLabel = instance.getPropertyValue("Has Label");
+// "Has Error" shows or hides the error text. Code shows errorMessage only
+// while the field is invalid, so it is written for State=Error with the text on.
+const hasError = instance.getBoolean("Has Error");
 
 const rp = figma.helpers.react.renderProp;
 
@@ -33,7 +35,7 @@ const isInvalid = instance.getEnum("State", {
 const errorMessage = hasLabel
   ? instance.getEnum("State", {
       Default: undefined,
-      Error: instance.getString("Error"),
+      Error: hasError ? instance.getString("Error") : undefined,
       Disabled: undefined,
     })
   : undefined;

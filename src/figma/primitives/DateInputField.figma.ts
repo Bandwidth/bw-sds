@@ -1,7 +1,6 @@
 // url=<FIGMA_ATOMS_DATE_INPUT_FIELD>
 // source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/DateInput/DateInput.tsx
 // component=DateInputField
-// Not mapped: "Has Error": error text toggle; code shows errorMessage whenever the field is invalid, so the snippet follows State
 // Not mapped: "Day": sample segment text; code takes a DateValue (value, defaultValue), not text
 // Not mapped: "Month": sample segment text; code takes a DateValue (value, defaultValue), not text
 // Not mapped: "Year": sample segment text; code takes a DateValue (value, defaultValue), not text
@@ -26,7 +25,11 @@ const isInvalid = instance.getEnum("State", {
   Error: true,
   Disabled: undefined,
 });
-const errorMessage = isInvalid ? instance.getString("Error") : undefined;
+// "Has Error" shows or hides the error text. Code shows errorMessage only
+// while the field is invalid, so it is written for State=Error with the text on.
+const hasError = instance.getBoolean("Has Error");
+const errorMessage =
+  isInvalid && hasError ? instance.getString("Error") : undefined;
 
 export default {
   id: "DateInputField",
