@@ -1,22 +1,41 @@
 // url=<FIGMA_INPUTS_INPUT_FIELD>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Input/Input.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Input/Input.tsx
 // component=InputField
 
 import figma from "figma";
 
 const instance = figma.selectedInstance;
 const hasLabel = instance.getPropertyValue("Has Label");
+// "Has Error" shows or hides the error text. Code shows errorMessage only
+// while the field is invalid, so it is written for State=Error with the text on.
+const hasError = instance.getBoolean("Has Error");
 
-const isDisabled = instance.getEnum("State", { Disabled: true });
+const isDisabled = instance.getEnum("State", {
+  Default: undefined,
+  Error: undefined,
+  Disabled: true,
+});
 const value = instance.getEnum("Value Type", {
   Default: instance.getString("Value"),
+  Placeholder: undefined,
 });
 const placeholder = instance.getEnum("Value Type", {
-  default: "I am a placeholder...",
+  Default: "I am a placeholder...",
   Placeholder: instance.getString("Value"),
 });
+const isInvalid = hasLabel
+  ? instance.getEnum("State", {
+      Default: undefined,
+      Error: true,
+      Disabled: undefined,
+    })
+  : undefined;
 const errorMessage = hasLabel
-  ? instance.getEnum("State", { Error: instance.getString("Error") })
+  ? instance.getEnum("State", {
+      Default: undefined,
+      Error: hasError ? instance.getString("Error") : undefined,
+      Disabled: undefined,
+    })
   : undefined;
 const label = hasLabel ? instance.getString("Label") : undefined;
 const description = hasLabel
@@ -36,6 +55,7 @@ export default {
   imports,
   example: figma.code`<${hasLabel ? "InputField" : "Input"}
       ${rp("isDisabled", isDisabled)}
+      ${rp("isInvalid", isInvalid)}
       ${rp("errorMessage", errorMessage)}
       ${rp("label", label)}
       ${rp("description", description)}

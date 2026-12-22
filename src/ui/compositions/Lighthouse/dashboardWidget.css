@@ -1,0 +1,52 @@
+/* Dashboard widget (organism). */
+.dashboard-widget {
+  background: var(--sds-color-background-default-default);
+  border: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+  border-radius: var(--sds-size-radius-200);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-400);
+  padding: var(--sds-size-space-600);
+  width: 100%;
+
+  h3,
+  p {
+    margin: 0;
+  }
+}
+.dashboard-widget-metric {
+  gap: var(--sds-size-space-200);
+  padding: var(--sds-size-space-400);
+}
+.dashboard-widget-customize {
+  border: calc(var(--sds-size-stroke-border) * 2) dashed
+    var(--sds-color-border-brand-default);
+}
+.dashboard-widget-selected {
+  outline: calc(var(--sds-size-stroke-border) * 2) solid
+    var(--sds-color-border-brand-default);
+  outline-offset: calc(var(--sds-size-stroke-border) * -2);
+}
+.dashboard-widget-edit {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+.dashboard-widget-header {
+  align-items: center;
+  display: flex;
+  gap: var(--sds-size-space-200);
+}
+.dashboard-widget-titles {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.dashboard-widget-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-300);
+}

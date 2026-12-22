@@ -1,0 +1,28 @@
+import { Tabs as AlloyTabs, TabsContent, TabsItem, TabsPane, TabsProvider } from "@bw/alloy-react";
+import { Tab, TabList, Tabs } from "primitives";
+
+export function Views({ view }: { view: string }) {
+  return (
+    <TabsProvider selectedTab={view}>
+      <AlloyTabs aria-label="Views">
+        <TabsItem tabId="overview" label="Overview" />
+        <TabsItem tabId="history" disabled label="History" />
+      </AlloyTabs>
+      <TabsContent><TabsPane tabId="overview">Overview content</TabsPane>
+      <TabsPane tabId="history">History content</TabsPane></TabsContent>
+    </TabsProvider>
+  );
+}
+
+export function NotCovered() {
+  return (
+    <Tabs>
+      <p>Pick a view</p>
+      <TabList>
+        <Tab id="a">
+          <strong>A</strong>
+        </Tab>
+      </TabList>
+    </Tabs>
+  );
+}

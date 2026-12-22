@@ -16,10 +16,10 @@ export type CountryProps = ComponentPropsWithoutRef<"span"> & {
 export function Country({ code, name, className, ...props }: CountryProps) {
   return (
     <span {...props} className={clsx(className, "country")}>
-      {name && <span className="country-name">{name}</span>}
       <abbr className="country-code" title={name}>
         {code}
       </abbr>
+      {name && <span className="country-name">{name}</span>}
     </span>
   );
 }

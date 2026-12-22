@@ -1,5 +1,14 @@
 .identifier {
   align-items: center;
   display: inline-flex;
-  gap: var(--sds-size-space-100);
+  gap: var(--sds-size-space-400);
+  max-width: 100%;
+}
+.identifier-value {
+  font: var(--sds-font-title-page);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }

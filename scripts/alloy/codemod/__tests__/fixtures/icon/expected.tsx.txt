@@ -1,0 +1,13 @@
+import { Icon } from "@bw/alloy-react";
+import { IconGithub } from "icons";
+
+export function Icons() {
+  return (
+    <>
+      <Icon icon="edit_square" />
+      <Icon size="20" icon="arrow_back" />
+      <Icon size="24" className="favourite" icon="star" />
+      <IconGithub />
+    </>
+  );
+}

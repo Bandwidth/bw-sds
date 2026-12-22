@@ -1,5 +1,5 @@
 // url=<FIGMA_INPUTS_SEARCH>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Search/Search.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Search/Search.tsx
 // component=Search
 
 import figma from "figma";
@@ -8,13 +8,17 @@ const instance = figma.selectedInstance;
 const rp = figma.helpers.react.renderProp;
 
 const value = instance.getEnum("Value Type", {
-  Default: instance.getString("Value"),
+  Filled: instance.getString("Value"),
+  Placeholder: undefined,
 });
 const placeholder = instance.getEnum("Value Type", {
-  Default: "Placeholder here...",
+  Filled: "Placeholder here...",
   Placeholder: instance.getString("Value"),
 });
-const disabled = instance.getEnum("State", { Disabled: true });
+const disabled = instance.getEnum("State", {
+  Default: undefined,
+  Disabled: true,
+});
 
 export default {
   id: "Search",

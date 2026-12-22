@@ -1,0 +1,19 @@
+import { Button, InputField } from "primitives";
+
+export function Form({ save, busy }: { save: () => void; busy: boolean }) {
+  return (
+    <>
+      <InputField
+        label="Email"
+        description="We only use it to sign you in."
+        errorMessage="Enter an email address"
+        isInvalid
+        isRequired
+        isDisabled={busy}
+      />
+      <Button isDisabled={busy} onPress={save} aria-label="Save the form">
+        Save
+      </Button>
+    </>
+  );
+}

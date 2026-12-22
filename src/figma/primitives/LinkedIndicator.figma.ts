@@ -1,5 +1,5 @@
 // url=<FIGMA_ATOMS_LINKED_INDICATOR>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/LinkedIndicator/LinkedIndicator.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/LinkedIndicator/LinkedIndicator.tsx
 // component=LinkedIndicator
 
 import figma from "figma";

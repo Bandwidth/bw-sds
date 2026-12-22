@@ -9,7 +9,7 @@
 
 .account-path-level {
   align-items: center;
-  color: var(--sds-color-text-default-secondary);
+  color: var(--sds-color-text-brand-default);
   display: inline-flex;
   font: var(--sds-font-body-small);
   gap: var(--sds-size-space-100);

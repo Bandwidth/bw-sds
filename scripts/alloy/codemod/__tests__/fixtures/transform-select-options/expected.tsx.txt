@@ -1,0 +1,21 @@
+import { SelectField, SelectItem } from "primitives";
+import { Select } from "@bw/alloy-react";
+
+export function Day() {
+  return (
+    <Select label="Day" placeholder="Select a day" required options={[{ value: "mon", label: "Monday" }, { value: "tue", label: "Tuesday" }]} />
+  );
+}
+
+export function NotCovered({ days }: { days: { id: string; name: string }[] }) {
+  return (
+    <>
+      <SelectField label="Day" items={days}>
+        {(day) => <SelectItem>{day.name}</SelectItem>}
+      </SelectField>
+      <SelectField label="Day">
+        <SelectItem textValue="monday">Monday</SelectItem>
+      </SelectField>
+    </>
+  );
+}

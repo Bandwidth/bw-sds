@@ -6,7 +6,14 @@ const FILE_KEY = process.env.FIGMA_FILE_KEY;
 const URL_BASE = "https://api.figma.com/v1/files";
 const URL_BASE_IMAGES = "https://api.figma.com/v1/images";
 const BATCH_JSON_PATH = "../../src/figma/icons/Icons.figma.batch.json";
-const ICON_SOURCE_BASE = "https://github.com/figma/sds/blob/main/src/ui/icons";
+const ICON_SOURCE_BASE =
+  "https://github.com/Bandwidth/bw-sds/blob/main/src/ui/icons";
+// The Icons page draws every icon once per size, each in its own section
+// (16, 20, 24, 32, 40, 48). The React icons are generated from the 16 section.
+// icon-sizes.json holds the node ids of the same icons in the other sections
+// ({ IconActivity: { "20": "4039:12752", ... } }), so that Code Connect covers
+// them too. It was read from GET /v1/files/:key/nodes?ids=<section ids>&depth=1.
+const ICON_SIZES_PATH = "./icon-sizes.json";
 // The name of the variant for each icon you want to export.
 // If you dont have variants, you'll need to modify this script.
 const ICON_VARIANT_NAME = "Size=16";
@@ -44,18 +51,32 @@ async function go() {
       )
       .join("\n"),
   );
+  const iconSizes = fs.existsSync(ICON_SIZES_PATH)
+    ? JSON.parse(fs.readFileSync(ICON_SIZES_PATH, "utf8"))
+    : {};
   fs.writeFileSync(
     BATCH_JSON_PATH,
     `${JSON.stringify(
       {
         templateFile: "./Icons.figma.batch.ts",
-        components: icons.map(
-          ({ component, figmaNodeId, hasSizeVariants }) => ({
-            url: `<FIGMA_ICONS_BASE>?node-id=${figmaNodeId}`,
-            component,
-            source: `${ICON_SOURCE_BASE}/${component}.tsx`,
-            ...(hasSizeVariants ? { hasSizeVariants: true } : {}),
-          }),
+        components: icons.flatMap(
+          ({ component, figmaNodeId, hasSizeVariants }) => [
+            {
+              url: `<FIGMA_ICONS_BASE>?node-id=${figmaNodeId}`,
+              component,
+              source: `${ICON_SOURCE_BASE}/${component}.tsx`,
+              ...(hasSizeVariants ? { hasSizeVariants: true } : {}),
+            },
+            // The same icon in the other size sections, with its size.
+            ...Object.entries(iconSizes[component] ?? {}).map(
+              ([size, nodeId]) => ({
+                url: `<FIGMA_ICONS_BASE>?node-id=${nodeId}`,
+                component,
+                source: `${ICON_SOURCE_BASE}/${component}.tsx`,
+                size,
+              }),
+            ),
+          ],
         ),
       },
       null,

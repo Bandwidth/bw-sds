@@ -136,6 +136,7 @@ Some example integrations are available in `scripts` directory. They may require
 - Gets all icons from the file, and generates components in the [src/ui/icons](./src/ui/icons) directory.
 - Also generates [src/figma/icons/Icons.figma.batch.json](./src/figma/icons/Icons.figma.batch.json) for Code Connect.
 - `npm run script:icons` regenerates those outputs from the checked-in [scripts/icons/icons.json](./scripts/icons/icons.json) cache without calling the REST API.
+- The Icons page draws each icon once per size (16, 20, 24, 32, 40, 48), in six sections. The components come from the 16 section; [scripts/icons/icon-sizes.json](./scripts/icons/icon-sizes.json) holds the node ids of the other five sizes, so the Code Connect batch covers all 1722 icon components and a 20 px icon shows as `<IconStar size="20" />`.
 
 ### [scripts/tokens](./scripts/tokens)
 

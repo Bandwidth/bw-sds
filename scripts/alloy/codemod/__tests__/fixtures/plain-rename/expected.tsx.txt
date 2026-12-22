@@ -1,0 +1,10 @@
+import { Link, TextInput } from "@bw/alloy-react";
+
+export function Form() {
+  return (
+    <form>
+      <TextInput label="Name" name="name" placeholder="Jane" />
+      <Link href="/help">Help</Link>
+    </form>
+  );
+}

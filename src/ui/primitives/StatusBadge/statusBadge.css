@@ -1,7 +1,37 @@
 .status-badge {
+  --status-badge-background: var(--sds-color-background-neutral-tertiary);
+  --status-badge-text: var(--sds-color-text-neutral-default);
+  align-items: center;
+  background-color: var(--status-badge-background);
+  border-radius: var(--sds-size-radius-full);
+  color: var(--status-badge-text);
+  display: inline-flex;
+  font: var(--sds-font-body-small-strong);
   gap: var(--sds-size-space-100);
-  padding-inline: var(--sds-size-space-200);
+  padding: var(--sds-size-space-100) var(--sds-size-space-200);
+  white-space: nowrap;
 
+  .icon {
+    --icon-color: var(--status-badge-text);
+    flex: none;
+  }
+  &.status-badge-active {
+    --status-badge-background: var(--sds-color-background-positive-tertiary);
+    --status-badge-text: var(--sds-color-text-positive-default);
+  }
+  &.status-badge-ready,
+  &.status-badge-provisioning {
+    --status-badge-background: var(--sds-color-background-brand-tertiary);
+    --status-badge-text: var(--sds-color-text-brand-default);
+  }
+  &.status-badge-pending {
+    --status-badge-background: var(--sds-color-background-warning-tertiary);
+    --status-badge-text: var(--sds-color-text-warning-default);
+  }
+  &.status-badge-failed {
+    --status-badge-background: var(--sds-color-background-danger-tertiary);
+    --status-badge-text: var(--sds-color-text-danger-default);
+  }
   &.status-badge-provisioning .icon {
     animation: status-badge-spin 2s linear infinite;
   }

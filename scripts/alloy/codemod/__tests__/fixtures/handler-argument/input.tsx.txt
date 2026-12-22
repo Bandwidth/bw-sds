@@ -1,0 +1,13 @@
+import { Button } from "primitives";
+import type { PressEvent } from "react-aria-components";
+
+export function Actions({ save }: { save: (event: PressEvent) => void }) {
+  return (
+    <>
+      <Button onPress={() => close()}>Close</Button>
+      <Button onPress={function () { close(); }}>Close too</Button>
+      <Button onPress={(event) => save(event)}>Save</Button>
+      <Button onPress={save}>Save too</Button>
+    </>
+  );
+}

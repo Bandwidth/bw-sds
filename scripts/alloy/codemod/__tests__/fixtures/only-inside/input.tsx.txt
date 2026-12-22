@@ -1,0 +1,17 @@
+import { Table, TableBody, TableColumn, TableHead } from "primitives";
+
+export function Numbers({ extra }: { extra: string[] }) {
+  return (
+    <Table>
+      <TableHead>
+        <TableColumn>Number</TableColumn>
+        {extra.map((name) => (
+          <TableColumn key={name}>{name}</TableColumn>
+        ))}
+      </TableHead>
+      <TableBody />
+    </Table>
+  );
+}
+
+export const loose = <TableColumn>City</TableColumn>;

@@ -68,9 +68,19 @@
   }
 }
 .button-variant-neutral {
+  --button-background-color: var(--sds-color-background-neutral-tertiary);
+  --button-border-color: var(--sds-color-border-neutral-secondary);
+  --button-color: var(--sds-color-text-default-default);
+  &[data-hovered]:not([data-disabled]) {
+    --button-background-color: var(
+      --sds-color-background-neutral-tertiary-hover
+    );
+  }
+}
+/* Figma draws the neutral Icon Button lighter than the neutral Button. */
+.icon-button.button-variant-neutral {
   --button-background-color: var(--sds-color-background-default-secondary);
   --button-border-color: var(--sds-color-border-default-default);
-  --button-color: var(--sds-color-text-default-default);
   &[data-hovered]:not([data-disabled]) {
     --button-background-color: var(
       --sds-color-background-default-secondary-hover

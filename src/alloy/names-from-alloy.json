@@ -1,0 +1,12 @@
+{
+  "about": "Prop names bw-sds took from Alloy after the map in alloy-map.json was made. Kept by hand; ALLOY-MAPPING.md prints it. Remove an entry once the imported map shows the same names.",
+  "entries": [
+    {
+      "export": "FilterPanel",
+      "alloy": "Drawer",
+      "props": ["heading"],
+      "since": "8ebd6a9",
+      "note": "Was title. Named as on OverlayPanel, which pairs with Drawer. The map pairs FilterPanel with PageSidePanel, which has no heading prop, so there this prop is bw-sds only."
+    }
+  ]
+}

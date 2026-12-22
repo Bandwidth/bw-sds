@@ -1,0 +1,13 @@
+import { Button } from "@bw/alloy-react";
+import type { PressEvent } from "react-aria-components";
+
+export function Actions({ save }: { save: (event: PressEvent) => void }) {
+  return (
+    <>
+      <Button onClick={() => close()}>Close</Button>
+      <Button onClick={function () { close(); }}>Close too</Button>
+      <Button onPress={(event) => save(event)}>Save</Button>
+      <Button onPress={save}>Save too</Button>
+    </>
+  );
+}

@@ -1,6 +1,7 @@
 // url=<FIGMA_SECTIONS_HERO_IMAGE>
-// source=https://github.com/figma/sds/blob/main/src/ui/compositions/Sections/Heroes.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/compositions/Sections/Heroes.tsx
 // component=Hero
+// Not mapped: "Platform": desktop or mobile frame of the same section; Hero has no prop for it
 
 import figma from "figma"
 

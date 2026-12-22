@@ -1,0 +1,6 @@
+8  Button  size  value not literal
+9  StatusBadge  status  guess
+10  StatusBadge  status  guess
+11  Tag  scheme  guess
+14  ColumnHeader  sort  value not mapped
+15  ColumnHeader  sort  value not mapped

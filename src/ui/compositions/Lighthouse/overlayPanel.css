@@ -1,0 +1,76 @@
+/* Overlay panel (organism). Widths are the Figma frame widths; no token. */
+.overlay-panel {
+  background: var(--sds-color-background-default-default);
+  border-radius: var(--sds-size-radius-200);
+  box-shadow: var(--sds-effects-shadows-drop-shadow-400);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-600);
+  max-width: 100%;
+  padding: var(--sds-size-space-600);
+  width: 30rem;
+
+  /* The panel takes focus when it opens; the ring belongs to its controls. */
+  outline: none;
+}
+.overlay-panel-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-300);
+  min-height: 0;
+}
+.overlay-panel-footer {
+  align-items: center;
+  display: flex;
+  gap: var(--sds-size-space-300);
+  justify-content: flex-end;
+}
+.overlay-panel-side-panel > .overlay-panel-content {
+  flex: 1;
+  overflow-y: auto;
+}
+.overlay-panel-modal {
+  border-radius: var(--sds-size-radius-400);
+  box-shadow: var(--sds-effects-shadows-drop-shadow-500);
+  width: 35rem;
+}
+.overlay-panel-flyout {
+  border: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+  box-shadow: var(--sds-effects-shadows-drop-shadow-300);
+  gap: var(--sds-size-space-300);
+  padding: var(--sds-size-space-400);
+  width: 23.75rem;
+}
+
+/* In a DialogModal: a side panel fills the height of the page on one edge. */
+.dialog-container:has(> .overlay-panel-side-panel) {
+  align-items: stretch;
+  justify-content: flex-end;
+}
+.dialog-container:has(> .overlay-panel-from-left) {
+  justify-content: flex-start;
+}
+.dialog-container:has(> .overlay-panel) > .overlay-panel {
+  max-height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog-container[data-entering] > .overlay-panel-from-right {
+    animation: overlay-panel-from-right 200ms ease-out;
+  }
+  .dialog-container[data-entering] > .overlay-panel-from-left {
+    animation: overlay-panel-from-left 200ms ease-out;
+  }
+}
+@keyframes overlay-panel-from-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes overlay-panel-from-left {
+  from {
+    transform: translateX(-100%);
+  }
+}

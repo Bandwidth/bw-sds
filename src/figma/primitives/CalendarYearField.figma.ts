@@ -1,5 +1,5 @@
 // url=<FIGMA_CALENDAR_YEAR_FIELD>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Calendar/Calendar.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Calendar/Calendar.tsx
 // component=CalendarYearField
 
 import figma from "figma";

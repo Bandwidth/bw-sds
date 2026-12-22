@@ -1,5 +1,5 @@
 // url=<FIGMA_INPUTS_CHECKBOX_FIELD>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Checkbox/Checkbox.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Checkbox/Checkbox.tsx
 // component=CheckboxField
 
 import figma from "figma";
@@ -13,13 +13,19 @@ const description = instance.getBoolean("Has Description", {
   false: undefined,
 });
 const defaultSelected = instance.getEnum("Value Type", {
+  Unchecked: undefined,
   Checked: true,
   Indeterminate: true,
 });
 const isIndeterminate = instance.getEnum("Value Type", {
+  Unchecked: undefined,
+  Checked: undefined,
   Indeterminate: true,
 });
-const isDisabled = instance.getEnum("State", { Disabled: true });
+const isDisabled = instance.getEnum("State", {
+  Default: undefined,
+  Disabled: true,
+});
 
 export default {
   id: "CheckboxField",

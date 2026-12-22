@@ -1,5 +1,5 @@
 // url=<FIGMA_ATOMS_COUNTRY>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Country/Country.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Country/Country.tsx
 // component=Country
 
 import figma from "figma";

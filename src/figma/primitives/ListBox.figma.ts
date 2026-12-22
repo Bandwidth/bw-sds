@@ -1,5 +1,5 @@
 // url=<FIGMA_BUILT_LIST_BOX>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/ListBox/ListBox.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/ListBox/ListBox.tsx
 // component=ListBox
 
 import figma from "figma";

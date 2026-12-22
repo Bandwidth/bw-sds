@@ -1,0 +1,3 @@
+5  SelectField  placeholder  guess
+15  SelectField  -  not mechanical
+18  SelectField  -  not mechanical

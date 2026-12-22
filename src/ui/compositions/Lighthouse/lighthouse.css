@@ -96,8 +96,13 @@
   width: 100%;
 }
 .table-footer-range {
-  color: var(--sds-color-text-default-secondary);
   flex: 1;
+}
+/* The pagination keeps its own width; the range text takes the rest. */
+.table-footer > .pagination {
+  flex: none;
+  gap: var(--sds-size-space-200);
+  width: auto;
 }
 .empty-state {
   align-items: center;
@@ -148,9 +153,26 @@
   flex-direction: column;
   font: var(--sds-font-body-base);
   min-width: 0;
-
-  .text-body-small {
-    color: var(--sds-color-text-default-secondary);
+}
+/* A checkbox at the start of a row has no label, so it takes no extra room. */
+.list-row > .checkbox-field {
+  display: flex;
+  flex: none;
+  gap: 0;
+  width: auto;
+}
+.list-row-content {
+  align-items: center;
+  display: flex;
+  gap: var(--sds-size-space-400);
+  min-width: 0;
+}
+.list-row-fill-content {
+  > .list-row-label {
+    flex: 0 0 11.25rem;
+  }
+  > .list-row-content {
+    flex: 1;
   }
 }
 .filter-dropdown-container {
@@ -186,6 +208,111 @@
     display: none;
   }
 }
+.stepper {
+  align-items: center;
+  display: flex;
+  gap: var(--sds-size-space-300);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+.stepper-step {
+  align-items: center;
+  display: flex;
+  gap: var(--sds-size-space-300);
+
+  /* The connector to the next step. */
+  &:not(:last-child) {
+    flex: 1;
+
+    &::after {
+      background: var(--sds-color-border-default-default);
+      content: "";
+      flex: 1;
+      height: 2px;
+      min-width: var(--sds-size-space-200);
+    }
+  }
+  &.stepper-step-complete::after {
+    background: var(--sds-color-border-positive-default);
+  }
+}
+.stepper-step-button {
+  background: none;
+  border: 0;
+  border-radius: var(--sds-size-radius-200);
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+
+  &[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+  &:focus-visible {
+    outline: var(--sds-size-stroke-focus-ring) solid
+      var(--sds-color-border-brand-default);
+    outline-offset: var(--sds-size-space-050);
+  }
+}
+.stepper-compact {
+  display: inline-flex;
+  gap: 0;
+  width: auto;
+
+  .stepper-step {
+    flex: none;
+    gap: 0;
+
+    &::after {
+      flex: none;
+      width: var(--sds-size-space-200);
+    }
+  }
+}
+.action-bar {
+  align-items: center;
+  background: var(--sds-color-background-default-default);
+  border-top: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--sds-size-space-400);
+  justify-content: space-between;
+  padding: var(--sds-size-space-400) var(--sds-size-space-800);
+  width: 100%;
+}
+.action-bar-start,
+.action-bar-end {
+  align-items: center;
+  display: flex;
+  gap: var(--sds-size-space-300);
+}
+.drop-zone {
+  align-items: center;
+  border: var(--sds-size-stroke-focus-ring) dashed
+    var(--sds-color-border-default-default);
+  border-radius: var(--sds-size-radius-200);
+  box-sizing: border-box;
+  color: var(--sds-color-text-default-default);
+  display: flex;
+  font: var(--sds-font-body-small);
+  gap: var(--sds-size-space-400);
+  justify-content: center;
+  min-height: 7.5rem;
+  padding: var(--sds-size-space-400);
+  width: 100%;
+
+  &[data-drop-target] {
+    background: var(--sds-color-background-default-secondary);
+    border-color: var(--sds-color-border-brand-default);
+  }
+  &[data-focus-visible] {
+    outline: var(--global-focus-ring-size) solid var(--global-focus-ring-color);
+    outline-offset: 2px;
+  }
+}
 .section-card {
   background: var(--sds-color-background-default-default);
   border: var(--sds-size-stroke-border) solid
@@ -203,13 +330,27 @@
   flex-direction: column;
   gap: var(--sds-size-space-400);
 }
-.section-card-list .section-card-content {
+.section-card-list {
   gap: 0;
-  margin: 0 calc(-1 * var(--sds-size-space-600))
-    calc(-1 * var(--sds-size-space-600));
+  overflow: hidden;
+  padding: 0;
+
+  > .section-header {
+    box-sizing: border-box;
+    padding: var(--sds-size-space-400) var(--sds-size-space-400)
+      var(--sds-size-space-200);
+  }
+  > .section-card-content {
+    gap: 0;
+  }
+  /* A table inside a list card runs edge to edge and drops its own frame. */
+  > .section-card-content > .data-table {
+    border: 0;
+    border-radius: 0;
+  }
 }
 .object-header {
-  align-items: flex-end;
+  align-items: flex-start;
   display: flex;
   gap: var(--sds-size-space-600);
   width: 100%;
@@ -222,10 +363,16 @@
   min-width: 0;
 }
 .object-header-identity-row {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-400);
+}
+.object-header-actions {
   align-items: center;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--sds-size-space-400);
+  flex: none;
+  gap: var(--sds-size-space-300);
 }
 .filter-bar {
   display: flex;
@@ -233,38 +380,49 @@
   gap: var(--sds-size-space-300);
   width: 100%;
 }
-.filter-bar-filters,
+.filter-bar-row,
 .filter-bar-applied {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: var(--sds-size-space-300);
 }
-.filter-bar-filters > .search {
+.filter-bar-filters > .search-input-container {
   flex: 0 1 15rem;
-}
-.filter-bar-applied {
-  gap: var(--sds-size-space-200);
 }
 .data-table {
   background: var(--sds-color-background-default-default);
   border: var(--sds-size-stroke-border) solid
     var(--sds-color-border-default-default);
   border-radius: var(--sds-size-radius-200);
+  box-sizing: border-box;
   overflow: hidden;
   width: 100%;
 
   .table {
+    --table-cell-padding-x: var(--sds-size-space-300);
+    --table-cell-padding-y: var(--sds-size-space-300);
     width: 100%;
   }
   .table-head {
     background: var(--sds-color-background-default-secondary);
   }
+  .table-cell {
+    font: var(--sds-font-body-base);
+    vertical-align: middle;
+  }
   .table-row[data-selected] {
     background: var(--sds-color-background-default-secondary);
   }
 }
-.data-table-loading-row {
+.data-table-card-flush {
+  border-inline-width: 0;
+  border-radius: 0;
+}
+.data-table-card-flush-full {
+  border-width: 0;
+}
+.data-table-loading-line {
   border-bottom: var(--sds-size-stroke-border) solid
     var(--sds-color-border-default-default);
   display: flex;
@@ -292,19 +450,45 @@
 }
 .app-shell-top-nav {
   background: var(--sds-color-background-default-default);
-  border-bottom: var(--sds-size-stroke-border) dashed
-    var(--sds-color-border-default-default);
   box-sizing: border-box;
-  min-height: 4.25rem;
 }
 .app-shell-left-nav {
   align-self: stretch;
   background: var(--sds-color-background-default-default);
-  border-right: var(--sds-size-stroke-border) dashed
-    var(--sds-color-border-default-default);
   box-sizing: border-box;
+  display: flex;
   flex: none;
-  width: 4.375rem;
+}
+/* A panel docked beside the main column: the filter panel of Object
+   Collection (338px) or the widget library of Dashboard (320px). */
+.app-shell-panel {
+  align-self: stretch;
+  background: var(--sds-color-background-default-default);
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+}
+.app-shell-panel-start {
+  border-right: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+  width: 21.125rem;
+}
+.app-shell-panel-end {
+  border-left: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+  width: 20rem;
+}
+.app-shell-panel > * {
+  flex: 1;
+}
+@media (max-width: 768px) {
+  .app-shell-body:has(> .app-shell-panel) {
+    flex-wrap: wrap;
+  }
+  .app-shell-panel {
+    width: 100%;
+  }
 }
 .app-shell-body {
   background: var(--sds-color-background-default-secondary);
@@ -357,26 +541,18 @@
     width: auto;
   }
 }
+/* Design-review notes above each region, as the Figma template draws them. */
 .template-show-regions {
-  counter-reset: template-region;
-
-  .template-region {
-    border: var(--sds-size-stroke-border) dashed
-      var(--sds-color-border-brand-default);
-    counter-increment: template-region;
-    padding: var(--sds-size-space-300);
-    position: relative;
+  .template-region[data-annotation] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sds-size-space-200);
   }
-  .template-region::before {
-    background: var(--sds-color-background-brand-default);
-    color: var(--sds-color-text-brand-on-brand);
-    content: counter(template-region) " " attr(data-region);
-    font: var(--sds-font-body-small);
-    padding: var(--sds-size-space-050) var(--sds-size-space-150);
-    position: absolute;
-    right: 0;
-    top: 0;
-    z-index: 1;
+  .template-region[data-annotation]::before {
+    color: var(--template-annotation-color, #8c59f2);
+    content: attr(data-annotation);
+    font: var(--sds-font-body-small-strong);
+    line-height: 1.4;
   }
 }
 
@@ -403,10 +579,158 @@
   font-weight: var(--sds-typography-weight-regular);
 }
 .template-view-switcher {
-  align-self: flex-end;
-  border: var(--sds-size-stroke-border) dashed
-    var(--sds-color-border-default-default);
+  align-items: center;
+  color: var(--sds-color-text-default-secondary);
+  display: flex;
+  font: var(--sds-font-body-small);
+  justify-content: center;
+  min-height: 1.375rem;
+}
+.template-action-bar {
+  margin: auto calc(var(--sds-size-space-800) * -1)
+    calc(var(--sds-size-space-800) * -1);
+}
+.template-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-600);
+
+  .skeleton-block {
+    width: 100%;
+  }
+  .template-view-content .skeleton-block {
+    height: 20rem;
+  }
+  > .skeleton-block {
+    height: 15rem;
+  }
+}
+.template-skeleton-tabs {
+  display: flex;
+  gap: var(--sds-size-space-600);
+
+  .skeleton {
+    width: 5rem;
+  }
+}
+
+/* Dashboard: 12 columns, 24px apart. */
+.template-dashboard-grid {
+  display: grid;
+  gap: var(--sds-size-space-600);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.template-dashboard-item {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 12;
+  min-width: 0;
+
+  > * {
+    flex: 1;
+  }
+}
+@media (min-width: 769px) {
+  .template-dashboard-item-3 {
+    grid-column: span 3;
+  }
+  .template-dashboard-item-4 {
+    grid-column: span 4;
+  }
+  .template-dashboard-item-6 {
+    grid-column: span 6;
+  }
+  .template-dashboard-item-8 {
+    grid-column: span 8;
+  }
+}
+
+/* Task flow: the step content is at most 868px wide; a summary of 320px can
+   sit beside it. The bar floats 24px above the bottom, centred under the
+   content. */
+.template-task-flow > .app-shell-body > .app-shell-main {
+  padding-bottom: var(--sds-size-space-600);
+}
+.template-task-flow-body {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--sds-size-space-600);
+
+  @media (max-width: 768px) {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+.template-task-flow-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sds-size-space-600);
+  max-width: 54.25rem;
+  min-width: 0;
+}
+.template-task-flow-summary {
+  flex: none;
+  position: sticky;
+  top: var(--sds-size-space-600);
+  width: 20rem;
+
+  @media (max-width: 768px) {
+    position: static;
+    width: auto;
+  }
+}
+.template-task-flow-bar {
+  bottom: var(--sds-size-space-600);
   box-sizing: border-box;
-  min-height: 2.5rem;
-  min-width: 8rem;
+  margin-top: auto;
+  max-width: 54.25rem;
+  position: sticky;
+  z-index: 1;
+}
+@media (min-width: 769px) {
+  .template-task-flow-bar-beside-summary {
+    max-width: calc(54.25rem + 21.5rem);
+    padding-inline-end: 21.5rem;
+  }
+}
+
+/* Overlays: the flyout sits under the top nav at the top right, 380px wide,
+   without a scrim. */
+.template-overlay-flyout {
+  max-width: calc(100vw - var(--sds-size-space-600));
+  position: fixed;
+  right: var(--sds-size-space-600);
+  top: 4.5rem;
+  width: 23.75rem;
+  z-index: var(--global-stack-dialog-container);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+/* Library: the details column is 340px. */
+.template-library-details {
+  width: 21.25rem;
+}
+
+/* Catalog: a category title over a grid of cards, three to a row. */
+.catalog-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-300);
+
+  h2 {
+    margin: 0;
+  }
+}
+.catalog-group-items {
+  display: grid;
+  gap: var(--sds-size-space-400);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  @media (max-width: 768px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

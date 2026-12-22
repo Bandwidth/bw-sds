@@ -1,0 +1,36 @@
+/* Filter panel (organism, follows the Figma draft of 2026-12-16). */
+.filter-panel > .overlay-panel-footer {
+  justify-content: flex-start;
+}
+.filter-panel-apply {
+  margin-inline-start: auto;
+}
+.filter-panel-add {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--sds-size-space-400);
+}
+.filter-rule {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-200);
+  width: 100%;
+}
+.filter-rule-condition {
+  display: flex;
+  gap: var(--sds-size-space-200);
+
+  > * {
+    flex: 1;
+    min-width: 0;
+  }
+}
+/* The dropdowns of a rule fill their row. */
+.filter-rule .filter-dropdown-container {
+  display: block;
+}
+.filter-rule .filter-dropdown {
+  box-sizing: border-box;
+  justify-content: space-between;
+  width: 100%;
+}

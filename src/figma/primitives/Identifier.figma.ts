@@ -1,5 +1,5 @@
 // url=<FIGMA_ATOMS_IDENTIFIER>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Identifier/Identifier.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Identifier/Identifier.tsx
 // component=Identifier
 
 import figma from "figma";

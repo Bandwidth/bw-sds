@@ -1,16 +1,20 @@
 .linked-indicator {
   align-items: center;
-  color: var(--sds-color-text-default-default);
+  color: var(--sds-color-text-default-secondary);
   display: inline-flex;
   font: var(--sds-font-body-small);
   gap: var(--sds-size-space-100);
 
   strong {
+    color: var(--sds-color-text-brand-default);
     font: var(--sds-font-body-small-strong);
   }
 
   &.linked-indicator-overridden {
     color: var(--sds-color-text-warning-default);
+    strong {
+      color: inherit;
+    }
     .icon {
       --icon-color: var(--sds-color-icon-warning-default);
     }

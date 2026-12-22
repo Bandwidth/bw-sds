@@ -1,0 +1,13 @@
+13  Button  -  used as a value
+13  Button  -  used as a value
+18  TemplateObjectDetails  -  not exported
+19  Section  -  guess
+20  Navigation  -  composed
+21  NavigationPill  -  composed
+25  Button  variant  guess
+25  Button  data-test  attribute
+28  Button  {...}  spread props
+29  Country  code  by hand
+29  Country  name  bwsds only
+30  Tag  onRemove  bwsds only
+31  PropertyField  -  takes Alloy's shape first

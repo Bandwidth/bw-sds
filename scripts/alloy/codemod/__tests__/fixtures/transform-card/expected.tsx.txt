@@ -1,0 +1,17 @@
+import { Card, CardBody, Icon, Typography } from "@bw/alloy-react";
+
+export function Cards({ direction }: { direction: "horizontal" | "vertical" }) {
+  return (
+    <>
+      <Card padding="600"><CardBody flexDirection="row">
+        <Typography variant="body">Side by side</Typography>
+      </CardBody></Card>
+      <Card asset={<Icon size="32" icon="info" />}><CardBody>
+        <Typography variant="body">Stacked</Typography>
+      </CardBody></Card>
+      <Card direction={direction}><CardBody>
+        <Typography variant="body">Either</Typography>
+      </CardBody></Card>
+    </>
+  );
+}

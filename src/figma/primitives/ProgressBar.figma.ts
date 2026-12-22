@@ -1,5 +1,5 @@
 // url=<FIGMA_ATOMS_PROGRESS_BAR>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/ProgressBar/ProgressBar.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/ProgressBar/ProgressBar.tsx
 // component=ProgressBar
 
 import figma from "figma";
