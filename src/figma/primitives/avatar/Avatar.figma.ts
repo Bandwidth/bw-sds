@@ -27,7 +27,7 @@ export default {
       ${rp("square", square)}
       ${rp("initials", initials)}
       ${rp("size", size)}
-      ${rp("src", src ? "placeholder" : undefined)}
+      ${rp("src", src ? figma.helpers.react.identifier("placeholder") : undefined)}
     />`,
   metadata: { nestable: true },
 };

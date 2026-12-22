@@ -25,6 +25,11 @@ const placeholder = instance.getEnum("Value Type", {
   Placeholder: instance.getString("Value"),
 });
 const defaultSelectedKey = instance.getString("Value");
+const isInvalid = instance.getEnum("State", {
+  Default: undefined,
+  Error: true,
+  Disabled: undefined,
+});
 const errorMessage = hasLabel
   ? instance.getEnum("State", {
       Default: undefined,
@@ -50,6 +55,7 @@ export default {
   example: figma.code`<${hasLabel ? "SelectField" : "Select"}
       ${rp("defaultSelectedKey", defaultSelectedKey)}
       ${rp("isDisabled", isDisabled)}
+      ${rp("isInvalid", isInvalid)}
       ${rp("errorMessage", errorMessage)}
       ${rp("label", label)}
       ${rp("description", description)}

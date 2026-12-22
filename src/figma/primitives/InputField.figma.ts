@@ -21,6 +21,13 @@ const placeholder = instance.getEnum("Value Type", {
   Default: "I am a placeholder...",
   Placeholder: instance.getString("Value"),
 });
+const isInvalid = hasLabel
+  ? instance.getEnum("State", {
+      Default: undefined,
+      Error: true,
+      Disabled: undefined,
+    })
+  : undefined;
 const errorMessage = hasLabel
   ? instance.getEnum("State", {
       Default: undefined,
@@ -46,6 +53,7 @@ export default {
   imports,
   example: figma.code`<${hasLabel ? "InputField" : "Input"}
       ${rp("isDisabled", isDisabled)}
+      ${rp("isInvalid", isInvalid)}
       ${rp("errorMessage", errorMessage)}
       ${rp("label", label)}
       ${rp("description", description)}

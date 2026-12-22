@@ -1,6 +1,6 @@
 // url=<FIGMA_FORMS_FORM_NEWSLETTER>
-// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/compositions/Forms/Forms.tsx
-// component=FormBox
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Fieldset/Fieldset.tsx
+// component=Form
 
 import figma from "figma"
 
