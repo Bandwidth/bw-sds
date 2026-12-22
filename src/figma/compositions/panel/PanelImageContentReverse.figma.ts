@@ -1,6 +1,7 @@
 // url=<FIGMA_SECTIONS_PANEL_IMAGE_CONTENT_REVERSE>
-// source=https://github.com/figma/sds/blob/main/src/ui/compositions/Sections/Panels.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/compositions/Sections/Panels.tsx
 // component=Panel
+// Not mapped: "Text Content Flow": content slot; the snippet reads the nested Text Content Heading and Text instances by layer name (figma.properties.children) instead of getSlot
 
 import figma from "figma"
 

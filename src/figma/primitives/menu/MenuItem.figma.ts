@@ -1,5 +1,5 @@
 // url=<FIGMA_MENU_MENU_ITEM>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Menu/Menu.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Menu/Menu.tsx
 // component=MenuItem
 
 import figma from "figma"
@@ -10,10 +10,13 @@ const icon = figma.selectedInstance.getBoolean("Has Icon", {
   false: undefined,
 })
 const description = figma.selectedInstance.getBoolean("Has Description", {
-  true: figma.helpers.react.jsxElement(
-    '<MenuDescription>{figma.string("Description")}</MenuDescription>',
-  ),
+  true: figma.selectedInstance.getString("Description"),
   false: undefined,
+})
+const isDisabled = figma.selectedInstance.getEnum("State", {
+  Default: undefined,
+  Hover: undefined,
+  Disabled: true,
 })
 const shortcut = figma.selectedInstance.getBoolean("Has Shortcut", {
   true: figma.properties.children(["Menu Shortcut"]),
@@ -26,11 +29,11 @@ export default {
   imports: [
     'import { MenuDescription, MenuItem, MenuLabel } from "primitives";',
   ],
-  example: figma.code`<MenuItem>
+  example: figma.code`<MenuItem${figma.helpers.react.renderProp("isDisabled", isDisabled)}>
       ${figma.helpers.react.renderChildren(icon)}
       <MenuLabel>${label}</MenuLabel>
       ${figma.helpers.react.renderChildren(shortcut)}
-      ${figma.helpers.react.renderChildren(description)}
+      ${description ? figma.code`<MenuDescription>${description}</MenuDescription>` : ""}
     </MenuItem>`,
   metadata: { nestable: true },
 }

@@ -1,6 +1,7 @@
 // url=<FIGMA_TEXT_TEXT_LINK_LIST>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Text/Text.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Text/Text.tsx
 // component=TextLinkList
+// Not mapped: "Slot": content slot; the snippet reads its nested instances by layer name (figma.properties.children) instead of getSlot
 
 import figma from "figma"
 

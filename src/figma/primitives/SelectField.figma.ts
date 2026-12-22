@@ -1,6 +1,8 @@
 // url=<FIGMA_INPUTS_SELECT_FIELD>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Select/Select.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Select/Select.tsx
 // component=SelectField
+// Not mapped: "Has Error": error text toggle; code shows errorMessage whenever the field is invalid, so the snippet follows State
+// Not mapped: "Open": shows the option list open for illustration; opening is interaction in code
 
 import figma from "figma";
 
@@ -9,25 +11,26 @@ const hasLabel = instance.getPropertyValue("Has Label");
 
 const rp = figma.helpers.react.renderProp;
 
-const isDisabled = instance.getEnum("State", { Disabled: true });
+const isDisabled = instance.getEnum("State", {
+  Default: undefined,
+  Error: undefined,
+  Disabled: true,
+});
 const value = instance.getEnum("Value Type", {
   Default: instance.getString("Value"),
+  Placeholder: undefined,
 });
-const placeholder = instance.getEnum(
-  "Value Type",
-  hasLabel
-    ? {
-        Default: "I am a placeholder...",
-        Placeholder: instance.getString("Value"),
-      }
-    : {
-        default: "I am a placeholder...",
-        Placeholder: instance.getString("Value"),
-      },
-);
+const placeholder = instance.getEnum("Value Type", {
+  Default: "I am a placeholder...",
+  Placeholder: instance.getString("Value"),
+});
 const defaultSelectedKey = instance.getString("Value");
 const errorMessage = hasLabel
-  ? instance.getEnum("State", { Error: instance.getString("Error") })
+  ? instance.getEnum("State", {
+      Default: undefined,
+      Error: instance.getString("Error"),
+      Disabled: undefined,
+    })
   : undefined;
 const label = hasLabel ? instance.getString("Label") : undefined;
 const description = hasLabel

@@ -1,14 +1,18 @@
 // url=<FIGMA_TEXT_TEXT_CONTENT_HEADING>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Text/Text.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Text/Text.tsx
 // component=TextContentHeading
 
 import figma from "figma"
 
 const align = figma.selectedInstance.getEnum("Align", {
+  Start: undefined,
   Center: "center",
 })
 const heading = figma.selectedInstance.getString("Heading")
-const subheading = figma.selectedInstance.getString("Subheading")
+const subheading = figma.selectedInstance.getBoolean("Has Subheading", {
+  true: figma.selectedInstance.getString("Subheading"),
+  false: undefined,
+})
 
 export default {
   id: "TextContentHeading",

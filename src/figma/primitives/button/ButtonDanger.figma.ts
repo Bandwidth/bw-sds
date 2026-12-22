@@ -1,6 +1,6 @@
 // url=<FIGMA_BUTTONS_BUTTON_DANGER>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Button/Button.tsx
-// component=Button
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Button/Button.tsx
+// component=ButtonDanger
 
 import figma from "figma";
 
@@ -8,6 +8,7 @@ const instance = figma.selectedInstance;
 const rp = figma.helpers.react.renderProp;
 
 const variant = instance.getEnum("Variant", {
+  Primary: undefined,
   Subtle: "danger-subtle",
 });
 const label = instance.getString("Label");
@@ -20,9 +21,12 @@ const iconEnd = instance.getBoolean("Has Icon End", {
   true: iconEndSwap?.executeTemplate().example,
 });
 const size = instance.getEnum("Size", {
+  Medium: undefined,
   Small: "small",
 });
 const isDisabled = instance.getEnum("State", {
+  Default: undefined,
+  Hover: undefined,
   Disabled: true,
 });
 

@@ -1,6 +1,7 @@
 // url=<FIGMA_INPUTS_TEXTAREA_FIELD>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Textarea/Textarea.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Textarea/Textarea.tsx
 // component=TextareaField
+// Not mapped: "Has Error": error text toggle; code shows errorMessage whenever the field is invalid, so the snippet follows State
 
 import figma from "figma";
 
@@ -9,16 +10,25 @@ const hasLabel = instance.getPropertyValue("Has Label");
 
 const rp = figma.helpers.react.renderProp;
 
-const isDisabled = instance.getEnum("State", { Disabled: true });
+const isDisabled = instance.getEnum("State", {
+  Default: undefined,
+  Error: undefined,
+  Disabled: true,
+});
 const value = instance.getEnum("Value Type", {
   Default: instance.getString("Value"),
+  Placeholder: undefined,
 });
 const placeholder = instance.getEnum("Value Type", {
-  default: "I am a placeholder...",
+  Default: "I am a placeholder...",
   Placeholder: instance.getString("Value"),
 });
 const errorMessage = hasLabel
-  ? instance.getEnum("State", { Error: instance.getString("Error") })
+  ? instance.getEnum("State", {
+      Default: undefined,
+      Error: instance.getString("Error"),
+      Disabled: undefined,
+    })
   : undefined;
 const label = hasLabel ? instance.getString("Label") : undefined;
 const description = hasLabel

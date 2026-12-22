@@ -1,15 +1,20 @@
 // url=<FIGMA_CARDS_CARD>
-// source=https://github.com/figma/sds/blob/main/src/ui/compositions/Cards/Cards.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/compositions/Cards/Cards.tsx
 // component=Card
+// Not mapped: "Body2": content slot; the snippet builds the content from the Heading and Body text properties and the nested Button Group instead of getSlot
 
 import figma from "figma"
 
-const asset = figma.selectedInstance.getEnum("Asset Type", {
+const assetByType = figma.selectedInstance.getEnum("Asset Type", {
   Image: figma.helpers.react.jsxElement(
     '<Image alt="Always use alt text" aspectRatio="1-1" size="small" />',
   ),
   Icon: figma.selectedInstance.getInstanceSwap("Icon")?.executeTemplate()
     .example,
+})
+const asset = figma.selectedInstance.getBoolean("Asset", {
+  true: assetByType,
+  false: undefined,
 })
 const heading = figma.selectedInstance.getString("Heading")
 const body = figma.selectedInstance.getString("Body")
@@ -17,9 +22,13 @@ const direction = figma.selectedInstance.getEnum("Direction", {
   Horizontal: "horizontal",
   Vertical: "vertical",
 })
-const actions = figma.properties.children(["Button Group"])
+const actions = figma.selectedInstance.getBoolean("Button", {
+  true: figma.properties.children(["Button Group"]),
+  false: undefined,
+})
 const variant = figma.selectedInstance.getEnum("Variant", {
   Stroke: "stroke",
+  Default: undefined,
 })
 
 export default {

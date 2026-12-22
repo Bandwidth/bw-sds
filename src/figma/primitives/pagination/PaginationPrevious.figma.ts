@@ -1,5 +1,5 @@
 // url=<FIGMA_PAGINATION_PAGINATION_PREVIOUS>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Pagination/Pagination.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Pagination/Pagination.tsx
 // component=PaginationPrevious
 
 import figma from "figma"
@@ -7,6 +7,7 @@ import figma from "figma"
 const href = figma.selectedInstance.getEnum("State", {
   Default: "?previous",
   Hover: "?previous",
+  Disabled: undefined,
 })
 
 export default {

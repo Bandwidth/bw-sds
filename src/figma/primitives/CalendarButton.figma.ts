@@ -1,6 +1,8 @@
 // url=<FIGMA_CALENDAR_CALENDAR_BUTTON>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Calendar/Calendar.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Calendar/Calendar.tsx
 // component=CalendarButton
+// Not mapped: "Number": day number; CalendarButton renders it from its date prop
+// Not mapped: "State": hover, selected, disabled, range and outside-month looks; the surrounding Calendar sets them, CalendarButton has no props for them
 
 import figma from "figma";
 

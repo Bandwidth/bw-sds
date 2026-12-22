@@ -1,5 +1,5 @@
 // url=<FIGMA_PAGINATION_PAGINATION_PAGE>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/Pagination/Pagination.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/Pagination/Pagination.tsx
 // component=PaginationPage
 
 import figma from "figma";
@@ -9,10 +9,14 @@ const rp = figma.helpers.react.renderProp;
 
 const number = instance.getString("Number");
 const current = instance.getEnum("State", {
+  Default: undefined,
+  Hover: undefined,
   Current: true,
   "Current Hover": true,
 });
-const href = instance.getString("Href");
+// Figma has no link property. `href` is required in code, so the snippet shows
+// the usual page link.
+const href = `?page=${number}`;
 
 export default {
   id: "PaginationPage",
