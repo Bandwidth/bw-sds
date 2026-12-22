@@ -56,6 +56,7 @@ export const REASONS = {
   "value not literal":
     "the value is not a literal, so it cannot be mapped here",
   "not in the map": "the map has no line for this prop",
+  attribute: "check that Alloy's component passes it on",
   "spread props": "props are spread in; they are not converted",
   "used as a value":
     "the component is passed as a value, not written as an element",

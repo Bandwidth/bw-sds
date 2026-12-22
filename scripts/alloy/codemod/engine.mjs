@@ -417,7 +417,15 @@ export const convert = (text, fileName, map, options = {}) => {
       if (name === "key" || name === "ref") continue;
       const line = lines.get(name);
       if (!line) {
-        hand(attribute, component, name, "not in the map");
+        // aria-* and data-* are for the DOM, not for the component: the map
+        // has no line for them, and whether they arrive depends on Alloy's
+        // component passing them on.
+        hand(
+          attribute,
+          component,
+          name,
+          /^(aria|data)-/.test(name) ? "attribute" : "not in the map",
+        );
         finalNames.set(name, (finalNames.get(name) ?? 0) + 1);
         continue;
       }
