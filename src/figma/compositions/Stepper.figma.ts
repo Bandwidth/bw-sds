@@ -5,16 +5,19 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-// Current=Done is the result step: every step is complete.
+// The position of the current step, counted from 0 as Alloy's ProgressTracker
+// does. Current=Done is the result step: every step is completed and no step
+// is current, which is activeIndex -1.
 const current = instance.getEnum("Current", {
-  "1": "currentStep={1}",
-  "2": "currentStep={2}",
-  "3": "currentStep={3}",
-  "4": "currentStep={4}",
-  "5": "currentStep={5}",
-  "6": "currentStep={6}",
-  Done: "allStepsDone",
+  "1": 0,
+  "2": 1,
+  "3": 2,
+  "4": 3,
+  "5": 4,
+  "6": 5,
+  Done: -1,
 });
+const activeIndex = current ?? -1;
 const compact = instance.getEnum("Compact", { True: true, False: false });
 // Steps 1 and 2 are always there; 3 to 6 follow their switches. Each label is
 // the Label of the nested Step indicator.
@@ -26,27 +29,30 @@ const shown = [
   instance.getBoolean("Has step 5"),
   instance.getBoolean("Has step 6"),
 ];
-const labels: string[] = [];
+const items: string[] = [];
 shown.forEach((isShown, index) => {
   if (!isShown) return;
   const name = "Step " + (index + 1);
   const step = instance.findInstance(name);
-  labels.push(
-    JSON.stringify(
-      step && step.type === "INSTANCE" ? step.getString("Label") : name,
-    ),
+  const label =
+    step && step.type === "INSTANCE" ? step.getString("Label") : name;
+  // Steps before the current one are completed, the others can be reached.
+  const state =
+    activeIndex === -1 || index < activeIndex ? "completed" : "unlocked";
+  items.push(
+    '{ state: "' + state + '", label: ' + JSON.stringify(label) + " }",
   );
 });
-const steps = labels.join(", ");
-// On the result step the current step is the last one.
-const position =
-  current === "allStepsDone"
-    ? "currentStep={" + labels.length + "} allStepsDone"
-    : current;
+const steps = items.join(",\n    ");
 
 export default {
   id: "Stepper",
   imports: ['import { Stepper } from "compositions";'],
-  example: figma.code`<Stepper steps={[${steps}]} ${position}${compact ? " compact" : ""} />`,
+  example: figma.code`<Stepper
+  steps={[
+    ${steps},
+  ]}
+  activeIndex={${String(activeIndex)}}${compact ? "\n  compact" : ""}
+/>`,
   metadata: { nestable: true },
 };
