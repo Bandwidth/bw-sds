@@ -98,6 +98,27 @@ If a component exists in only one place, it is unfinished. The rest of this file
 
 When a Figma component is renamed, moved, detached or deleted, update the placeholder, the template and the story in the same change. Mappings that point at a missing node fail at publish time.
 
+### Checks and tools
+
+Three scripts keep the pairing honest. None needs a Figma access token.
+
+- **Coverage** (`npm run coverage`, add `-- --gaps` for the detail). Checks every component in `src/figma/inventory.json` (a snapshot of the Atomic page) for five things: a React export, a story at its Figma level, a `.figma.ts` whose placeholder resolves to its node, property reads that match Figma, and a row in `src/alloy/alloy-map.json`. `npm run check:figma` fails on broken things only (a read of a property or value Figma does not have, a missing export or placeholder) and then runs `figma connect parse` on every file; it runs on pull requests.
+- **Refreshing the snapshot.** Run `scripts/figma/inventory.js` with the Figma MCP `use_figma` tool (read-only), save each returned chunk as text, then `node scripts/coverage/import-inventory.mjs <date> <chunk files>`.
+- **Exact values from Figma** (`scripts/figma/spec-dump.js`, also through `use_figma`, read-only). Prints layout, spacing and colour variables, text styles and nested instances for the nodes listed in `TARGETS`. Build from this, not from a screenshot: `get_design_context` returns the Code Connect snippet instead of measurements for any node that already has a mapping.
+- **Story render check** (`scripts/story-shots/shoot.cjs`). Opens every story of a built Storybook in headless Chromium, saves a PNG per story and fails if a story throws or renders nothing. Compare the PNG by eye with `get_screenshot` of the Figma node. Playwright is not a dependency of this repo; run it in the Playwright Docker image:
+  ```
+  docker run --rm --user "$(id -u):$(id -g)" -e NODE_PATH=/tools/node_modules \
+    -v "$PWD":"$PWD":ro -w "$PWD" -v <storybook build>:"$PWD"/dist:ro \
+    -v <volume with `npm i playwright@1.56.1`>:/tools -v <output dir>:/shots \
+    mcr.microsoft.com/playwright:v1.56.1-noble \
+    node scripts/story-shots/shoot.cjs --dir dist/storybook --out /shots --filter '^molecules-'
+  ```
+
+Two rules the coverage check enforces on every `.figma.ts`:
+
+- **List every variant value** in each `getEnum`, including the ones that emit nothing: write `Medium: undefined`, do not leave the key out. An unlisted value and a forgotten one look the same.
+- **Account for every Figma property.** A property with no code equivalent gets a comment line under the header, with the reason: `// Not mapped: "Show annotations": design-review aid, no prop in code`.
+
 ### Current coverage
 
 Mapped: the original SDS set plus Fieldset, List Box and Table, the atoms added for the Lighthouse work (Status badge, Country, Tag key:value, Linked indicator, Property field, Media chip, Account path, Skeleton, Progress bar, Step indicator, Identifier, Date Input Field), and the Calendar group (Calendar Button, Date Picker Field, Calendar Month Field, Calendar Year Field, Calendar Select Group, Calendar).

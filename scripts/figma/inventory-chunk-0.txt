@@ -1,0 +1,647 @@
+C|4185:3778|SET|Button|Atoms 5009:111 > Buttons 5010:280
+V|4185:3778|4185:3779,4185:3783,4185:3787,4185:3791,4185:3795,4185:3799,4185:3803,4185:3807,4185:3811,4185:3815,4185:3819,4185:3823,4185:3827,4185:3831,4185:3835,4185:3839,4185:3843,4185:3847
+P|4185:3778|Label|TEXT|Button|
+P|4185:3778|Icon End|INSTANCE_SWAP|68:16113|
+P|4185:3778|Has Icon End|BOOLEAN|false|
+P|4185:3778|Has Icon Start|BOOLEAN|false|
+P|4185:3778|Icon Start|INSTANCE_SWAP|68:16009|
+P|4185:3778|Variant|VARIANT|Primary|Primary^Neutral^Subtle
+P|4185:3778|State|VARIANT|Default|Default^Hover^Disabled
+P|4185:3778|Size|VARIANT|Medium|Medium^Small
+C|11:11508|SET|Icon Button|Atoms 5009:111 > Buttons 5010:280
+V|11:11508|11:11509,34:12247,11:11513,34:12250,11:11521,34:12256,11:11525,34:12259,11:11529,34:12262,11:11537,34:12268,11:11541,34:12271,11:11545,34:12274,11:11553,34:12280
+P|11:11508|Icon|INSTANCE_SWAP|4039:12684|
+P|11:11508|Variant|VARIANT|Primary|Primary^Neutral^Subtle
+P|11:11508|State|VARIANT|Default|Default^Hover^Disabled
+P|11:11508|Size|VARIANT|Medium|Medium^Small
+C|2072:9432|SET|Button Group|Atoms 5009:111 > Buttons 5010:280
+V|2072:9432|108:12663,2072:9433,2072:9446,2072:9459,280:19104
+P|2072:9432|Button Start|BOOLEAN|true|
+P|2072:9432|Button End|BOOLEAN|true|
+P|2072:9432|Align|VARIANT|Justify|Justify^Start^End^Center^Stack
+C|185:852|SET|Button Danger|Atoms 5009:111 > Buttons 5010:280
+V|185:852|185:865,185:873,185:949,185:957,185:977,185:985,185:1061,185:1069,196:10059,196:10071,196:10075,196:10087
+P|185:852|Label|TEXT|Button|
+P|185:852|Icon End|INSTANCE_SWAP|68:16113|
+P|185:852|Has Icon End|BOOLEAN|false|
+P|185:852|Has Icon Start|BOOLEAN|false|
+P|185:852|Icon Start|INSTANCE_SWAP|68:16009|
+P|185:852|Variant|VARIANT|Primary|Primary^Subtle
+P|185:852|State|VARIANT|Default|Default^Hover^Disabled
+P|185:852|Size|VARIANT|Medium|Medium^Small
+C|9762:1441|SET|Checkbox Field|Atoms 5009:111 > Inputs 5010:4822
+V|9762:1441|9762:1442,565:15610,565:15635,565:15661,9762:1448,587:16995
+P|9762:1441|Has Description|BOOLEAN|true|
+P|9762:1441|Description|TEXT|Description|
+P|9762:1441|Label|TEXT|Label|
+P|9762:1441|State|VARIANT|Default|Default^Disabled
+P|9762:1441|Value Type|VARIANT|Checked|Unchecked^Checked^Indeterminate
+C|4300:6892|SET|Date Picker Field|Atoms 5009:111 > Inputs 5010:4822
+V|4300:6892|4300:6893,4300:6911,4300:6929,4300:6948,4300:6967,4300:6973
+P|4300:6892|Has Label|BOOLEAN|true|
+P|4300:6892|Has Error|BOOLEAN|true|
+P|4300:6892|Label|TEXT|Label|
+P|4300:6892|Error|TEXT|Error|
+P|4300:6892|Description|TEXT|Description|
+P|4300:6892|Has Description|BOOLEAN|false|
+P|4300:6892|Value|TEXT|Value|
+P|4300:6892|State|VARIANT|Default|Default^Error^Disabled
+P|4300:6892|Value Type|VARIANT|Default|Default^Placeholder
+C|4302:7505|SET|Date Input Field|Atoms 5009:111 > Inputs 5010:4822
+V|4302:7505|4302:7506,4302:7512,4302:7518,4302:7525,4302:7532,4302:7538
+P|4302:7505|Has Label|BOOLEAN|true|
+P|4302:7505|Has Error|BOOLEAN|true|
+P|4302:7505|Label|TEXT|Label|
+P|4302:7505|Error|TEXT|Error|
+P|4302:7505|Description|TEXT|Description|
+P|4302:7505|Has Description|BOOLEAN|false|
+P|4302:7505|Day|TEXT|DD|
+P|4302:7505|Month|TEXT|MM|
+P|4302:7505|Year|TEXT|YYYY|
+P|4302:7505|State|VARIANT|Default|Default^Error^Disabled
+P|4302:7505|Value Type|VARIANT|Default|Default^Placeholder
+C|2136:2263|SET|Input Field|Atoms 5009:111 > Inputs 5010:4822
+V|2136:2263|2136:2264,587:17058,587:17070,587:17088,2136:2269,589:17386
+P|2136:2263|Has Label|BOOLEAN|true|
+P|2136:2263|Has Error|BOOLEAN|false|
+P|2136:2263|Label|TEXT|Label|
+P|2136:2263|Error|TEXT|Error|
+P|2136:2263|Has Description|BOOLEAN|false|
+P|2136:2263|Description|TEXT|Description|
+P|2136:2263|Value|TEXT|Value|
+P|2136:2263|State|VARIANT|Default|Disabled^Default^Error
+P|2136:2263|Value Type|VARIANT|Default|Default^Placeholder
+C|9762:1412|SET|Radio Field|Atoms 5009:111 > Inputs 5010:4822
+V|9762:1412|9762:1413,587:16950,587:16968,9762:1419
+P|9762:1412|Has Description|BOOLEAN|true|
+P|9762:1412|Description|TEXT|Description|
+P|9762:1412|Label|TEXT|Label|
+P|9762:1412|State|VARIANT|Default|Default^Disabled
+P|9762:1412|Value Type|VARIANT|Checked|Unchecked^Checked
+C|2136:2336|SET|Select Field|Atoms 5009:111 > Inputs 5010:4822
+V|2136:2336|2136:2347,622:21367,589:17424,622:21385,2136:2352,622:21404
+P|2136:2336|Has Label|BOOLEAN|true|
+P|2136:2336|Has Error|BOOLEAN|true|
+P|2136:2336|Label|TEXT|Label|
+P|2136:2336|Error|TEXT|Error|
+P|2136:2336|Open|BOOLEAN|false|
+P|2136:2336|Description|TEXT|Description|
+P|2136:2336|Has Description|BOOLEAN|false|
+P|2136:2336|Value|TEXT|Value|
+P|2136:2336|State|VARIANT|Default|Default^Error^Disabled
+P|2136:2336|Value Type|VARIANT|Default|Default^Placeholder
+C|2236:14989|SET|Search|Atoms 5009:111 > Inputs 5010:4822
+V|2236:14989|2236:14990,2236:14994,2236:14996,2236:15000
+P|2236:14989|Value|TEXT|Value|
+P|2236:14989|State|VARIANT|Default|Default^Disabled
+P|2236:14989|Value Type|VARIANT|Placeholder|Filled^Placeholder
+C|589:17676|SET|Slider Field|Atoms 5009:111 > Inputs 5010:4822
+V|589:17676|151:9617,589:17677
+P|589:17676|Label|TEXT|Label|
+P|589:17676|Description|TEXT|Description|
+P|589:17676|Has Label|BOOLEAN|true|
+P|589:17676|Has Description|BOOLEAN|true|
+P|589:17676|State|VARIANT|Default|Default^Disabled
+C|9762:1902|SET|Switch Field|Atoms 5009:111 > Inputs 5010:4822
+V|9762:1902|9762:1903,587:17032,9762:1912,587:17038
+P|9762:1902|Description|TEXT|Description|
+P|9762:1902|Has Label|BOOLEAN|true|
+P|9762:1902|Label|TEXT|Label|
+P|9762:1902|Has Description|BOOLEAN|true|
+P|9762:1902|State|VARIANT|Default|Disabled^Default
+P|9762:1902|Value Type|VARIANT|Checked|Unchecked^Checked
+C|9762:3088|SET|Textarea Field|Atoms 5009:111 > Inputs 5010:4822
+V|9762:3088|9762:3109,589:17838,589:17760,589:17890,9762:3114,622:21308
+P|9762:3088|Has Label|BOOLEAN|true|
+P|9762:3088|Has Error|BOOLEAN|false|
+P|9762:3088|Label|TEXT|Label|
+P|9762:3088|Error|TEXT|Hint|
+P|9762:3088|Description|TEXT|Description|
+P|9762:3088|Has Description|BOOLEAN|false|
+P|9762:3088|Value|TEXT|Value|
+P|9762:3088|State|VARIANT|Default|Default^Error^Disabled
+P|9762:3088|Value Type|VARIANT|Default|Default^Placeholder
+C|2087:8484|COMP|Text Small|Atoms 5009:111 > Text 5013:1489
+P|2087:8484|Text|TEXT|Text Small|
+C|2104:22325|COMP|Text Code|Atoms 5009:111 > Text 5013:1489
+P|2104:22325|Text|TEXT|Text Code|
+C|2087:8486|COMP|Text Strong|Atoms 5009:111 > Text 5013:1489
+P|2087:8486|Text|TEXT|Text Strong|
+C|2087:8483|COMP|Text Link|Atoms 5009:111 > Text 5013:1489
+P|2087:8483|Text|TEXT|Text Link|
+C|2087:8485|COMP|Text Emphasis|Atoms 5009:111 > Text 5013:1489
+P|2087:8485|Text|TEXT|Text Emphasis|
+C|2087:8487|COMP|Text|Atoms 5009:111 > Text 5013:1489
+P|2087:8487|Text|TEXT|Text|
+C|2103:22303|COMP|Text Subheading|Atoms 5009:111 > Text 5013:1489
+P|2103:22303|Text|TEXT|Text Subheading|
+C|2087:8488|COMP|Text Heading|Atoms 5009:111 > Text 5013:1489
+P|2087:8488|Text|TEXT|Text Heading|
+C|2103:22298|COMP|Text Subtitle|Atoms 5009:111 > Text 5013:1489
+P|2103:22298|Text|TEXT|Text Subtitle|
+C|2087:8490|COMP|Text Title Page|Atoms 5009:111 > Text 5013:1489
+P|2087:8490|Text|TEXT|Text Title Page|
+C|2087:8491|COMP|Text Title Hero|Atoms 5009:111 > Text 5013:1489
+P|2087:8491|Text|TEXT|Text Title Hero|
+C|2077:11663|COMP|Text List Item|Atoms 5009:111 > Text 5013:1489
+P|2077:11663|Text|TEXT|List item|
+C|2153:7973|COMP|Text Link List Item|Atoms 5009:111 > Text 5013:1489
+P|2153:7973|Text|TEXT|List item|
+C|9762:1103|SET|Avatar|Atoms 5009:111 > Avatars 5013:1490
+V|9762:1103|9762:1119,9762:1122,9762:1125,9762:1128,9762:1130,9762:1132,9762:1104,9762:1107,9762:1110,9762:1113,9762:1115,9762:1117
+P|9762:1103|Initials|TEXT|F|
+P|9762:1103|Type|VARIANT|Image|Initial^Image
+P|9762:1103|Size|VARIANT|Large|Large^Small^Medium
+P|9762:1103|Shape|VARIANT|Circle|Circle^Square
+C|56:8830|SET|Tag|Atoms 5009:111 > Tags 5013:1491
+V|56:8830|56:8833,56:8881,56:9873,56:9876,56:8835,56:8884,56:9879,56:9882,56:8837,56:8887,56:9885,56:9888,56:8839,56:8890,56:9891,56:9894,56:8831,56:8878,56:9867,56:9870
+P|56:8830|Removable|BOOLEAN|true|
+P|56:8830|Label|TEXT|Tag|
+P|56:8830|Scheme|VARIANT|Brand|Brand^Neutral^Positive^Danger^Warning
+P|56:8830|State|VARIANT|Default|Default^Hover
+P|56:8830|Variant|VARIANT|Primary|Primary^Secondary
+C|157:10316|SET|Tag Toggle|Atoms 5009:111 > Tags 5013:1491
+V|157:10316|157:10317,157:10319
+P|157:10316|Show Icon|BOOLEAN|true|
+P|157:10316|Icon|INSTANCE_SWAP|68:15641|
+P|157:10316|Label|TEXT|Label|
+P|157:10316|State|VARIANT|On|Off^On
+C|315:32700|SET|Tooltip|Atoms 5009:111 > Tooltip 5013:1492
+V|315:32700|280:23461,315:32701,315:32713,315:32710
+P|315:32700|Title|TEXT|Title|
+P|315:32700|Body|TEXT|Body text|
+P|315:32700|Has Body|BOOLEAN|true|
+P|315:32700|Slot|SLOT||
+P|315:32700|Placement|VARIANT|Top|Top^Left^Right^Bottom
+C|3729:12963|SET|Tab|Atoms 5009:111 > Tabs 5013:1493
+V|3729:12963|3729:12962,4366:26794,3729:12961,4366:26803
+P|3729:12963|Label|TEXT|Label|
+P|3729:12963|State|VARIANT|Default|Default^Hover
+P|3729:12963|Active|VARIANT|Off|Off^On
+C|515:5459|SET|Navigation Button|Atoms 5009:111 > Navigation 5013:1494
+V|515:5459|515:5457,515:8818,515:5544,515:8821,515:5460,515:8824,514:10844,515:8827,515:5553,515:8830,514:10847,515:8833
+P|515:5459|Label|TEXT|Label|
+P|515:5459|Icon|INSTANCE_SWAP|4039:11986|
+P|515:5459|Has Icon|BOOLEAN|true|
+P|515:5459|Has Label|BOOLEAN|true|
+P|515:5459|State|VARIANT|Default|Default^Hover^Active
+P|515:5459|Direction|VARIANT|Column|Column^Row
+P|515:5459|Type|VARIANT|Small|Small^Medium
+C|7768:19970|SET|Navigation Pill|Atoms 5009:111 > Navigation 5013:1494
+V|7768:19970|7768:19969,7768:19968,524:5992
+P|7768:19970|Label|TEXT|Link|
+P|7768:19970|State|VARIANT|Default|Default^Active^Hover
+C|9762:728|COMP|Menu Header|Atoms 5009:111 > Menu 5013:1495
+C|9762:760|COMP|Menu Heading|Atoms 5009:111 > Menu 5013:1495
+C|9762:731|COMP|Menu Separator|Atoms 5009:111 > Menu 5013:1495
+C|9762:739|COMP|Menu Shortcut|Atoms 5009:111 > Menu 5013:1495
+P|9762:739|Shortcut|TEXT|⇧A|
+C|9762:743|SET|Menu Item|Atoms 5009:111 > Menu 5013:1495
+V|9762:743|9762:744,9762:752,6:11063
+P|9762:743|Has Description|BOOLEAN|true|
+P|9762:743|Has Icon|BOOLEAN|true|
+P|9762:743|Icon|INSTANCE_SWAP|4039:12684|
+P|9762:743|Has Shortcut|BOOLEAN|true|
+P|9762:743|Label|TEXT|Menu Label|
+P|9762:743|Description|TEXT|Menu description.|
+P|9762:743|State|VARIANT|Default|Default^Hover^Disabled
+C|9762:868|COMP|Pagination Gap|Atoms 5009:111 > Pagination 5013:1496
+C|9762:870|SET|Pagination Next|Atoms 5009:111 > Pagination 5013:1496
+V|9762:870|9762:871,9762:874,9762:877
+P|9762:870|State|VARIANT|Default|Default^Hover^Disabled
+C|9762:880|SET|Pagination Previous|Atoms 5009:111 > Pagination 5013:1496
+V|9762:880|9762:881,9762:884,9762:887
+P|9762:880|State|VARIANT|Default|Default^Hover^Disabled
+C|9762:890|SET|Pagination Page|Atoms 5009:111 > Pagination 5013:1496
+V|9762:890|9762:891,9762:893,9762:895,9762:897
+P|9762:890|Number|TEXT|1|
+P|9762:890|State|VARIANT|Default|Default^Hover^Current^Current Hover
+C|4333:9359|SET|Calendar Button|Atoms 5009:111 > Calendar 5013:1497
+V|4333:9359|4333:9360,4333:9362,4333:9364,4333:11025,4333:9366,4333:9368,4333:9370
+P|4333:9359|Number|TEXT|1|
+P|4333:9359|State|VARIANT|Default|Default^Hover^Active^Disabled^Range^Range Disabled^Hidden
+C|5020:12170|COMP|Identifier|Atoms 5009:111
+C|5024:4912|SET|Status badge|Atoms 5009:111 > UX-718  Design system: Atoms 5064:11029 > Lighthouse atom ideas (Claude draft, Dec 11) 5024:4887
+V|5024:4912|5024:4890,5024:4894,5024:4898,5024:4902,5024:4906,5024:4910,5222:17135,5222:17138,5222:17141,5222:17144,5222:17147,5222:17150
+P|5024:4912|Label|TEXT|Label|
+P|5024:4912|Status|VARIANT|Active|Active^Ready to activate^Pending^Provisioning^Failed^Not available
+P|5024:4912|Custom label|VARIANT|False|False^True
+C|5024:4923|SET|Country|Atoms 5009:111 > UX-718  Design system: Atoms 5064:11029 > Lighthouse atom ideas (Claude draft, Dec 11) 5024:4887
+V|5024:4923|5024:4916,5024:4920
+P|5024:4923|Code|TEXT|US|
+P|5024:4923|Name|TEXT|United States|
+P|5024:4923|Show name|VARIANT|True|True^False
+C|5024:4943|SET|Tag key:value|Atoms 5009:111 > UX-718  Design system: Atoms 5064:11029 > Lighthouse atom ideas (Claude draft, Dec 11) 5024:4887
+V|5024:4943|5024:4927,5024:4931,5024:4937
+P|5024:4943|Key|TEXT|customer|
+P|5024:4943|Value|TEXT|acme|
+P|5024:4943|Removable|VARIANT|False|False^True
+P|5024:4943|State|VARIANT|Default|Default^Hover
+C|5024:4959|SET|Linked indicator|Atoms 5009:111 > UX-718  Design system: Atoms 5064:11029 > Lighthouse atom ideas (Claude draft, Dec 11) 5024:4887
+V|5024:4959|5024:4947,5024:4952,5024:4957
+P|5024:4959|Package|TEXT|US routing VCP|
+P|5024:4959|State|VARIANT|Linked|Linked^Overridden^None
+C|5025:4902|SET|Property field|Atoms 5009:111 > UX-718  Design system: Atoms 5064:11029 > Lighthouse atom ideas (Claude draft, Dec 11) 5024:4887
+V|5025:4902|5025:4896,5025:4899
+P|5025:4902|Label|TEXT|Routing|
+P|5025:4902|Value|TEXT|SIP URI: sip:acme@example.com|
+P|5025:4902|Direction|VARIANT|Vertical|Vertical^Horizontal
+C|5025:4920|SET|Media chip|Atoms 5009:111 > UX-718  Design system: Atoms 5064:11029 > Lighthouse atom ideas (Claude draft, Dec 11) 5024:4887
+V|5025:4920|5025:4906,5025:4913
+P|5025:4920|Type|VARIANT|Audio|Audio^Document
+C|5025:4937|SET|Account path|Atoms 5009:111 > UX-718  Design system: Atoms 5064:11029 > Lighthouse atom ideas (Claude draft, Dec 11) 5024:4887
+V|5025:4937|5025:4924,5025:4929
+P|5025:4937|GAN|TEXT|Acme Corp|
+P|5025:4937|SAN|TEXT|Acme East|
+P|5025:4937|Level 3|TEXT|Raleigh office|
+P|5025:4937|Levels|VARIANT|2|2^3
+C|5025:4944|SET|Skeleton|Atoms 5009:111 > UX-718  Design system: Atoms 5064:11029 > Lighthouse atom ideas (Claude draft, Dec 11) 5024:4887
+V|5025:4944|5025:4941,5025:4942,5025:4943
+P|5025:4944|Shape|VARIANT|Text line|Text line^Block^Circle
+C|5025:4960|SET|Progress bar|Atoms 5009:111 > UX-718  Design system: Atoms 5064:11029 > Lighthouse atom ideas (Claude draft, Dec 11) 5024:4887
+V|5025:4960|5025:4948,5025:4952,5025:4956
+P|5025:4960|State|VARIANT|In progress|In progress^Complete^Failed
+C|5025:4977|SET|Step indicator|Atoms 5009:111 > UX-718  Design system: Atoms 5064:11029 > Lighthouse atom ideas (Claude draft, Dec 11) 5024:4887
+V|5025:4977|5025:4964,5025:4969,5025:4973,5647:18726,5647:18731,5647:18735
+P|5025:4977|Label|TEXT|Brand details|
+P|5025:4977|Number|TEXT|2|
+P|5025:4977|Has label|BOOLEAN|true|
+P|5025:4977|State|VARIANT|Complete|Complete^Current^Upcoming
+P|5025:4977|Compact|VARIANT|False|False^True
+C|5132:15083|SET|Image|Atoms 5009:111
+V|5132:15083|5132:15074,5132:15075,5132:15076,5132:15077,5132:15078,5132:15079
+P|5132:15083|Aspect Ratio|VARIANT|1-1|1-1^4-3^16-9
+P|5132:15083|Variant|VARIANT|Rounded|Rounded^Default
+C|197:19742|COMP|Form Register|Molecules 5010:5461 >  5010:10579
+C|197:19740|COMP|Form Log In|Molecules 5010:5461 >  5010:10579
+C|197:19743|COMP|Form Newsletter|Molecules 5010:5461 >  5010:10579
+C|197:19741|COMP|Form Contact|Molecules 5010:5461 >  5010:10579
+C|197:23153|COMP|Form Shipping|Molecules 5010:5461 >  5010:10579
+C|6031:11534|COMP|Form (Slot)|Molecules 5010:5461 >  5010:10579
+P|6031:11534|Slot|SLOT||
+C|197:19744|COMP|Form Forgot Password|Molecules 5010:5461 >  5010:10579
+C|5010:10782|COMP|Form Address|Molecules 5010:5461 >  5010:10579
+C|5010:11162|SET|App suite|Molecules 5010:5461
+V|5010:11162|5010:11163,5010:11173
+P|5010:11162|Menu content|SLOT||
+P|5010:11162|Open|VARIANT|False|False^True
+C|7753:4634|SET|Accordion Item|Molecules 5010:5461 > Accordion 5015:1748
+V|7753:4634|7723:4487,7723:4485
+P|7753:4634|Title|TEXT|Title|
+P|7753:4634|Content|TEXT|Answer the frequently asked question in |
+P|7753:4634|State|VARIANT|Closed|Closed^Open
+C|7753:4779|COMP|Accordion|Molecules 5010:5461 > Accordion 5015:1748
+P|7753:4779|Items|SLOT||
+C|2010:15581|COMP|Avatar Block|Molecules 5010:5461 > Avatars 5015:1750
+P|2010:15581|Title|TEXT|Title|
+P|2010:15581|Description|TEXT|Description|
+C|56:15608|SET|Avatar Group|Molecules 5010:5461 > Avatars 5015:1750
+V|56:15608|56:15606,56:15607
+P|56:15608|Show Overflow|BOOLEAN|true|
+P|56:15608|Number|TEXT|+1|
+P|56:15608|Avatars|SLOT||
+P|56:15608|Avatars2|SLOT||
+P|56:15608|Spacing|VARIANT|Spaced|Overlap^Spaced
+C|4333:10858|COMP|Calendar Select Group|Molecules 5010:5461 > Calendar 5015:1751 > Primitives 4333:11481
+C|4333:10557|COMP|Calendar Month Field|Molecules 5010:5461 > Calendar 5015:1751 > Primitives 4333:11481
+P|4333:10557|Has Label|BOOLEAN|false|
+P|4333:10557|Label|TEXT|Label|
+P|4333:10557|Open|BOOLEAN|false|
+P|4333:10557|Value|TEXT|September|
+C|4333:12221|COMP|Calendar Year Field|Molecules 5010:5461 > Calendar 5015:1751 > Primitives 4333:11481
+P|4333:12221|Value|TEXT|2025|
+C|2142:11380|SET|Card|Molecules 5010:5461 > Cards 5015:1753
+V|2142:11380|2142:11381,2144:2945,2142:11388,2144:2952,2142:11395,2144:2966,2142:11402,2144:2973
+P|2142:11380|Asset|BOOLEAN|true|
+P|2142:11380|Button|BOOLEAN|true|
+P|2142:11380|Heading|TEXT|Title|
+P|2142:11380|Body|TEXT|Body text for whatever you’d like to say|
+P|2142:11380|Icon|INSTANCE_SWAP|4039:11823|
+P|2142:11380|Body2|SLOT||
+P|2142:11380|Asset Type|VARIANT|Icon|Icon^Image
+P|2142:11380|Variant|VARIANT|Stroke|Stroke^Default
+P|2142:11380|Direction|VARIANT|Horizontal|Horizontal^Vertical
+C|9762:696|SET|Dialog Body|Molecules 5010:5461 > Dialog 5015:1755
+V|9762:696|9762:697,228:12297
+P|9762:696|Dismissible|BOOLEAN|true|
+P|9762:696|Body|TEXT|Body text|
+P|9762:696|Heading|TEXT|Text Heading|
+P|9762:696|Slot|SLOT||
+P|9762:696|Slot 2|SLOT||
+P|9762:696|Type|VARIANT|Card|Card^Sheet
+C|624:23642|COMP|Radio Group|Molecules 5010:5461 > Inputs 5015:1757
+C|9762:1426|COMP|Checkbox Group|Molecules 5010:5461 > Inputs 5015:1757
+C|9762:720|COMP|Menu|Molecules 5010:5461 > Menu 5015:1758
+P|9762:720|Slot|SLOT||
+C|524:503|SET|Navigation Button List|Molecules 5010:5461 > Navigation 5015:1759
+V|524:503|524:504,524:511
+P|524:503|Link 2|BOOLEAN|true|
+P|524:503|Link 5|BOOLEAN|true|
+P|524:503|Link 4|BOOLEAN|true|
+P|524:503|Link 3|BOOLEAN|true|
+P|524:503|Link 1|BOOLEAN|true|
+P|524:503|Slot|SLOT||
+P|524:503|Direction|VARIANT|Row|Row^Column
+C|2194:14984|SET|Navigation Pill List|Molecules 5010:5461 > Navigation 5015:1759
+V|2194:14984|7753:4609,2194:14985
+P|2194:14984|Link 6|BOOLEAN|true|
+P|2194:14984|Link 2|BOOLEAN|true|
+P|2194:14984|Link 5|BOOLEAN|true|
+P|2194:14984|Link 4|BOOLEAN|true|
+P|2194:14984|Link 3|BOOLEAN|true|
+P|2194:14984|Link 1|BOOLEAN|true|
+P|2194:14984|Link 7|BOOLEAN|true|
+P|2194:14984|Slot|SLOT||
+P|2194:14984|Slot 2|SLOT||
+P|2194:14984|Direction|VARIANT|Row|Row^Column
+C|124:8256|SET|Notification|Molecules 5010:5461 > Notification 5015:1760
+V|124:8256|56:11759,124:8257
+P|124:8256|Dismissible|BOOLEAN|true|
+P|124:8256|Icon|INSTANCE_SWAP|4039:12985|
+P|124:8256|Has Icon|BOOLEAN|true|
+P|124:8256|Has Button|BOOLEAN|true|
+P|124:8256|Title|TEXT|Title|
+P|124:8256|Body|TEXT|Body text.|
+P|124:8256|Title2|SLOT||
+P|124:8256|Variant|VARIANT|Message|Message^Alert
+C|9762:899|COMP|Pagination|Molecules 5010:5461 > Pagination 5015:1761
+C|9762:903|COMP|Pagination List|Molecules 5010:5461 > Pagination 5015:1761
+P|9762:903|Slot|SLOT||
+C|3729:13362|COMP|Tabs|Molecules 5010:5461 > Tabs 5015:1762
+P|3729:13362|Slot|SLOT||
+C|157:10352|COMP|Tag Toggle Group|Molecules 5010:5461 > Tags 5015:1763
+P|157:10352|Slot|SLOT||
+C|2153:7834|SET|Text Content Heading|Molecules 5010:5461 > Text 5015:1764
+V|2153:7834|2144:3863,2153:7835
+P|2153:7834|Has Subheading|BOOLEAN|true|
+P|2153:7834|Heading|TEXT|Heading|
+P|2153:7834|Subheading|TEXT|Subheading|
+P|2153:7834|Align|VARIANT|Start|Start^Center
+C|2153:7838|SET|Text Content Title|Molecules 5010:5461 > Text 5015:1764
+V|2153:7838|2153:5851,2153:7839
+P|2153:7838|Subtitle|TEXT|Subtitle|
+P|2153:7838|Has Subtitle|BOOLEAN|true|
+P|2153:7838|Title|TEXT|Title|
+P|2153:7838|Align|VARIANT|Start|Start^Center
+C|322:9321|SET|Text Link List|Molecules 5010:5461 > Text 5015:1764
+V|322:9321|2153:7990,322:9322
+P|322:9321|Has Title|BOOLEAN|true|
+P|322:9321|Slot|SLOT||
+P|322:9321|Density|VARIANT|Default|Default^Tight
+C|480:6149|SET|Text List|Molecules 5010:5461 > Text 5015:1764
+V|480:6149|2010:10204,480:6150
+P|480:6149|Has Title|BOOLEAN|false|
+P|480:6149|Slot|SLOT||
+P|480:6149|Density|VARIANT|Default|Default^Tight
+C|1443:10386|SET|Text Price|Molecules 5010:5461 > Text 5015:1764
+V|1443:10386|2142:11622,1444:10496
+P|1443:10386|Price|TEXT|50|
+P|1443:10386|Label|TEXT|/ mo|
+P|1443:10386|Currency|TEXT|$|
+P|1443:10386|Has Label|BOOLEAN|true|
+P|1443:10386|Size|VARIANT|Large|Large^Small
+C|5048:8100|COMP|Page header|Molecules 5010:5461 > UX-731  Design template molecules 5064:11014
+P|5048:8100|Actions|SLOT||
+P|5048:8100|Has subtitle|BOOLEAN|true|
+C|5048:8123|COMP|Section header|Molecules 5010:5461 > UX-731  Design template molecules 5064:11014
+P|5048:8123|Has subtitle|BOOLEAN|false|
+P|5048:8123|Actions|SLOT||
+C|5048:8130|COMP|Field|Molecules 5010:5461 > UX-731  Design template molecules 5064:11014
+P|5048:8130|Value|SLOT||
+C|5048:8138|COMP|Bulk action bar|Molecules 5010:5461 > UX-731  Design template molecules 5064:11014
+P|5048:8138|Bulk actions|SLOT||
+C|5048:8158|COMP|Table footer|Molecules 5010:5461 > UX-731  Design template molecules 5064:11014
+C|5048:8184|COMP|Status region|Molecules 5010:5461 > UX-731  Design template molecules 5064:11014
+C|5048:8207|SET|Drop zone|Molecules 5010:5461 > UX-731  Design template molecules 5064:11014
+V|5048:8207|5048:8195,5048:8204
+P|5048:8207|Type|VARIANT|Upload|Upload^Widget
+C|5048:8295|SET|Stepper|Molecules 5010:5461 > UX-731  Design template molecules 5064:11014
+V|5048:8295|5048:8208,5048:8228,5048:8249,5267:17286,5267:17320,5048:8271,5594:18925,5594:18950,5594:18976,5594:19003,5594:19031,5594:19060,5624:19020,5624:19061
+P|5048:8295|Has step 3|BOOLEAN|true|
+P|5048:8295|Has step 4|BOOLEAN|true|
+P|5048:8295|Has step 5|BOOLEAN|false|
+P|5048:8295|Has step 6|BOOLEAN|false|
+P|5048:8295|Current|VARIANT|1|1^2^3^Done^4^5^6
+P|5048:8295|Compact|VARIANT|False|False^True
+C|5048:8296|COMP|Action bar|Molecules 5010:5461 > UX-731  Design template molecules 5064:11014
+P|5048:8296|Start|SLOT||
+P|5048:8296|End|SLOT||
+C|5048:8319|COMP|Empty state|Molecules 5010:5461 > UX-731  Design template molecules 5064:11014
+P|5048:8319|Actions|SLOT||
+C|5048:8332|COMP|Group item|Molecules 5010:5461 > UX-731  Design template molecules 5064:11014
+C|5049:8343|SET|List row|Molecules 5010:5461 > UX-731  Design template molecules 5064:11014
+V|5049:8343|5049:8231,5049:8246,5049:8260,5049:8279,5049:8294,5049:8311,5049:8326,5049:8336
+P|5049:8343|Type|VARIANT|Status action|Status action^Relationship^Selectable^Failed item^Media^Run^Notification^Setup step
+C|5049:8536|SET|Table row|Molecules 5010:5461 > UX-731  Design template molecules 5064:11014
+V|5049:8536|5049:8344,5049:8373,5049:8410,5271:17340,5049:8447,5049:8460,5049:8482,5049:8509
+P|5049:8536|Extra column|BOOLEAN|false|
+P|5049:8536|Has save and cancel|BOOLEAN|false|
+P|5049:8536|Type|VARIANT|Header|Header^Item^Item selected^Loading^Linked header^Linked^Overridden^Item editing
+C|5152:15224|SET|Column header|Molecules 5010:5461 > UX-731  Design template molecules 5064:11014
+V|5152:15224|5152:15206,5152:15211,5152:15216,5152:15221
+P|5152:15224|Sort|VARIANT|Unsorted|Unsorted^Ascending^Descending^None
+C|5098:10919|SET|Filter dropdown|Molecules 5010:5461 > UX-732  Design filter dropdown 5098:10911
+V|5098:10919|5098:10899,5098:10901,5098:10903
+P|5098:10919|Label|TEXT|Filter|
+P|5098:10919|State|VARIANT|Default|Default^Hover^Applied
+C|5132:15057|COMP|Fieldset|Molecules 5010:5461
+P|5132:15057|Legend|TEXT|Legend|
+C|5132:15084|COMP|List Box|Molecules 5010:5461
+C|5132:15115|COMP|Table|Molecules 5010:5461
+C|5010:10941|COMP|Top nav/Default|Organisms 5010:10674
+C|7753:4465|COMP|Product Info Card|Organisms 5010:10674 > Cards 5015:1754
+P|7753:4465|Show Description|BOOLEAN|true|
+P|7753:4465|Body|SLOT||
+C|7717:3946|COMP|Testimonial Card|Organisms 5010:10674 > Cards 5015:1754
+C|2236:15082|COMP|Stats Card|Organisms 5010:10674 > Cards 5015:1754
+P|2236:15082|Icon|INSTANCE_SWAP|4039:12411|
+C|2236:16106|COMP|Review Card|Organisms 5010:10674 > Cards 5015:1754
+C|1444:11846|SET|Pricing Card|Organisms 5010:10674 > Cards 5015:1754
+V|1444:11846|7722:3736,1444:13098,1444:11847,1444:13104
+P|1444:11846|Device|VARIANT|Desktop|Desktop^Mobile
+P|1444:11846|Variant|VARIANT|Stroke|Stroke^Brand
+C|6062:16211|COMP|Card (Slot)|Organisms 5010:10674 > Cards 5015:1754
+P|6062:16211|Slot|SLOT||
+C|192:31534|COMP|Dialog|Organisms 5010:10674 > Dialog 5015:1756
+C|348:13221|SET|Card Grid Icon|Organisms 5010:10674 > Sections 5015:1765 > Card Grid Sections 78:25153
+V|348:13221|2143:14417,348:13222
+P|348:13221|Cards|SLOT||
+P|348:13221|Platform|VARIANT|Desktop|Desktop^Mobile
+C|348:14431|SET|Card Grid Image|Organisms 5010:10674 > Sections 5015:1765 > Card Grid Sections 78:25153
+V|348:14431|2142:12529,348:14432
+P|348:14431|Slot|SLOT||
+P|348:14431|Platform|VARIANT|Desktop|Desktop^Mobile
+C|348:13407|SET|Card Grid Content List|Organisms 5010:10674 > Sections 5015:1765 > Card Grid Sections 78:25153
+V|348:13407|2142:12241,348:13408
+P|348:13407|Cards|SLOT||
+P|348:13407|Platform|VARIANT|Desktop|Desktop^Mobile
+C|348:14983|SET|Card Grid Pricing|Organisms 5010:10674 > Sections 5015:1765 > Card Grid Sections 78:25153
+V|348:14983|2142:10786,348:14984
+P|348:14983|Card Grid|SLOT||
+P|348:14983|Platform|VARIANT|Desktop|Desktop^Mobile
+C|348:13347|SET|Card Grid Testimonials|Organisms 5010:10674 > Sections 5015:1765 > Card Grid Sections 78:25153
+V|348:13347|2142:10523,348:13348
+P|348:13347|Card Grid|SLOT||
+P|348:13347|Platform|VARIANT|Desktop|Desktop^Mobile
+C|348:15213|SET|Card Grid Reviews|Organisms 5010:10674 > Sections 5015:1765 > Card Grid Sections 78:25153
+V|348:15213|2236:16177,348:15214
+P|348:15213|Platform|VARIANT|Desktop|Desktop^Mobile
+C|348:13173|SET|Page Accordion|Organisms 5010:10674 > Sections 5015:1765 > Page Sections 373:12938
+V|348:13173|2142:11009,348:13174
+P|348:13173|Platform|VARIANT|Desktop|Desktop^Mobile
+C|348:15147|SET|Page Product|Organisms 5010:10674 > Sections 5015:1765 > Page Sections 373:12938
+V|348:15147|2236:15978,348:15148
+P|348:15147|Column|SLOT||
+P|348:15147|Platform|VARIANT|Desktop|Desktop^Mobile
+C|348:13517|SET|Page Product Results|Organisms 5010:10674 > Sections 5015:1765 > Page Sections 373:12938
+V|348:13517|2261:25363,348:13518
+P|348:13517|Slot|SLOT||
+P|348:13517|Card Grid|SLOT||
+P|348:13517|Platform|VARIANT|Desktop|Desktop^Mobile
+C|348:15133|SET|Page Newsletter|Organisms 5010:10674 > Sections 5015:1765 > Page Sections 373:12938
+V|348:15133|2236:20492,348:15134
+P|348:15133|Platform|VARIANT|Desktop|Desktop^Mobile
+C|348:13474|SET|Panel Image Content|Organisms 5010:10674 > Sections 5015:1765 > Panel Sections 373:12778
+V|348:13474|2171:21360,348:13475
+P|348:13474|Text Content Flow|SLOT||
+P|348:13474|Platform|VARIANT|Desktop|Desktop^Mobile
+C|348:15101|SET|Panel Image Content Reverse|Organisms 5010:10674 > Sections 5015:1765 > Panel Sections 373:12778
+V|348:15101|2171:21397,348:15102
+P|348:15101|Text Content Flow|SLOT||
+P|348:15101|Platform|VARIANT|Desktop|Desktop^Mobile
+C|348:15098|SET|Panel Image|Organisms 5010:10674 > Sections 5015:1765 > Panel Sections 373:12778
+V|348:15098|2171:21434,348:15099
+P|348:15098|Platform|VARIANT|Desktop|Desktop^Mobile
+C|348:13470|SET|Panel Image Double|Organisms 5010:10674 > Sections 5015:1765 > Panel Sections 373:12778
+V|348:13470|2143:14658,348:13471
+P|348:13470|Platform|VARIANT|Desktop|Desktop^Mobile
+C|348:15896|SET|Hero Basic|Organisms 5010:10674 > Sections 5015:1765 > Hero Sections 78:25151
+V|348:15896|2142:10483,348:15897
+P|348:15896|Platform|VARIANT|Desktop|Desktop^Mobile
+C|348:15901|SET|Hero Actions|Organisms 5010:10674 > Sections 5015:1765 > Hero Sections 78:25151
+V|348:15901|2143:15053,348:15902
+P|348:15901|Platform|VARIANT|Desktop|Desktop^Mobile
+C|348:15919|SET|Hero Newsletter|Organisms 5010:10674 > Sections 5015:1765 > Hero Sections 78:25151
+V|348:15919|2142:11090,348:15920
+P|348:15919|Platform|VARIANT|Desktop|Desktop^Mobile
+C|348:15933|SET|Hero Form|Organisms 5010:10674 > Sections 5015:1765 > Hero Sections 78:25151
+V|348:15933|2143:13799,348:15934
+P|348:15933|Platform|VARIANT|Desktop|Desktop^Mobile
+C|348:15970|SET|Hero Image|Organisms 5010:10674 > Sections 5015:1765 > Hero Sections 78:25151
+V|348:15970|348:13141,348:15971
+P|348:15970|Platform|VARIANT|Desktop|Desktop^Mobile
+C|6062:12592|SET|Hero (Slot)|Organisms 5010:10674 > Sections 5015:1765 > Hero Sections 78:25151
+V|6062:12592|6062:12593,6062:12595
+P|6062:12592|Slot|SLOT||
+P|6062:12592|Platform|VARIANT|Desktop|Desktop^Mobile
+C|321:11357|SET|Footer|Organisms 5010:10674 > Sections 5015:1765 > Footer 348:13002
+V|321:11357|7717:4142,321:11146
+P|321:11357|Slot|SLOT||
+P|321:11357|Title|SLOT||
+P|321:11357|Platform|VARIANT|Desktop|Desktop^Mobile
+C|4331:7191|SET|AI Chatbot|Organisms 5010:10674 > Sections 5015:1765 > AI 4317:13641
+V|4331:7191|4309:7517,4331:7192
+P|4331:7191|Device|VARIANT|Desktop|Desktop^Mobile
+C|2287:22651|SET|Header|Organisms 5010:10674 > Sections 5015:1765 > Header 348:13003
+V|2287:22651|7717:3642,2299:23639,2287:22235
+P|2287:22651|Platform|VARIANT|Desktop|Desktop^Mobile
+P|2287:22651|State|VARIANT|Default|Open^Default
+C|18:9389|SET|Header Auth|Organisms 5010:10674 > Sections 5015:1765 > Header 348:13003 > Header Primitives 348:13004
+V|18:9389|18:9388,18:9387,87:18877
+P|18:9389|State|VARIANT|Logged Out|Logged In^Logged Out^Logged In - Hover
+C|4317:11295|COMP|AI Sidebar|Organisms 5010:10674 > Sections 5015:1765 > AI Chat 5015:1749
+P|4317:11295|Block|SLOT||
+C|4317:10912|COMP|AI Chat -> Chat Response|Organisms 5010:10674 > Sections 5015:1765 > AI Chat 5015:1749
+C|4317:355|COMP|AI Chat -> Code Block|Organisms 5010:10674 > Sections 5015:1765 > AI Chat 5015:1749
+P|4317:355|Code|SLOT||
+C|4317:10976|COMP|AI -> Conversation|Organisms 5010:10674 > Sections 5015:1765 > AI Chat 5015:1749
+P|4317:10976|Content|SLOT||
+C|4317:10907|COMP|AI Chat -> User message|Organisms 5010:10674 > Sections 5015:1765 > AI Chat 5015:1749
+C|4309:7636|SET|AI Chat Box|Organisms 5010:10674 > Sections 5015:1765 > AI Chat 5015:1749
+V|4309:7636|4309:3610,4309:7637
+P|4309:7636|State|VARIANT|Default|Default^Active
+C|5026:12859|SET|Left nav|Organisms 5010:10674
+V|5026:12859|5026:12860,5026:12865,5026:12870
+P|5026:12859|App|VARIANT|Provisioning|Provisioning^Admin^BW Admin
+C|5050:8422|SET|Section card|Organisms 5010:10674 > UX-728  Design section card 5064:10945
+V|5050:8422|5050:8367,5050:8381
+P|5050:8422|Has header|BOOLEAN|true|
+P|5050:8422|Content|SLOT||
+P|5050:8422|Style|VARIANT|Card|Card^List
+C|5050:8946|SET|Overlay panel|Organisms 5010:10674 > UX-730  Design overlay panel 5064:10973
+V|5050:8946|5050:8821,5050:8857,5050:8893
+P|5050:8946|Content|SLOT||
+P|5050:8946|Footer|SLOT||
+P|5050:8946|Type|VARIANT|Side panel|Side panel^Modal^Flyout
+C|5160:16485|SET|Filter bar|Organisms 5010:10674 > UX-733  Design filter bar 5099:10995
+V|5160:16485|5160:16419,5099:10962
+P|5160:16485|Filters|SLOT||
+P|5160:16485|Applied filters|SLOT||
+P|5160:16485|Applied filters visible|BOOLEAN|false|
+P|5160:16485|Mode|VARIANT|Builder|Builder^Quick filters
+C|5162:16492|COMP|Filter panel (Claude draft, 2026-12-16)|Organisms 5010:10674 > UX-733  Design filter bar 5099:10995
+C|5050:8782|COMP|Object header|Organisms 5010:10674 > UX-729  Design object header 5064:10952
+P|5050:8782|Identity|SLOT||
+P|5050:8782|Actions|SLOT||
+C|5050:8781|SET|Data table|Organisms 5010:10674 > UX-714  Design data table (default, loading, linked) 5064:10959
+V|5050:8781|5050:8423,5050:8606,5050:8697
+P|5050:8781|Rows|SLOT||
+P|5050:8781|State|VARIANT|Default|Default^Loading^Linked
+C|5045:7954|SET|Dashboard widget|Organisms 5010:10674 > UX-716  Design dashboard widget 5064:10966
+V|5045:7954|5045:7861,5045:7876,5045:7896,5045:7911,5045:7931,5045:7938
+P|5045:7954|Content|SLOT||
+P|5045:7954|Selected|BOOLEAN|false|
+P|5045:7954|Type|VARIANT|Chart|Chart^List^Metric
+P|5045:7954|Mode|VARIANT|View|View^Customize
+C|4333:9262|COMP|Calendar|Organisms 5010:10674 > Calendar 5015:1752
+C|5595:19754|COMP|Task action bar|Organisms 5010:10674
+P|5595:19754|Has stepper|BOOLEAN|true|
+P|5595:19754|Has cancel|BOOLEAN|true|
+P|5595:19754|Has back|BOOLEAN|true|
+P|5595:19754|Has save draft|BOOLEAN|false|
+P|5595:19754|Has secondary action|BOOLEAN|false|
+C|5041:6552|SET|Template - Object Collection|Templates 5010:10675 > UX-709  Design collection page template 5064:10822
+V|5041:6552|5026:16275,5041:6056,5041:6174,5228:17227,5263:24134
+P|5041:6552|Widget slot|SLOT||
+P|5041:6552|Has filter panel|BOOLEAN|true|
+P|5041:6552|Has widgets|BOOLEAN|true|
+P|5041:6552|Has view switcher|BOOLEAN|true|
+P|5041:6552|Content|SLOT||
+P|5041:6552|Has filters|BOOLEAN|true|
+P|5041:6552|Has selection|BOOLEAN|true|
+P|5041:6552|Has tabs|BOOLEAN|false|
+P|5041:6552|State|VARIANT|Default|Default^Empty^Loading^No results^Error
+C|5026:16779|SET|Template - Object Details|Templates 5010:10675 > UX-708  Design details page template 5064:10829
+V|5026:16779|5026:16780,5041:6584,5041:6878,5266:19525
+P|5026:16779|Has status region|BOOLEAN|true|
+P|5026:16779|Has focused views|BOOLEAN|true|
+P|5026:16779|Has right rail|BOOLEAN|true|
+P|5026:16779|Has widgets|BOOLEAN|true|
+P|5026:16779|Show annotations|BOOLEAN|true|
+P|5026:16779|Content|SLOT||
+P|5026:16779|Has more views|BOOLEAN|true|
+P|5026:16779|Has country view|BOOLEAN|true|
+P|5026:16779|Has action bar|BOOLEAN|false|
+P|5026:16779|Has notification|BOOLEAN|false|
+P|5026:16779|State|VARIANT|Default|Default^Provisioning^Loading^Error
+C|5036:5906|SET|Template - Dashboard|Templates 5010:10675 > UX-710  Design dashboard page template 5064:10844
+V|5036:5906|5036:5311,5036:5509
+P|5036:5906|Content|SLOT||
+P|5036:5906|State|VARIANT|View|View^Customize
+C|5039:6364|SET|Template - Task flow|Templates 5010:10675 > UX-724  Design task flow template 5064:10851
+V|5039:6364|5039:5574,5039:5804,5039:6002,5039:6191
+P|5039:6364|Content|SLOT||
+P|5039:6364|Has summary|BOOLEAN|false|
+P|5039:6364|Has step heading|BOOLEAN|false|
+P|5039:6364|Has left nav|BOOLEAN|true|
+P|5039:6364|Step|VARIANT|Select|Select^Form^Review^Result
+C|5042:7770|SET|Template - Overlays|Templates 5010:10675 > UX-725  Design overlays template (side panel, modal, flyout) 5064:10858
+V|5042:7770|5042:6610,5042:7008,5042:7382
+P|5042:7770|Type|VARIANT|Side panel|Side panel^Modal^Flyout
+C|5043:7521|COMP|Template - Library|Templates 5010:10675 > UX-726  Design library template (media library) 5064:10865
+P|5043:7521|Content|SLOT||
+P|5043:7521|Has drop zone|BOOLEAN|true|
+C|5043:7789|COMP|Template - Catalog|Templates 5010:10675 > UX-727  Design catalog template (reports) 5064:10872
+P|5043:7789|Content|SLOT||
+P|5043:7789|Has tabs|BOOLEAN|true|
+C|5010:12160|COMP|Phone number details|Pages 5010:10680
