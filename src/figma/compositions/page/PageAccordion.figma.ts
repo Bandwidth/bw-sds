@@ -1,30 +1,18 @@
 // url=<FIGMA_SECTIONS_PAGE_ACCORDION>
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/compositions/Sections/Pages.tsx
+// component=PageAccordion
+// Not mapped: "Platform": desktop or mobile frame of the same section; PageAccordion follows the viewport
 
 import figma from "figma"
 
-const title = figma.properties.children(["Text Content Heading"])
+const heading = figma.properties.children(["Text Content Heading"])
 const children = figma.properties.children(["Accordion"])
-const padding = figma.selectedInstance.getEnum("Platform", {
-  Desktop: "1600",
-  Mobile: "600",
-})
-const gap = figma.selectedInstance.getEnum("Platform", {
-  Desktop: "1200",
-  Mobile: "600",
-})
 
 export default {
-  id: "Section",
-  imports: ['import { Flex, FlexItem, Section } from "layout";'],
-  example: figma.code`<Section padding="${padding}">
-      <Flex container alignSecondary="center" direction="column" gap="${gap}">
-        ${title}
-        <FlexItem>
-          <Flex container type="third" alignPrimary="center">
-            <FlexItem size="major">${children}</FlexItem>
-          </Flex>
-        </FlexItem>
-      </Flex>
-    </Section>`,
+  id: "PageAccordion",
+  imports: ['import { PageAccordion } from "compositions";'],
+  example: figma.code`<PageAccordion heading={${heading}}>
+      ${children}
+    </PageAccordion>`,
   metadata: { nestable: true },
 }
