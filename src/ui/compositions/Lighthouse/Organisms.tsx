@@ -40,6 +40,9 @@ type DivProps = ComponentPropsWithoutRef<"div">;
  * Figma: "Section card" (5050:8422). The building block of details, library,
  * catalog and task flow pages: a SectionHeader and a content slot.
  * Figma "Style" is `variant` here; "Has header" is on when `title` is passed.
+ *
+ * Alloy: Card with a CardHeader. `title`, `subHeading` and `headerActions`
+ * are CardHeader's props.
  */
 export type SectionCardProps = Omit<DivProps, "title"> & {
   /**
@@ -49,15 +52,16 @@ export type SectionCardProps = Omit<DivProps, "title"> & {
   variant?: "card" | "list";
   /** Section title. Leave it out for a bare bordered card or list. */
   title?: ReactNode;
-  subtitle?: ReactNode;
+  /** Supporting text under the title. */
+  subHeading?: ReactNode;
   /** Buttons at the end of the header, e.g. Edit or Add item. */
-  actions?: ReactNode;
+  headerActions?: ReactNode;
 };
 export function SectionCard({
   variant = "card",
   title,
-  subtitle,
-  actions,
+  subHeading,
+  headerActions,
   className,
   children,
   ...props
@@ -68,7 +72,11 @@ export function SectionCard({
       className={clsx(className, "section-card", `section-card-${variant}`)}
     >
       {title && (
-        <SectionHeader title={title} subtitle={subtitle} actions={actions} />
+        <SectionHeader
+          title={title}
+          subtitle={subHeading}
+          actions={headerActions}
+        />
       )}
       <div
         className="section-card-content"
@@ -205,40 +213,56 @@ export function FilterBar({
  * header stays and the rows are replaced by skeleton rows. Linked is
  * `isLinked`: an embedded collection on a construct, e.g. the numbers linked
  * to a package, where each row shows a LinkedIndicator (linked or overridden).
+ *
+ * Alloy: Table. `cardFlush` is its prop, and `skeleton` is the prop of its
+ * TableBody.
  */
-export type DataTableProps = TableProps & {
+export type DataTableProps = Omit<TableProps, "bleed"> & {
+  /** Figma State=Loading. `skeleton.loading` does the same. */
   isLoading?: boolean;
   /**
    * Marks the table as an embedded collection whose rows are linked to, or
    * overridden from, a parent object. The rows carry the LinkedIndicator.
    */
   isLinked?: boolean;
-  /** Number of skeleton rows shown while loading. */
-  loadingRows?: number;
   /**
-   * Number of skeleton cells per loading row, not counting the selection
-   * column. Defaults to the number of columns in the TableHead.
+   * The skeleton shown while loading. `rows` is the number of skeleton rows
+   * (default 5). `cols` is the number of skeleton cells per row, not counting
+   * the selection column (default: the columns of the TableHead).
    */
-  loadingColumns?: number;
+  skeleton?: { cols?: number; rows?: number; loading?: boolean };
+  /**
+   * Removes the table's own border and radius so it reaches the edges of the
+   * card around it. "inline" (and `true`) keeps the top and bottom border;
+   * "full" removes those too.
+   */
+  cardFlush?: boolean | "inline" | "full";
 };
 export function DataTable({
-  isLoading,
+  isLoading: isLoadingProp,
   isLinked,
-  loadingRows = 5,
-  loadingColumns,
+  skeleton,
+  cardFlush,
   className,
   children,
   ...props
 }: DataTableProps) {
+  const isLoading = isLoadingProp || skeleton?.loading;
   const head = isLoading ? findTableHead(children) : undefined;
   const columns =
-    loadingColumns !== undefined
-      ? Array.from({ length: loadingColumns }, () => true)
+    skeleton?.cols !== undefined
+      ? Array.from({ length: skeleton.cols }, () => true)
       : ((head && labelledColumns(head)) ?? [true, true, true]);
-  const rows = Array.from({ length: loadingRows }, (_, i) => i);
+  const rows = Array.from({ length: skeleton?.rows ?? 5 }, (_, i) => i);
   return (
     <div
-      className={clsx(className, "data-table", isLinked && "data-table-linked")}
+      className={clsx(
+        className,
+        "data-table",
+        isLinked && "data-table-linked",
+        cardFlush && "data-table-card-flush",
+        cardFlush === "full" && "data-table-card-flush-full",
+      )}
       aria-busy={isLoading || undefined}
     >
       {!isLoading && <Table {...props}>{children}</Table>}
@@ -336,9 +360,7 @@ export function DataTableColumn({
     >
       {({ allowsSorting, sortDirection }) => (
         <ColumnHeader
-          sort={
-            !allowsSorting ? "none" : (sortDirection ?? "unsorted")
-          }
+          sort={!allowsSorting ? "none" : (sortDirection ?? "unsorted")}
         >
           {children}
         </ColumnHeader>

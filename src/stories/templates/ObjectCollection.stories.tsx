@@ -1,4 +1,3 @@
-import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import {
   BulkActionBar,
@@ -27,6 +26,7 @@ import {
   TableRow,
   Tag,
 } from "primitives";
+import { useState } from "react";
 import type { SortDescriptor } from "react-stately";
 
 /**
@@ -134,7 +134,7 @@ function ObjectCollectionExample({ state, extraColumn }: StoryArgs) {
           aria-label="Items"
           selectionMode="multiple"
           isLoading={state === "loading"}
-          loadingColumns={extraColumn ? 4 : 3}
+          skeleton={{ cols: extraColumn ? 4 : 3 }}
           sortDescriptor={sort}
           onSortChange={setSort}
         >

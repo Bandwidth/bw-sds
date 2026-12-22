@@ -13,9 +13,9 @@ const rp = figma.helpers.react.renderProp;
 // filters and Apply, so everything is read from the nested layers.
 const nested = { traverseInstances: true };
 const titleLayer = instance.findInstance("Title", nested);
-let title;
+let heading;
 if (titleLayer.type === "INSTANCE") {
-  title = titleLayer.getString("Text");
+  heading = titleLayer.getString("Text");
 }
 const ruleLabelLayer = instance.findInstance("Text Small", nested);
 let ruleLabel;
@@ -82,7 +82,7 @@ export default {
   id: "FilterPanel",
   imports: ['import { FilterPanel, FilterRule } from "compositions";'],
   example: figma.code`<FilterPanel
-      ${rp("title", title)}
+      ${rp("heading", heading)}
       ${addFilterLabel ? figma.code`addFilterLabel="${addFilterLabel}" onAddFilter={() => {}}` : ""}
       ${addGroupLabel ? figma.code`addGroupLabel="${addGroupLabel}" onAddGroup={() => {}}` : ""}
       ${switchToQuickLabel ? figma.code`switchToQuickLabel="${switchToQuickLabel}" onSwitchToQuick={() => {}}` : ""}

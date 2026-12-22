@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { IconMoreHorizontal } from "icons";
 import { DataTable, DataTableColumn } from "compositions";
+import { IconMoreHorizontal } from "icons";
 import { Flex } from "layout";
 import {
   IconButton,
@@ -39,17 +39,19 @@ export default meta;
 
 type StoryArgs = {
   state: "default" | "loading" | "linked";
-  loadingRows: number;
+  skeletonRows: number;
 };
 
 const items = ["item-1", "item-2", "item-3", "item-4", "item-5"];
 
-function DataTableExample({ state, loadingRows }: StoryArgs) {
+function DataTableExample({ state, skeletonRows }: StoryArgs) {
   const [sort, setSort] = useState<SortDescriptor>({
     column: "name",
     direction: "descending",
   });
-  const [selected, setSelected] = useState<Selection>(new Set(["item-1", "item-2"]));
+  const [selected, setSelected] = useState<Selection>(
+    new Set(["item-1", "item-2"]),
+  );
   return (
     <DataTable
       aria-label="Items"
@@ -59,7 +61,7 @@ function DataTableExample({ state, loadingRows }: StoryArgs) {
       sortDescriptor={sort}
       onSortChange={setSort}
       isLoading={state === "loading"}
-      loadingRows={loadingRows}
+      skeleton={{ rows: skeletonRows }}
     >
       <TableHead>
         <DataTableColumn id="name" allowsSorting isRowHeader>
@@ -119,7 +121,7 @@ function LinkedTableExample({ isLoading }: { isLoading?: boolean }) {
       aria-label="Linked items"
       isLinked
       isLoading={isLoading}
-      loadingRows={3}
+      skeleton={{ rows: 3 }}
       selectionMode="multiple"
       sortDescriptor={sort}
       onSortChange={setSort}
@@ -156,10 +158,10 @@ function LinkedTableExample({ isLoading }: { isLoading?: boolean }) {
 
 export const StoryDataTable: StoryObj<StoryArgs> = {
   name: "Data Table",
-  args: { state: "default", loadingRows: 5 },
+  args: { state: "default", skeletonRows: 5 },
   argTypes: {
     state: { control: "select", options: ["default", "loading", "linked"] },
-    loadingRows: { control: { type: "number", min: 1, max: 10 } },
+    skeletonRows: { control: { type: "number", min: 1, max: 10 } },
   },
   render: (args) =>
     args.state === "linked" ? (
@@ -173,8 +175,8 @@ export const StoryDataTableAll: StoryObj<typeof DataTable> = {
   name: "Data Table (all states)",
   render: () => (
     <Flex direction="column" gap="1200">
-      <DataTableExample state="default" loadingRows={5} />
-      <DataTableExample state="loading" loadingRows={5} />
+      <DataTableExample state="default" skeletonRows={5} />
+      <DataTableExample state="loading" skeletonRows={5} />
       <LinkedTableExample />
     </Flex>
   ),

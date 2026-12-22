@@ -32,7 +32,11 @@ import "./overlayPanel.css";
  */
 export type OverlayPanelProps = Omit<RACDialogProps, "children"> & {
   type?: "side-panel" | "modal" | "flyout";
-  title: ReactNode;
+  /**
+   * Title of the panel. The name is Alloy's: `heading` on Drawer (Modal
+   * calls it `modalHeading`).
+   */
+  heading: ReactNode;
   /** The Content slot. */
   children?: ReactNode;
   /** The Footer slot: the panel's buttons, primary action last. */
@@ -49,7 +53,7 @@ export type OverlayPanelProps = Omit<RACDialogProps, "children"> & {
 };
 export function OverlayPanel({
   type = "side-panel",
-  title,
+  heading,
   footer,
   onClose,
   closeLabel = "Close",
@@ -73,7 +77,7 @@ export function OverlayPanel({
       {({ close }) => (
         <>
           <SectionHeader
-            title={<span id={titleId}>{title}</span>}
+            title={<span id={titleId}>{heading}</span>}
             actions={
               <IconButton
                 aria-label={closeLabel}

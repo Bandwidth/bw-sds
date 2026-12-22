@@ -122,7 +122,7 @@ export const StoryTableRow: Story = {
 export const StoryTableRowLoading: Story = {
   name: "Table Row (loading)",
   render: () => (
-    <DataTable aria-label="Items" isLoading loadingRows={1}>
+    <DataTable aria-label="Items" isLoading skeleton={{ rows: 1 }}>
       <TableHead>
         <DataTableColumn isRowHeader>Column header</DataTableColumn>
         <DataTableColumn>Column header</DataTableColumn>
