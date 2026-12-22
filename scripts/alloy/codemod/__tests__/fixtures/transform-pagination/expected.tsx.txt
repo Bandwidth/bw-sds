@@ -1,0 +1,53 @@
+import { TableFooter } from "compositions";
+import { TablePagination } from "@bw/alloy-react";
+import {
+  Pagination,
+  PaginationList,
+  PaginationPage,
+} from "primitives";
+
+export function Pages() {
+  return (
+    <TablePagination currentPage={3} />
+  );
+}
+
+export function NotCovered({ pages }: { pages: number[] }) {
+  return (
+    <Pagination>
+      <PaginationList>
+        {pages.map((page) => (
+          <PaginationPage key={page} href={`?page=${page}`}>
+            {page}
+          </PaginationPage>
+        ))}
+      </PaginationList>
+    </Pagination>
+  );
+}
+
+export function Footer() {
+  return (
+    <TablePagination currentPage={1} />
+  );
+}
+
+export function FooterNotCovered({ pages }: { pages: number[] }) {
+  return (
+    <TableFooter range="1 to 25 of 1,640">
+      <Pagination>
+        <PaginationList>
+          {pages.map((page) => (
+            <PaginationPage key={page} href={`?page=${page}`}>
+              {page}
+            </PaginationPage>
+          ))}
+        </PaginationList>
+      </Pagination>
+    </TableFooter>
+  );
+}
+
+export function FooterAlone() {
+  return <TablePagination range="1 to 4 of 4" />;
+}

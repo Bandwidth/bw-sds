@@ -1,0 +1,23 @@
+import { SelectField, SelectItem } from "primitives";
+
+export function Day() {
+  return (
+    <SelectField label="Day" placeholder="Select a day" isRequired>
+      <SelectItem id="mon">Monday</SelectItem>
+      <SelectItem id="tue">Tuesday</SelectItem>
+    </SelectField>
+  );
+}
+
+export function NotCovered({ days }: { days: { id: string; name: string }[] }) {
+  return (
+    <>
+      <SelectField label="Day" items={days}>
+        {(day) => <SelectItem>{day.name}</SelectItem>}
+      </SelectField>
+      <SelectField label="Day">
+        <SelectItem textValue="monday">Monday</SelectItem>
+      </SelectField>
+    </>
+  );
+}

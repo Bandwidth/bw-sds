@@ -1,0 +1,17 @@
+import { Badge, Button, RadioGroup, TableSortCell, Tag } from "@bw/alloy-react";
+
+export function Row({ size }: { size: "small" | "medium" }) {
+  return (
+    <>
+      <Button size="sm">Save</Button>
+      <Button size={size}>Save</Button>
+      <Badge type="success" />
+      <Badge type="error">Failed</Badge>
+      <Tag color="success">New</Tag>
+      <RadioGroup label="Plan" inlineOptions />
+      <RadioGroup label="Plan" inlineOptions={false} />
+      <TableSortCell sortDirection="asc">Name</TableSortCell>
+      <TableSortCell sort="none">Name</TableSortCell>
+    </>
+  );
+}

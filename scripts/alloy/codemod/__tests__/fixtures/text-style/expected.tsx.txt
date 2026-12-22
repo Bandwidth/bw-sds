@@ -1,0 +1,13 @@
+import { Typography } from "@bw/alloy-react";
+import { TextEmphasis, TextSmall } from "primitives";
+
+export function Intro() {
+  return (
+    <section>
+      <Typography variant="h2">Numbers</Typography>
+      <Typography variant="body">Numbers you own on this account.</Typography>
+      <TextSmall>Updated a minute ago</TextSmall>
+      <TextEmphasis>Draft</TextEmphasis>
+    </section>
+  );
+}

@@ -1,0 +1,4 @@
+15  SelectField  items  several props to one
+15  SelectField  children  several props to one
+16  SelectItem  -  not mechanical
+18  SelectField  children  not mechanical

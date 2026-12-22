@@ -1,0 +1,29 @@
+import { Tab, TabList, TabPanel, Tabs } from "primitives";
+
+export function Views({ view }: { view: string }) {
+  return (
+    <Tabs selectedKey={view}>
+      <TabList aria-label="Views">
+        <Tab id="overview">Overview</Tab>
+        <Tab id="history" isDisabled>
+          History
+        </Tab>
+      </TabList>
+      <TabPanel id="overview">Overview content</TabPanel>
+      <TabPanel id="history">History content</TabPanel>
+    </Tabs>
+  );
+}
+
+export function NotCovered() {
+  return (
+    <Tabs>
+      <p>Pick a view</p>
+      <TabList>
+        <Tab id="a">
+          <strong>A</strong>
+        </Tab>
+      </TabList>
+    </Tabs>
+  );
+}

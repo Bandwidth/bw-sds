@@ -20,6 +20,8 @@
     "coverage": "node scripts/coverage/check.mjs",
     "alloy:map": "node scripts/alloy/import-map.mjs",
     "alloy:doc": "node scripts/alloy/mapping-doc.mjs && prettier --write ALLOY-MAPPING.md",
+    "alloy:codemod": "node scripts/alloy/codemod/cli.mjs",
+    "alloy:test": "node --test \"scripts/alloy/**/*.test.mjs\"",
     "check:figma": "node scripts/coverage/check.mjs --errors-only && figma connect parse --skip-update-check --exit-on-unreadable-files > /dev/null"
   },
   "prettier": {

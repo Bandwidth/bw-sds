@@ -1,0 +1,12 @@
+import { Text, TextEmphasis, TextHeading, TextSmall } from "primitives";
+
+export function Intro() {
+  return (
+    <section>
+      <TextHeading>Numbers</TextHeading>
+      <Text>Numbers you own on this account.</Text>
+      <TextSmall>Updated a minute ago</TextSmall>
+      <TextEmphasis>Draft</TextEmphasis>
+    </section>
+  );
+}

@@ -1,0 +1,12 @@
+import { IconArrowLeft, IconEdit, IconGithub, IconStar } from "icons";
+
+export function Icons() {
+  return (
+    <>
+      <IconEdit />
+      <IconArrowLeft size="20" />
+      <IconStar size="24" className="favourite" />
+      <IconGithub />
+    </>
+  );
+}

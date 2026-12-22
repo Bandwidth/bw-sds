@@ -79,11 +79,12 @@ export const rowPlan = (
   if (kind === "marketing") return { kind: "stay", reason: "marketing" };
   if (kind === "no-counterpart")
     return { kind: "stay", reason: "no counterpart" };
-  if (kind === "transform") {
-    return transforms[name]
-      ? { kind: "transform", transform: transforms[name] }
-      : { kind: "hand", reason: "no transform" };
+  // A registered transform that rewrites the element takes the row, whatever
+  // its switch value: the transform answers for the structure.
+  if (transforms[name]?.element) {
+    return { kind: "transform", transform: transforms[name] };
   }
+  if (kind === "transform") return { kind: "hand", reason: "no transform" };
   if (!row.alloy) return { kind: "stay", reason: "no counterpart" };
   if (!row.alloy.public) return { kind: "hand", reason: "not exported" };
   if (kind === "takes-alloy-shape" || row.match === "composed") {
@@ -149,13 +150,13 @@ export const linePlan = (row, line, { applyGuesses = false } = {}) => {
   if (to === null) return { kind: "hand", reason: "different shape" };
   if (line.status === "same") return { kind: "keep" };
   // renamed, or values differ
+  if (!line.auto && sharedTargets(row).has(`${row.alloy.export}.${to}`)) {
+    return { kind: "hand", reason: "several props to one", to };
+  }
   if (line.bwsds === "children")
     return { kind: "hand", reason: "children to prop", to };
   if (to === "children") return { kind: "hand", reason: "prop to children" };
   if (line.auto) return { kind: "rename", to, values: null };
-  if (sharedTargets(row).has(`${row.alloy.export}.${to}`)) {
-    return { kind: "hand", reason: "several props to one" };
-  }
   // A hand-written rename that carries a note changes more than the name
   // (another type, another counting base, a second prop to set). A value map
   // is explicit, so its note is only shown.

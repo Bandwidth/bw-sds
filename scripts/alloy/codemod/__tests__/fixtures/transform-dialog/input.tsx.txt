@@ -1,0 +1,33 @@
+import { Dialog, DialogBody, DialogModal, DialogTitle, DialogTrigger } from "primitives";
+
+export function Refund({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => void }) {
+  return (
+    <DialogModal isDismissable isOpen={open} onOpenChange={setOpen}>
+      <Dialog>
+        <DialogTitle>Refund the order</DialogTitle>
+        <DialogBody>The refund takes two to three days.</DialogBody>
+      </Dialog>
+    </DialogModal>
+  );
+}
+
+export function Sheet() {
+  return (
+    <DialogModal>
+      <Dialog type="sheet">
+        <DialogTitle>Filters</DialogTitle>
+      </Dialog>
+    </DialogModal>
+  );
+}
+
+export function Triggered() {
+  return (
+    <DialogTrigger>
+      <button>Open</button>
+      <Dialog>
+        <DialogTitle>Details</DialogTitle>
+      </Dialog>
+    </DialogTrigger>
+  );
+}

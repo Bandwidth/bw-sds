@@ -1,0 +1,31 @@
+import { Modal, ModalBody } from "@bw/alloy-react";
+import { Dialog, DialogModal, DialogTitle, DialogTrigger } from "primitives";
+
+export function Refund({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => void }) {
+  return (
+    <Modal isDismissable isOpen={open} onOpenChange={setOpen} modalHeading="Refund the order">
+      <ModalBody>The refund takes two to three days.</ModalBody>
+    </Modal>
+  );
+}
+
+export function Sheet() {
+  return (
+    <DialogModal>
+      <Dialog type="sheet">
+        <DialogTitle>Filters</DialogTitle>
+      </Dialog>
+    </DialogModal>
+  );
+}
+
+export function Triggered() {
+  return (
+    <DialogTrigger>
+      <button>Open</button>
+      <Dialog>
+        <DialogTitle>Details</DialogTitle>
+      </Dialog>
+    </DialogTrigger>
+  );
+}
