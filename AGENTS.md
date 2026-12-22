@@ -14,7 +14,7 @@ For component-level rules (tokens, layout, import aliases, translation patterns,
 | `src/data/` | Auth, pricing and product providers and hooks used by examples |
 | `src/stories/` | Storybook stories, organized by atomic level (see below) |
 | `src/figma/` | Code Connect templates (`*.figma.ts`) |
-| `src/examples/` | Page-level demos. The closest thing to pages today |
+| `src/examples/` | Page-level demos of the original SDS set |
 | `figma.config.json` | Code Connect config and the `documentUrlSubstitutions` placeholder table |
 | `scripts/` | Token and icon sync from Figma |
 | `.storybook/` | Storybook config. `preview.tsx` sets the sidebar order |
@@ -32,7 +32,7 @@ Figma's **Atomic** page (file `SUjVLIdLVkZthMguGrGMBL`, "Simple Design System cl
 | Molecules | Molecules | `Molecules/…` | `primitives/`, `compositions/` |
 | Organisms | Organisms | `Organisms/…` | `compositions/`, `primitives/Calendar` |
 | Templates | Templates | `Templates/…` | `compositions/Lighthouse/Templates.tsx` |
-| Pages | Pages | `Pages/…` | `src/examples/` today |
+| Pages | Pages | `Pages/…` | `compositions/Lighthouse/Pages.tsx` |
 
 Story files live in `src/stories/{foundations,atoms,molecules,organisms,templates,pages}/`. A story file has one title, so a component that spans two levels gets one file per level (for example `atoms/Avatar.stories.tsx` and `molecules/Avatar.stories.tsx`). The sidebar order is set in `.storybook/preview.tsx`.
 
@@ -125,11 +125,9 @@ Two rules the coverage check enforces on every `.figma.ts`:
 
 ### Current coverage
 
-Mapped: the original SDS set plus Fieldset, List Box and Table, the atoms added for the Lighthouse work (Status badge, Country, Tag key:value, Linked indicator, Property field, Media chip, Account path, Skeleton, Progress bar, Step indicator, Identifier, Date Input Field), and the Calendar group (Calendar Button, Date Picker Field, Calendar Month Field, Calendar Year Field, Calendar Select Group, Calendar).
+Every component and component set on the Atomic page (163: atoms, molecules, organisms, the seven templates and the page) has a React export, a story at its Figma level and a `.figma.ts` whose reads match the Figma properties. `npm run coverage` prints the count and names anything that falls behind; do not keep a list here.
 
-Also mapped: Column header (`ColumnHeader`, used by `DataTableColumn` in the Data table, with the optional extra column passed as `width={120}`).
-
-Not yet built as separate components with stories, so not mappable: the template molecules (page header, section header, action bar, empty state, stepper, bulk action bar, table footer, drop zone, list row, table row, filter dropdown, Form Address), organisms (Suite nav, App nav, Object header, Filter bar, Section card, Overlay panel, Data table, Dashboard widget, AI chat set), all Templates, and the Pages. Don't create a mapping for a component that has no code. Build the code first.
+`figma connect publish` sends the files to Figma. `.github/workflows/figma-publish.yml` runs it when `main` changes, if the repository has the `FIGMA_ACCESS_TOKEN` secret; otherwise it is run by hand. Don't create a mapping for a component that has no code. Build the code first.
 
 ## Working with the Figma MCP
 
