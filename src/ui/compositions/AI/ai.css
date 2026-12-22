@@ -1,0 +1,373 @@
+/* AI chat organisms (Figma: Organisms > Sections > AI and AI Chat). */
+
+/* Sizes Figma fixes on these components that have no size token. */
+.ai-chat-box,
+.ai-chat-user-message,
+.ai-chat-response,
+.ai-chat-code-block,
+.ai-sidebar {
+  --ai-chat-box-min-width: 15rem;
+  --ai-chat-box-min-height: 5rem;
+  --ai-chat-box-max-lines: 8;
+  --ai-chat-user-message-max-width: 30rem;
+  --ai-chat-response-max-width: 35rem;
+  --ai-chat-code-line-height: 1.3;
+  --ai-chat-code-line-numbers-width: 3rem;
+  --ai-sidebar-width: 20rem;
+}
+
+/* reset.css sets border-box on a few elements only; these carry padding. */
+.ai-chat-box,
+.ai-chat-user-message,
+.ai-chat-response,
+.ai-chat-code-block,
+.ai-chat-code-block-line-numbers,
+.ai-chat-code-block-code,
+.ai-sidebar,
+.ai-sidebar-item-action,
+.ai-chatbot-main {
+  box-sizing: border-box;
+}
+
+.ai-visually-hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* AI Chat Box */
+.ai-chat-box {
+  background: var(--sds-color-background-default-default);
+  border: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+  border-radius: var(--sds-size-radius-400);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-600);
+  min-height: var(--ai-chat-box-min-height);
+  min-width: var(--ai-chat-box-min-width);
+  padding: var(--sds-size-space-400);
+  width: 100%;
+
+  &:has(.ai-chat-box-input:focus-visible) {
+    border-color: var(--sds-color-border-brand-secondary);
+    outline: var(--global-focus-ring-size) solid var(--global-focus-ring-color);
+    outline-offset: var(--sds-size-stroke-border);
+  }
+}
+.ai-chat-box-input {
+  background: transparent;
+  border: 0;
+  color: var(--sds-color-text-default-default);
+  cursor: text;
+  display: block;
+  field-sizing: content;
+  font: var(--sds-font-body-base);
+  line-height: var(--global-line-height-paragraph);
+  max-height: calc(
+    var(--ai-chat-box-max-lines) * var(--global-line-height-paragraph) * 1em
+  );
+  outline: none;
+  overflow-wrap: break-word;
+  overflow-y: auto;
+  padding: 0;
+  resize: none;
+  white-space: pre-wrap;
+  width: 100%;
+
+  &::placeholder {
+    color: var(--sds-color-text-default-tertiary);
+  }
+  &:disabled {
+    color: var(--sds-color-text-disabled-default);
+  }
+}
+.ai-chat-box-footer {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+}
+.ai-chat-box-actions {
+  align-items: center;
+  display: flex;
+  gap: var(--sds-size-space-200);
+}
+/* Figma puts a 20px icon in a small icon button; button.css sets 14px. */
+.ai-chat-box-footer .icon-button > .icon {
+  --icon-diameter: var(--sds-typography-scale-04);
+}
+
+/* AI Chat -> User message and AI Chat -> Chat Response */
+.ai-chat-user-message,
+.ai-chat-response {
+  color: var(--sds-color-text-default-default);
+  font: var(--sds-font-body-base);
+  line-height: var(--global-line-height-paragraph);
+  width: 100%;
+
+  p {
+    margin: 0;
+  }
+}
+.ai-chat-user-message {
+  align-self: flex-end;
+  background: var(--sds-color-background-default-secondary);
+  border: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+  border-radius: var(--sds-size-radius-200);
+  max-width: var(--ai-chat-user-message-max-width);
+  padding: var(--sds-size-space-150) var(--sds-size-space-200);
+}
+.ai-chat-response {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--sds-size-space-200);
+  max-width: var(--ai-chat-response-max-width);
+}
+.ai-chat-response-icon {
+  color: var(--sds-color-icon-default-default);
+  display: flex;
+  flex: none;
+}
+.ai-chat-response-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sds-size-space-200);
+  min-width: 0;
+}
+
+/* AI Chat -> Code Block */
+.ai-chat-code-block {
+  border: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+  border-radius: var(--sds-size-radius-400);
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+.ai-chat-code-block-line-numbers,
+.ai-chat-code-block-code {
+  font: var(--sds-font-body-code);
+  line-height: var(--ai-chat-code-line-height);
+  margin: 0;
+  padding: var(--sds-size-space-400) var(--sds-size-space-200);
+  white-space: pre;
+}
+.ai-chat-code-block-line-numbers {
+  background: var(--sds-color-background-default-default);
+  border-right: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+  color: var(--sds-color-text-default-tertiary);
+  flex: none;
+  min-width: var(--ai-chat-code-line-numbers-width);
+  text-align: right;
+  user-select: none;
+}
+.ai-chat-code-block-code {
+  background: var(--sds-color-background-default-secondary);
+  color: var(--sds-color-black-400);
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  tab-size: 2;
+
+  code {
+    font: inherit;
+  }
+  &:focus-visible {
+    outline: var(--global-focus-ring-size) solid var(--global-focus-ring-color);
+    outline-offset: calc(-1 * var(--global-focus-ring-size));
+  }
+
+  /* The colours of the Figma code sample, on highlight.js class names. */
+  .hljs-keyword,
+  .hljs-operator {
+    color: var(--sds-color-yellow-600);
+  }
+  .hljs-string {
+    color: var(--sds-color-green-500);
+  }
+  .hljs-title {
+    color: var(--sds-color-pink-500);
+  }
+  .hljs-number,
+  .hljs-literal {
+    color: var(--sds-color-red-500);
+  }
+  .hljs-attr,
+  .hljs-property,
+  .hljs-built_in {
+    /* theme.css has no blue ramp yet; Figma uses Blue/500 here. */
+    color: var(--sds-color-blue-500, var(--sds-color-text-default-default));
+  }
+  .hljs-comment {
+    color: var(--sds-color-black-500);
+  }
+}
+.ai-chat-code-block .ai-chat-code-block-copy {
+  position: absolute;
+  right: var(--sds-size-space-200);
+  top: var(--sds-size-space-200);
+
+  > .icon {
+    --icon-diameter: var(--sds-typography-scale-04);
+  }
+}
+
+/* AI -> Conversation */
+.ai-conversation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-600);
+  width: 100%;
+}
+
+/* AI Sidebar */
+.ai-sidebar {
+  background: var(--sds-color-background-default-secondary);
+  border-right: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+  color: var(--sds-color-text-default-default);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--sds-size-space-400);
+  justify-content: space-between;
+  padding: var(--sds-size-space-400);
+  width: var(--ai-sidebar-width);
+}
+.ai-sidebar-main,
+.ai-sidebar-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-400);
+}
+.ai-sidebar-header {
+  align-items: center;
+  display: flex;
+  gap: var(--sds-size-space-400);
+}
+.ai-sidebar-title {
+  flex: 1;
+  font: var(--sds-font-body-strong);
+  line-height: var(--global-line-height-paragraph);
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Figma shows these as bare 24px icons, so the buttons carry no padding. */
+.ai-sidebar .ai-sidebar-action {
+  --button-color: var(--sds-color-icon-default-default);
+  --button-padding-x: 0;
+  --button-padding-y: 0;
+  flex: none;
+
+  > .icon {
+    --icon-diameter: var(--sds-size-icon-small);
+  }
+}
+.ai-sidebar-chats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-200);
+}
+.ai-sidebar-list-heading {
+  color: var(--sds-color-text-default-secondary);
+  font: var(--sds-font-body-small-strong);
+  line-height: var(--global-line-height-paragraph);
+  margin: 0;
+}
+.ai-sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-200);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ai-sidebar-item-action {
+  border-radius: var(--sds-size-radius-200);
+  color: var(--sds-color-text-default-default);
+  cursor: pointer;
+  display: block;
+  font: var(--sds-font-body-base);
+  line-height: var(--global-line-height-paragraph);
+  overflow: hidden;
+  padding: var(--sds-size-space-100) var(--sds-size-space-150);
+  text-align: left;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+
+  &[data-hovered] {
+    background: var(--sds-color-background-default-secondary-hover);
+  }
+  &[data-focus-visible] {
+    outline: var(--global-focus-ring-size) solid var(--global-focus-ring-color);
+    outline-offset: var(--sds-size-stroke-border);
+  }
+  &.ai-sidebar-item-active {
+    background: var(--sds-color-background-default-default);
+  }
+}
+.ai-sidebar-account {
+  align-items: center;
+  display: flex;
+  gap: var(--sds-size-space-400);
+}
+.ai-sidebar-account-name {
+  flex: 1;
+  font: var(--sds-font-body-base);
+  line-height: var(--global-line-height-paragraph);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* AI Chatbot */
+.ai-chatbot {
+  background: var(--sds-color-background-default-secondary);
+  display: flex;
+  gap: var(--sds-size-space-800);
+  width: 100%;
+}
+.ai-chatbot-sidebar {
+  display: flex;
+  flex: none;
+}
+.ai-chatbot-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sds-size-space-600);
+  min-height: 0;
+  min-width: 0;
+  padding: var(--sds-size-space-600) var(--sds-size-space-600)
+    var(--sds-size-space-600) 0;
+}
+.ai-chatbot-conversation {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.ai-chatbot-device-mobile {
+  flex-direction: column;
+  gap: 0;
+
+  .ai-chatbot-sidebar .ai-sidebar {
+    border-right: 0;
+    width: 100%;
+  }
+  .ai-chatbot-main {
+    padding: var(--sds-size-space-600);
+  }
+}
