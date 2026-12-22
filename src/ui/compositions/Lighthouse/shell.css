@@ -1,0 +1,88 @@
+/* Shell regions: top nav, left nav (organisms) and app suite (molecule). */
+.top-nav {
+  align-items: center;
+  background: var(--sds-color-background-default-default);
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--sds-size-space-300);
+  justify-content: space-between;
+  /* 68px, the height of the Figma frame and of the app shell's top nav slot. */
+  min-height: 4.25rem;
+  padding: var(--sds-size-space-200) var(--sds-size-space-300);
+  width: 100%;
+}
+.top-nav-start {
+  align-items: center;
+  display: flex;
+  gap: var(--sds-size-space-400);
+}
+.top-nav-end {
+  align-items: center;
+  display: flex;
+  gap: var(--sds-size-space-200);
+}
+.top-nav-search {
+  /* 160px, the width of the Search in the Figma frame. */
+  flex: 0 1 10rem;
+  min-width: 0;
+
+  > .search-input-container,
+  .search-input {
+    width: 100%;
+  }
+}
+.top-nav-logo-mark {
+  align-items: center;
+  border: var(--sds-size-space-100) solid var(--sds-color-icon-default-default);
+  border-radius: var(--sds-size-radius-full);
+  box-sizing: border-box;
+  color: var(--sds-color-text-default-default);
+  display: inline-flex;
+  flex: none;
+  font: var(--sds-font-single-line-body-small-strong);
+  height: var(--sds-size-space-1200);
+  justify-content: center;
+  width: var(--sds-size-space-1200);
+}
+
+.left-nav {
+  align-items: center;
+  background: var(--sds-color-background-default-default);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-200);
+  height: 100%;
+  /* 70px, the width of the Figma frame and of the app shell's left nav slot. */
+  min-width: 4.375rem;
+  padding: var(--sds-size-space-300) var(--sds-size-space-150);
+}
+.left-nav-admin {
+  background: var(--sds-color-background-default-secondary);
+}
+.left-nav-bw-admin {
+  background: var(--sds-color-background-default-tertiary);
+}
+
+.app-suite-button[aria-expanded="true"] {
+  background: var(--sds-color-background-default-default-hover);
+}
+.app-suite-menu {
+  background: var(--sds-color-background-default-default);
+  border: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+  border-radius: var(--sds-size-radius-200);
+  box-shadow: var(--sds-effects-shadows-drop-shadow-300);
+  box-sizing: border-box;
+  outline: none;
+  padding: var(--sds-size-space-200);
+}
+.app-suite-apps {
+  display: grid;
+  gap: var(--sds-size-space-100);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  > .navigation-button {
+    border-radius: var(--sds-size-radius-200);
+  }
+}

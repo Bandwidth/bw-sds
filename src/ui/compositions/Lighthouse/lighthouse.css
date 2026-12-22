@@ -330,13 +330,27 @@
   flex-direction: column;
   gap: var(--sds-size-space-400);
 }
-.section-card-list .section-card-content {
+.section-card-list {
   gap: 0;
-  margin: 0 calc(-1 * var(--sds-size-space-600))
-    calc(-1 * var(--sds-size-space-600));
+  overflow: hidden;
+  padding: 0;
+
+  > .section-header {
+    box-sizing: border-box;
+    padding: var(--sds-size-space-400) var(--sds-size-space-400)
+      var(--sds-size-space-200);
+  }
+  > .section-card-content {
+    gap: 0;
+  }
+  /* A table inside a list card runs edge to edge and drops its own frame. */
+  > .section-card-content > .data-table {
+    border: 0;
+    border-radius: 0;
+  }
 }
 .object-header {
-  align-items: flex-end;
+  align-items: flex-start;
   display: flex;
   gap: var(--sds-size-space-600);
   width: 100%;
@@ -349,10 +363,16 @@
   min-width: 0;
 }
 .object-header-identity-row {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-400);
+}
+.object-header-actions {
   align-items: center;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--sds-size-space-400);
+  flex: none;
+  gap: var(--sds-size-space-300);
 }
 .filter-bar {
   display: flex;
@@ -360,38 +380,42 @@
   gap: var(--sds-size-space-300);
   width: 100%;
 }
-.filter-bar-filters,
+.filter-bar-row,
 .filter-bar-applied {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: var(--sds-size-space-300);
 }
-.filter-bar-filters > .search {
+.filter-bar-filters > .search-input-container {
   flex: 0 1 15rem;
-}
-.filter-bar-applied {
-  gap: var(--sds-size-space-200);
 }
 .data-table {
   background: var(--sds-color-background-default-default);
   border: var(--sds-size-stroke-border) solid
     var(--sds-color-border-default-default);
   border-radius: var(--sds-size-radius-200);
+  box-sizing: border-box;
   overflow: hidden;
   width: 100%;
 
   .table {
+    --table-cell-padding-x: var(--sds-size-space-300);
+    --table-cell-padding-y: var(--sds-size-space-300);
     width: 100%;
   }
   .table-head {
     background: var(--sds-color-background-default-secondary);
   }
+  .table-cell {
+    font: var(--sds-font-body-base);
+    vertical-align: middle;
+  }
   .table-row[data-selected] {
     background: var(--sds-color-background-default-secondary);
   }
 }
-.data-table-loading-row {
+.data-table-loading-line {
   border-bottom: var(--sds-size-stroke-border) solid
     var(--sds-color-border-default-default);
   display: flex;

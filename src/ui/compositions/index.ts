@@ -13,3 +13,8 @@ export * from "./Lighthouse/Templates";
 export * from "./AI/AI";
 export * from "./Sections/CardGrids";
 export * from "./Sections/Pages";
+export * from "./Lighthouse/Shell";
+export * from "./Lighthouse/OverlayPanel";
+export * from "./Lighthouse/FilterPanel";
+export * from "./Lighthouse/DashboardWidget";
+export * from "./Lighthouse/TaskActionBar";
