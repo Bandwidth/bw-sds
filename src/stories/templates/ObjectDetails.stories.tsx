@@ -137,8 +137,8 @@ function ObjectDetailsExample({
         header={null}
       >
         <EmptyState
-          heading="Could not load this item"
-          subheading="What went wrong, and what to do about it."
+          message="Could not load this item"
+          details="What went wrong, and what to do about it."
           actions={<Button variant="neutral">Try again</Button>}
         />
       </TemplateObjectDetails>

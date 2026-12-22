@@ -117,22 +117,22 @@ export const ObjectCollectionError: Story = {
 const emptyStates = {
   empty: (
     <EmptyState
-      heading="Nothing here yet"
-      subheading="Supporting text that says how to get started."
+      message="Nothing here yet"
+      details="Supporting text that says how to get started."
       actions={<Button>Primary action</Button>}
     />
   ),
   "no-results": (
     <EmptyState
-      heading="No results"
-      subheading="No items match the filters. Change or clear them."
+      message="No results"
+      details="No items match the filters. Change or clear them."
       actions={<Button variant="neutral">Clear all</Button>}
     />
   ),
   error: (
     <EmptyState
-      heading="Could not load the list"
-      subheading="What went wrong, and what to do about it."
+      message="Could not load the list"
+      details="What went wrong, and what to do about it."
       actions={<Button variant="neutral">Try again</Button>}
     />
   ),

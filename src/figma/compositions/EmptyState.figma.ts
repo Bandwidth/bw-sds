@@ -19,10 +19,10 @@ export default {
   id: "EmptyState",
   imports: ['import { EmptyState } from "compositions";'],
   example: figma.code`<EmptyState
-  heading="${heading}"${
+  message="${heading}"${
     subheading
       ? figma.code`
-  subheading="${subheading}"`
+  details="${subheading}"`
       : ""
   }${
     actions

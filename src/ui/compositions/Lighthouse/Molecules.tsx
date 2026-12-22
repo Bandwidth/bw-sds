@@ -7,9 +7,20 @@
  * section on the Atomic page, then remove this notice.
  */
 import clsx from "clsx";
-import { IconArrowDown, IconArrowUp, IconChevronDown } from "icons";
 import {
+  IconArrowDown,
+  IconArrowLeft,
+  IconArrowRight,
+  IconArrowUp,
+  IconChevronDown,
+} from "icons";
+import {
+  Button,
   ListBox,
+  ListBoxItem,
+  Pagination,
+  PaginationGap,
+  PaginationList,
   StepIndicator,
   TextContentHeading,
   TextHeading,
@@ -133,23 +144,116 @@ export function BulkActionBar({
   );
 }
 
-/** Figma: "Table footer" (5048:8158). Range of total plus Pagination, under a data table. */
+/**
+ * Figma: "Table footer" (5048:8158). Range of total plus pagination, under a
+ * data table.
+ *
+ * Give it the numbers, as on Alloy's TablePagination (totalRows, rowsPerPage,
+ * currentPage, onPageChange): it works out the range text and the page
+ * buttons. Or pass the `range` text and a Pagination as children, for pages
+ * that are links.
+ */
 export type TableFooterProps = DivProps & {
-  /** Range text, e.g. "1 to 25 of 240". */
-  range: ReactNode;
+  /** Total number of rows across all pages. */
+  totalRows?: number;
+  /** Number of rows on a page. */
+  rowsPerPage?: number;
+  /** The page showing, counted from 1. */
+  currentPage?: number;
+  /** Called with the new page number when a page button is pressed. */
+  onPageChange?: (page: number) => void;
+  /**
+   * Range text, e.g. "1 to 25 of 240". Worked out from the numbers when left
+   * out.
+   */
+  range?: ReactNode;
 };
 export function TableFooter({
+  totalRows,
+  rowsPerPage = 25,
+  currentPage = 1,
+  onPageChange,
   range,
   className,
   children,
   ...props
 }: TableFooterProps) {
+  const hasNumbers = totalRows !== undefined;
+  const pageCount = hasNumbers
+    ? Math.max(1, Math.ceil(totalRows / rowsPerPage))
+    : 1;
+  const firstRow = hasNumbers
+    ? Math.min((currentPage - 1) * rowsPerPage + 1, totalRows)
+    : 0;
+  const lastRow = hasNumbers
+    ? Math.min(currentPage * rowsPerPage, totalRows)
+    : 0;
+  const rangeText =
+    range ?? (hasNumbers ? `${firstRow} to ${lastRow} of ${totalRows}` : null);
   return (
     <div {...props} className={clsx(className, "table-footer")}>
-      <TextSmall className="table-footer-range">{range}</TextSmall>
-      {children}
+      <TextSmall className="table-footer-range">{rangeText}</TextSmall>
+      {children ??
+        (hasNumbers && onPageChange && (
+          <Pagination>
+            <Button
+              aria-label="Previous page"
+              className="pagination-link"
+              isDisabled={currentPage <= 1}
+              variant="subtle"
+              onPress={() => onPageChange(currentPage - 1)}
+            >
+              <IconArrowLeft />
+              Previous
+            </Button>
+            <PaginationList>
+              {pagesToShow(currentPage, pageCount).map((page, index) =>
+                page === "gap" ? (
+                  <PaginationGap key={`gap-${index}`} />
+                ) : (
+                  <Button
+                    key={page}
+                    aria-current={page === currentPage ? "page" : undefined}
+                    aria-label={`Page ${page}`}
+                    variant={page === currentPage ? "primary" : "subtle"}
+                    onPress={() => onPageChange(page)}
+                  >
+                    {page}
+                  </Button>
+                ),
+              )}
+            </PaginationList>
+            <Button
+              aria-label="Next page"
+              className="pagination-link"
+              isDisabled={currentPage >= pageCount}
+              variant="subtle"
+              onPress={() => onPageChange(currentPage + 1)}
+            >
+              Next
+              <IconArrowRight />
+            </Button>
+          </Pagination>
+        ))}
     </div>
   );
+}
+
+/**
+ * The page numbers a TableFooter shows: all of them up to seven pages,
+ * otherwise the first, the last and the ones around the current page.
+ */
+function pagesToShow(currentPage: number, pageCount: number) {
+  const all = Array.from({ length: pageCount }, (_, index) => index + 1);
+  if (pageCount <= 7) return all;
+  const pages: (number | "gap")[] = [];
+  for (const page of all) {
+    const isEdge = page === 1 || page === pageCount;
+    const isNear = Math.abs(page - currentPage) <= 1;
+    if (isEdge || isNear) pages.push(page);
+    else if (pages[pages.length - 1] !== "gap") pages.push("gap");
+  }
+  return pages;
 }
 
 /** Figma: "Status region" (5048:8184). Status that changes over time on a details page. */
@@ -175,15 +279,21 @@ export function StatusRegion({
   );
 }
 
-/** Figma: "Empty state" (5048:8319). Empty or first-run state for a collection. */
+/**
+ * Figma: "Empty state" (5048:8319). Empty or first-run state for a
+ * collection. `message` and `details` are the names of Alloy's IssueState.
+ */
 export type EmptyStateProps = Omit<DivProps, "title"> & {
-  heading: string;
-  subheading?: string;
+  /** The heading: what is empty, or what went wrong. */
+  message: string;
+  /** The line under the heading: what to do about it. */
+  details?: string;
+  /** Buttons or links under the text. */
   actions?: ReactNode;
 };
 export function EmptyState({
-  heading,
-  subheading,
+  message,
+  details,
   actions,
   className,
   ...props
@@ -192,8 +302,8 @@ export function EmptyState({
     <div {...props} className={clsx(className, "empty-state")}>
       <TextContentHeading
         align="center"
-        heading={heading}
-        subheading={subheading}
+        heading={message}
+        subheading={details}
       />
       {actions && <div className="empty-state-actions">{actions}</div>}
     </div>
@@ -271,26 +381,28 @@ export function ListRow({
 
 /**
  * Figma: "Filter dropdown" (5098:10919). Compact, label-less filter trigger for
- * the FilterBar. Shows the filter name, and "Filter: Value" once a value is applied.
+ * the FilterBar. Shows the filter name, and "Filter: Value" once a value is
+ * applied. The choices are data, in `options`, as on Alloy's Select; an
+ * option's `value` is its key (selectedKey, onSelectionChange).
  */
-export type FilterDropdownProps<T extends object> = Omit<
-  RACSelectProps<T>,
+export type FilterDropdownOption = { label: string; value: string };
+export type FilterDropdownProps = Omit<
+  RACSelectProps<FilterDropdownOption>,
   "children"
 > & {
   /** The filter name. */
   label: string;
-  items?: Iterable<T>;
-  children: ReactNode | ((item: T) => ReactNode);
+  /** The choices. */
+  options: FilterDropdownOption[];
 };
-export function FilterDropdown<T extends object>({
+export function FilterDropdown({
   label,
-  items,
-  children,
+  options,
   className,
   ...props
-}: FilterDropdownProps<T>) {
+}: FilterDropdownProps) {
   return (
-    <RACSelect<T>
+    <RACSelect<FilterDropdownOption>
       aria-label={label}
       {...props}
       className={clsx(className, "filter-dropdown-container")}
@@ -304,7 +416,13 @@ export function FilterDropdown<T extends object>({
         <IconChevronDown aria-hidden="true" />
       </RACButton>
       <RACPopover>
-        <ListBox items={items}>{children}</ListBox>
+        <ListBox items={options}>
+          {(option) => (
+            <ListBoxItem id={option.value} textValue={option.label}>
+              {option.label}
+            </ListBoxItem>
+          )}
+        </ListBox>
       </RACPopover>
     </RACSelect>
   );

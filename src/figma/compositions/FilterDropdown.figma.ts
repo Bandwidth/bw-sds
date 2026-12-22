@@ -16,12 +16,7 @@ const applied = instance.getEnum("State", {
 
 export default {
   id: "FilterDropdown",
-  imports: [
-    'import { FilterDropdown } from "compositions";',
-    'import { SelectItem } from "primitives";',
-  ],
-  example: figma.code`<FilterDropdown label="${label}"${applied ? ' defaultSelectedKey="value"' : ""}>
-  <SelectItem id="value">Value</SelectItem>
-</FilterDropdown>`,
+  imports: ['import { FilterDropdown } from "compositions";'],
+  example: figma.code`<FilterDropdown label="${label}" options={[{ label: "Value", value: "value" }]}${applied ? ' defaultSelectedKey="value"' : ""} />`,
   metadata: { nestable: true },
 };

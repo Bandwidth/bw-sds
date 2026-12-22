@@ -12,8 +12,8 @@ export default meta;
 export const StoryEmptyState: StoryObj<typeof EmptyState> = {
   name: "Empty State",
   args: {
-    heading: "No items yet",
-    subheading: "What this collection holds, and why to add the first one.",
+    message: "No items yet",
+    details: "What this collection holds, and why to add the first one.",
   },
   render: (args) => (
     <EmptyState

@@ -1,13 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { FilterBar, FilterDropdown } from "compositions";
 import { Flex } from "layout";
-import {
-  ListBoxItem,
-  Search,
-  TagKeyValue,
-  TextLink,
-  TextSmall,
-} from "primitives";
+import { Search, TagKeyValue, TextLink, TextSmall } from "primitives";
 import { useState } from "react";
 
 /**
@@ -36,10 +30,14 @@ function QuickFilters() {
     <>
       <Search aria-label="Search" placeholder="Value" />
       {["one", "two", "three"].map((key) => (
-        <FilterDropdown key={key} label="Filter">
-          <ListBoxItem id="a">Option A</ListBoxItem>
-          <ListBoxItem id="b">Option B</ListBoxItem>
-        </FilterDropdown>
+        <FilterDropdown
+          key={key}
+          label="Filter"
+          options={[
+            { label: "Option A", value: "a" },
+            { label: "Option B", value: "b" },
+          ]}
+        />
       ))}
       <TextLink href="#">Switch to filter builder</TextLink>
     </>

@@ -5,7 +5,7 @@ import {
   FilterPanel,
   FilterRule,
 } from "compositions";
-import { ListBoxItem, TagKeyValue } from "primitives";
+import { TagKeyValue } from "primitives";
 import { useState } from "react";
 
 /**
@@ -28,22 +28,31 @@ function Rule({ label }: { label?: string }) {
     <FilterRule
       label={label}
       column={
-        <FilterDropdown label="Column">
-          <ListBoxItem id="a">Column A</ListBoxItem>
-          <ListBoxItem id="b">Column B</ListBoxItem>
-        </FilterDropdown>
+        <FilterDropdown
+          label="Column"
+          options={[
+            { label: "Column A", value: "a" },
+            { label: "Column B", value: "b" },
+          ]}
+        />
       }
       condition={
-        <FilterDropdown label="Condition">
-          <ListBoxItem id="is">is</ListBoxItem>
-          <ListBoxItem id="is-not">is not</ListBoxItem>
-        </FilterDropdown>
+        <FilterDropdown
+          label="Condition"
+          options={[
+            { label: "is", value: "is" },
+            { label: "is not", value: "is-not" },
+          ]}
+        />
       }
       value={
-        <FilterDropdown label="Value">
-          <ListBoxItem id="a">Value A</ListBoxItem>
-          <ListBoxItem id="b">Value B</ListBoxItem>
-        </FilterDropdown>
+        <FilterDropdown
+          label="Value"
+          options={[
+            { label: "Value A", value: "a" },
+            { label: "Value B", value: "b" },
+          ]}
+        />
       }
     />
   );

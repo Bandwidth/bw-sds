@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { FilterDropdown } from "compositions";
 import { Flex } from "layout";
-import { SelectItem } from "primitives";
 
 const meta: Meta<typeof FilterDropdown> = {
   component: FilterDropdown,
@@ -13,13 +12,15 @@ type Story = StoryObj<typeof FilterDropdown>;
 
 export const StoryFilterDropdown: Story = {
   name: "Filter Dropdown",
-  args: { label: "Filter" },
   render: (args) => (
-    <FilterDropdown {...args}>
-      <SelectItem id="active">Active</SelectItem>
-      <SelectItem id="pending">Pending</SelectItem>
-      <SelectItem id="failed">Failed</SelectItem>
-    </FilterDropdown>
+    <FilterDropdown
+      {...args}
+      options={[
+        { label: "Active", value: "active" },
+        { label: "Pending", value: "pending" },
+        { label: "Failed", value: "failed" },
+      ]}
+    />
   ),
 };
 
@@ -27,12 +28,15 @@ export const StoryFilterDropdownStates: Story = {
   name: "Filter Dropdown (default and applied)",
   render: () => (
     <Flex gap="300">
-      <FilterDropdown label="Filter">
-        <SelectItem id="value">Value</SelectItem>
-      </FilterDropdown>
-      <FilterDropdown label="Filter" defaultSelectedKey="value">
-        <SelectItem id="value">Value</SelectItem>
-      </FilterDropdown>
+      <FilterDropdown
+        label="Filter"
+        options={[{ label: "Value", value: "value" }]}
+      />
+      <FilterDropdown
+        label="Filter"
+        defaultSelectedKey="value"
+        options={[{ label: "Value", value: "value" }]}
+      />
     </Flex>
   ),
 };

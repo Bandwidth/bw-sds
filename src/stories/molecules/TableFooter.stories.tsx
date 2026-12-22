@@ -8,6 +8,7 @@ import {
   PaginationPage,
   PaginationPrevious,
 } from "primitives";
+import { useState } from "react";
 
 const meta: Meta<typeof TableFooter> = {
   component: TableFooter,
@@ -15,6 +16,24 @@ const meta: Meta<typeof TableFooter> = {
   parameters: { layout: "padded" },
 };
 export default meta;
+
+function TableFooterWithNumbers() {
+  const [page, setPage] = useState(1);
+  return (
+    <TableFooter
+      totalRows={1688}
+      rowsPerPage={25}
+      currentPage={page}
+      onPageChange={setPage}
+    />
+  );
+}
+
+/** The numbers in, the range text and the page buttons out. */
+export const StoryTableFooterNumbers: StoryObj<typeof TableFooter> = {
+  name: "Table Footer (from the numbers)",
+  render: () => <TableFooterWithNumbers />,
+};
 
 export const StoryTableFooter: StoryObj<typeof TableFooter> = {
   name: "Table Footer",
