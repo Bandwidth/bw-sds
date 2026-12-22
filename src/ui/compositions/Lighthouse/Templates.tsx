@@ -1,8 +1,8 @@
 /**
  * Lighthouse page templates. A template sets the page regions and their order;
  * the content of each region is passed in. Templates take placeholder content
- * only: real content belongs on pages. The top nav and left nav are not
- * decided yet, so every template reserves them as empty slots.
+ * only: real content belongs on pages. Every template has a top nav slot and
+ * a left nav slot; the TopNav and LeftNav organisms (Shell.tsx) fill them.
  */
 import clsx from "clsx";
 import { ComponentPropsWithoutRef, ReactNode } from "react";
@@ -11,14 +11,15 @@ import "./lighthouse.css";
 type DivProps = ComponentPropsWithoutRef<"div">;
 
 /**
- * Shared page frame used by the templates: a reserved top nav slot, a
- * reserved left nav slot, then the main column. Both nav slots stay empty
- * until the navigation is decided. Not a Figma component of its own.
+ * Shared page frame used by the templates: a top nav slot, a left nav slot,
+ * then the main column. Pass a TopNav as `topNav` and a LeftNav as `leftNav`
+ * (both in Shell.tsx); a slot left out keeps its space and stays empty. Not a
+ * Figma component of its own.
  */
 export type AppShellProps = DivProps & {
-  /** Reserved slot for the top nav. Undecided, so templates leave it empty. */
+  /** Slot for the top nav: a TopNav organism. Empty when left out. */
   topNav?: ReactNode;
-  /** Reserved slot for the left nav. Undecided, so templates leave it empty. */
+  /** Slot for the left nav: a LeftNav organism. Empty when left out. */
   leftNav?: ReactNode;
 };
 export function AppShell({
