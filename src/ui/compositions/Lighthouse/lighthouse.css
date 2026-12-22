@@ -396,9 +396,6 @@
   .table-row[data-selected] {
     background: var(--sds-color-background-default-secondary);
   }
-  .table-cell > .skeleton {
-    border-radius: var(--sds-size-radius-full);
-  }
 }
 .data-table-loading-line {
   border-bottom: var(--sds-size-stroke-border) solid
@@ -411,7 +408,6 @@
     border-bottom: 0;
   }
   .skeleton {
-    border-radius: var(--sds-size-radius-full);
     flex: 1;
     width: auto;
   }
