@@ -10,3 +10,4 @@ export * from "./Sections/Panels";
 export * from "./Lighthouse/Molecules";
 export * from "./Lighthouse/Organisms";
 export * from "./Lighthouse/Templates";
+export * from "./AI/AI";
