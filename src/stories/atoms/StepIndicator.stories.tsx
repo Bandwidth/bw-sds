@@ -11,7 +11,13 @@ export default meta;
 
 export const StoryStepIndicator: StoryObj<typeof StepIndicator> = {
   name: "Step Indicator",
-  args: { state: "current", label: "Brand details", number: 2 },
+  args: {
+    state: "current",
+    label: "Brand details",
+    number: 2,
+    compact: false,
+    hasLabel: true,
+  },
   argTypes: {
     state: {
       control: { type: "select" },
@@ -28,6 +34,34 @@ export const StoryStepIndicatorRow: StoryObj<typeof StepIndicator> = {
       <StepIndicator state="complete" number={1} label="Brand details" />
       <StepIndicator state="current" number={2} label="Brand details" />
       <StepIndicator state="upcoming" number={3} label="Brand details" />
+    </Flex>
+  ),
+};
+
+export const StoryStepIndicatorCompact: StoryObj<typeof StepIndicator> = {
+  name: "Step Indicator (compact)",
+  render: () => (
+    <Flex gap="400" alignSecondary="center">
+      <StepIndicator
+        compact
+        state="complete"
+        number={1}
+        label="Brand details"
+      />
+      <StepIndicator compact state="current" number={2} label="Brand details" />
+      <StepIndicator
+        compact
+        state="upcoming"
+        number={3}
+        label="Brand details"
+      />
+      <StepIndicator
+        compact
+        hasLabel={false}
+        state="current"
+        number={2}
+        label="Brand details"
+      />
     </Flex>
   ),
 };

@@ -5,8 +5,8 @@
   box-shadow: inset 0 0 0 var(--sds-size-stroke-border)
     var(--sds-color-border-default-default);
   display: inline-flex;
-  gap: var(--sds-size-space-300);
-  padding: var(--sds-size-space-200) var(--sds-size-space-300);
+  gap: var(--sds-size-space-200);
+  padding: var(--sds-size-space-200);
 }
 
 .media-chip-icon {
@@ -20,7 +20,10 @@
 
 .media-chip-audio .media-chip-icon {
   background-color: var(--sds-color-background-brand-default);
-  --icon-color: var(--sds-color-icon-brand-on-brand);
+
+  .icon {
+    --icon-color: var(--sds-color-icon-brand-on-brand);
+  }
 }
 
 .media-chip-document .media-chip-icon {

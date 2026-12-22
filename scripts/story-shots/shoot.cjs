@@ -4,8 +4,11 @@
 // Needs the `playwright` package and its Chromium, which are not dependencies
 // of this repo: run it in the Playwright Docker image (see AGENTS.md).
 //
-// Usage: node scripts/story-shots/shoot.cjs --dir dist/storybook --out /shots [--filter <regex on story id>]
-const http = require("node:http");
+// Usage: node scripts/story-shots/shoot.cjs --dir dist/storybook --out /shots [--filter <story id prefixes>]
+//
+// --filter takes one or more story id prefixes separated by commas, for
+// example `--filter molecules-stepper,templates-`. It is compared as plain
+// text, never as a pattern.
 const fs = require("node:fs");
 const path = require("node:path");
 const { chromium } = require("playwright");
@@ -16,36 +19,48 @@ const arg = (name, fallback) => {
 };
 const dir = path.resolve(arg("dir", "dist/storybook"));
 const out = path.resolve(arg("out", "story-shots"));
-const filter = new RegExp(arg("filter", "."));
+const prefixes = arg("filter", "").split(",").map((p) => p.trim()).filter(Boolean);
+const wanted = (id) => prefixes.length === 0 || prefixes.some((p) => id.startsWith(p));
 const width = Number(arg("width", "1280"));
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2" };
-const server = http.createServer((req, res) => {
-  const file = path.join(dir, decodeURIComponent(new URL(req.url, "http://x").pathname));
-  if (!file.startsWith(dir) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
-    res.writeHead(404).end();
-    return;
+
+// The build is served to the browser by answering its requests from a fixed
+// list of the files in the build folder, made once up front. A request can
+// only ever name one of those files; nothing is opened by a path taken from
+// the request, and no network server is started. Requests to other origins
+// (the web fonts the preview links to) go out as usual.
+const ORIGIN = "http://storybook.test";
+const files = new Map();
+const collect = (folder, prefix) => {
+  for (const name of fs.readdirSync(folder)) {
+    const full = path.join(folder, name);
+    if (fs.statSync(full).isDirectory()) collect(full, `${prefix}${name}/`);
+    else files.set(`${prefix}${name}`, full);
   }
-  res.writeHead(200, { "content-type": TYPES[path.extname(file)] || "application/octet-stream" });
-  fs.createReadStream(file).pipe(res);
-});
+};
+collect(dir, "/");
 
 (async () => {
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  const base = `http://127.0.0.1:${server.address().port}`;
   const index = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8"));
-  const stories = Object.values(index.entries).filter((e) => e.type === "story" && filter.test(e.id));
+  const stories = Object.values(index.entries).filter((e) => e.type === "story" && wanted(e.id));
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch();
+  const context = await browser.newContext({ viewport: { width, height: 800 } });
+  await context.route(`${ORIGIN}/**`, (route) => {
+    const file = files.get(new URL(route.request().url()).pathname);
+    if (!file) return route.fulfill({ status: 404, body: "Not found" });
+    return route.fulfill({ path: file, contentType: TYPES[path.extname(file)] || "application/octet-stream" });
+  });
   const results = [];
   for (const story of stories) {
-    const page = await browser.newPage({ viewport: { width, height: 800 } });
+    const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e).slice(0, 300)));
     page.on("console", (m) => {
       if (m.type() === "error") errors.push(m.text().slice(0, 300));
     });
-    await page.goto(`${base}/iframe.html?id=${story.id}&viewMode=story`, { waitUntil: "networkidle" });
+    await page.goto(`${ORIGIN}/iframe.html?id=${story.id}&viewMode=story`, { waitUntil: "networkidle" });
     await page.waitForTimeout(300);
     const state = await page.evaluate(() => ({
       failed: document.body.classList.contains("sb-show-errordisplay") || document.body.classList.contains("sb-show-nopreview"),
@@ -59,7 +74,6 @@ const server = http.createServer((req, res) => {
     console.log(`${ok ? "ok  " : "FAIL"} ${story.id}${ok ? "" : " " + (state.message || errors[0] || (state.empty ? "rendered nothing" : ""))}`);
   }
   await browser.close();
-  server.close();
   fs.writeFileSync(path.join(out, "report.json"), JSON.stringify(results, null, 1));
   const failed = results.filter((r) => !r.ok);
   console.log(`\n${results.length - failed.length} of ${results.length} stories rendered without errors`);

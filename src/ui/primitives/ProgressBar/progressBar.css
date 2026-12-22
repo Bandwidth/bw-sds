@@ -1,5 +1,5 @@
 .progress-bar {
-  --progress-bar-fill-color: var(--sds-color-background-default-default-hover);
+  --progress-bar-fill-color: var(--sds-color-background-brand-default);
   display: flex;
   flex-direction: column;
   gap: var(--sds-size-space-100);
@@ -14,9 +14,9 @@
 }
 
 .progress-bar-track {
-  background-color: var(--sds-color-background-default-tertiary);
+  background-color: var(--sds-color-background-neutral-tertiary);
   border-radius: var(--sds-size-radius-full);
-  height: var(--sds-size-space-100);
+  height: var(--sds-size-space-200);
   overflow: hidden;
 }
 

@@ -5,26 +5,43 @@
 }
 
 .step-indicator-marker {
+  --step-indicator-size: calc(
+    var(--sds-size-space-600) + var(--sds-size-space-100)
+  );
   align-items: center;
   background-color: var(--sds-color-background-default-tertiary);
   border-radius: var(--sds-size-radius-full);
+  box-sizing: border-box;
   color: var(--sds-color-text-default-secondary);
   display: flex;
-  font: var(--sds-font-body-small-strong);
-  height: var(--sds-size-space-600);
+  flex: none;
+  font: var(--sds-font-body-small);
+  height: var(--step-indicator-size);
   justify-content: center;
-  width: var(--sds-size-space-600);
+  width: var(--step-indicator-size);
 }
 
 .step-indicator-label {
   color: var(--sds-color-text-default-secondary);
   font: var(--sds-font-body-small);
+  white-space: nowrap;
+}
+
+/* Text for screen readers only. */
+.step-indicator-hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
 }
 
 .step-indicator-current {
   .step-indicator-marker {
-    background-color: var(--sds-color-background-neutral-default);
-    color: var(--sds-color-text-neutral-on-neutral);
+    background-color: var(--sds-color-background-brand-default);
+    color: var(--sds-color-text-brand-on-brand);
+    font: var(--sds-font-body-small-strong);
   }
   .step-indicator-label {
     color: var(--sds-color-text-default-default);
@@ -35,9 +52,31 @@
 .step-indicator-complete {
   .step-indicator-marker {
     background-color: var(--sds-color-background-positive-default);
-    --icon-color: var(--sds-color-icon-positive-on-positive);
+
+    .icon {
+      --icon-color: var(--sds-color-icon-positive-on-positive);
+    }
   }
   .step-indicator-label {
     color: var(--sds-color-text-default-default);
+  }
+}
+
+/* Compact: a 24px marker with an outline, used in the TaskActionBar. */
+.step-indicator-compact {
+  .step-indicator-marker {
+    --step-indicator-size: var(--sds-size-space-600);
+    background-color: var(--sds-color-background-default-secondary);
+    border: var(--sds-size-stroke-border) solid
+      var(--sds-color-border-disabled-default);
+  }
+  &.step-indicator-current .step-indicator-marker {
+    background-color: var(--sds-color-background-default-default);
+    border-color: var(--sds-color-border-positive-secondary);
+    color: var(--sds-color-text-default-default);
+  }
+  &.step-indicator-complete .step-indicator-marker {
+    background-color: var(--sds-color-background-positive-default);
+    border-color: var(--sds-color-background-positive-default);
   }
 }

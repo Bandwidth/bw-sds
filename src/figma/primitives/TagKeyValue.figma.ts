@@ -1,6 +1,7 @@
 // url=<FIGMA_ATOMS_TAG_KEY_VALUE>
-// source=https://github.com/figma/sds/blob/main/src/ui/primitives/TagKeyValue/TagKeyValue.tsx
+// source=https://github.com/Bandwidth/bw-sds/blob/main/src/ui/primitives/TagKeyValue/TagKeyValue.tsx
 // component=TagKeyValue
+// Not mapped: "State": hover is an interaction state, the component handles it
 
 import figma from "figma";
 
