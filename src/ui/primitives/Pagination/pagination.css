@@ -10,3 +10,13 @@
   display: flex;
   gap: var(--sds-size-space-200);
 }
+
+/* Previous and Next keep the subtle look when disabled: no fill, half
+   opacity, as Figma draws them. The filled disabled look of Button would read
+   as a different control here. */
+.button.pagination-link[data-disabled] {
+  --button-background-color: transparent;
+  --button-border-color: transparent;
+  --button-color: var(--sds-color-text-default-secondary);
+  opacity: 0.5;
+}
