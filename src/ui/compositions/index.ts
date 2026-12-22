@@ -10,3 +10,7 @@ export * from "./Sections/Panels";
 export * from "./Lighthouse/Molecules";
 export * from "./Lighthouse/Organisms";
 export * from "./Lighthouse/Templates";
+export * from "./Lighthouse/Shell";
+export * from "./Lighthouse/OverlayPanel";
+export * from "./Lighthouse/FilterPanel";
+export * from "./Lighthouse/DashboardWidget";
