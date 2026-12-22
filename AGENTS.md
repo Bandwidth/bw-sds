@@ -111,7 +111,7 @@ Three scripts keep the pairing honest. None needs a Figma access token.
     -v "$PWD":"$PWD":ro -w "$PWD" -v <storybook build>:"$PWD"/dist:ro \
     -v <volume with `npm i playwright@1.56.1`>:/tools -v <output dir>:/shots \
     mcr.microsoft.com/playwright:v1.56.1-noble \
-    node scripts/story-shots/shoot.cjs --dir dist/storybook --out /shots --filter '^molecules-'
+    node scripts/story-shots/shoot.cjs --dir dist/storybook --out /shots --filter molecules-
   ```
 
 Two rules the coverage check enforces on every `.figma.ts`:
