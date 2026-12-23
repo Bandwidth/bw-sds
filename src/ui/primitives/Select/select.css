@@ -12,11 +12,12 @@
   border-radius: var(--sds-size-radius-200);
   color: var(--select-text-color);
   display: flex;
+  /* Figma: the value of a Select Field is one line of 16 with 12 above and
+     below it, 40 in all. */
+  font: var(--sds-font-single-line-body-base);
   gap: var(--sds-size-space-200);
-  padding: calc(var(--sds-size-space-300) - var(--sds-size-stroke-border) * 2)
-    var(--sds-size-space-300)
-    calc(var(--sds-size-space-300) - var(--sds-size-stroke-border) * 2)
-    var(--sds-size-space-400);
+  padding: var(--sds-size-space-300) var(--sds-size-space-300)
+    var(--sds-size-space-300) var(--sds-size-space-400);
   position: relative;
   justify-content: space-between;
   width: 100%;

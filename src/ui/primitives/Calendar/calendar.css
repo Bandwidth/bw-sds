@@ -75,10 +75,6 @@
 .calendar-month-field .select,
 .calendar-year-field .select {
   padding: var(--sds-size-space-150);
-
-  > .select-value {
-    line-height: 1;
-  }
 }
 
 .calendar-grid {

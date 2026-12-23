@@ -446,12 +446,21 @@ async function processStyleJSON(data, variablesLookup) {
         fontFamily,
         fontWeight,
         fontStyle = "normal",
+        lineHeight,
       } = style;
 
+      // A text style in Figma has a line height. Without it in the
+      // shorthand, `font` resets `line-height` to the font's own.
+      const size = [valueFromPossibleVariable(fontSize)];
+      if (lineHeight?.unit === "PERCENT") {
+        size.push(lineHeight.value / 100);
+      } else if (lineHeight?.unit === "PIXELS") {
+        size.push(`${lineHeight.value / 16}rem`);
+      }
       const css = [
         valueFromPossibleVariable(fontStyle),
         valueFromPossibleVariable(fontWeight),
-        valueFromPossibleVariable(fontSize),
+        size.join("/"),
         valueFromPossibleVariable(fontFamily),
       ].join(" ");
       text.push(

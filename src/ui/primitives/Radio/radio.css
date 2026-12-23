@@ -57,7 +57,8 @@
   column-gap: var(--sds-size-space-400);
   display: grid;
   grid-template-columns: var(--sds-size-space-300) 1fr;
-  row-gap: var(--sds-size-space-100);
+  /* Figma: the description sits directly under the label, 22 and 22. */
+  row-gap: 0;
   width: 100%;
 
   > .radio {

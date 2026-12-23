@@ -74,6 +74,7 @@ function fileRESTResponseToStylesJSON(response) {
                 : node.style.italic
                   ? "italic"
                   : "normal",
+              lineHeight: lineHeightOf(node.style),
             };
           } else if (styleType === "effect") {
             styles[styleId].type = "EFFECT";
@@ -91,6 +92,23 @@ function fileRESTResponseToStylesJSON(response) {
       );
     }
   }
+}
+
+/**
+ * The line height of a text node, in the shape the Plugin API gives it.
+ * Nothing for "auto", which is the font's own line height.
+ */
+function lineHeightOf(style) {
+  if (style.lineHeightUnit === "FONT_SIZE_%") {
+    return {
+      unit: "PERCENT",
+      value: Math.round(style.lineHeightPercentFontSize * 100) / 100,
+    };
+  }
+  if (style.lineHeightUnit === "PIXELS") {
+    return { unit: "PIXELS", value: style.lineHeightPx };
+  }
+  return undefined;
 }
 
 function variablesRESTResponseToVariablesJSON(response, nameSpace) {

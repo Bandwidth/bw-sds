@@ -14,7 +14,11 @@
       "type": "VARIABLE_ALIAS",
       "id": "VariableID:66:10190"
     },
-    "fontStyle": "normal"
+    "fontStyle": "normal",
+    "lineHeight": {
+      "unit": "PERCENT",
+      "value": 120
+    }
   },
   {
     "type": "TEXT",
@@ -31,7 +35,11 @@
       "type": "VARIABLE_ALIAS",
       "id": "VariableID:58:8572"
     },
-    "fontStyle": "normal"
+    "fontStyle": "normal",
+    "lineHeight": {
+      "unit": "PERCENT",
+      "value": 120
+    }
   },
   {
     "type": "TEXT",
@@ -48,7 +56,11 @@
       "type": "VARIABLE_ALIAS",
       "id": "VariableID:66:10178"
     },
-    "fontStyle": "normal"
+    "fontStyle": "normal",
+    "lineHeight": {
+      "unit": "PERCENT",
+      "value": 120
+    }
   },
   {
     "type": "TEXT",
@@ -65,7 +77,11 @@
       "type": "VARIABLE_ALIAS",
       "id": "VariableID:66:10187"
     },
-    "fontStyle": "normal"
+    "fontStyle": "normal",
+    "lineHeight": {
+      "unit": "PERCENT",
+      "value": 120
+    }
   },
   {
     "type": "TEXT",
@@ -82,7 +98,11 @@
       "type": "VARIABLE_ALIAS",
       "id": "VariableID:2103:22310"
     },
-    "fontStyle": "normal"
+    "fontStyle": "normal",
+    "lineHeight": {
+      "unit": "PERCENT",
+      "value": 120
+    }
   },
   {
     "type": "TEXT",
@@ -99,7 +119,11 @@
       "type": "VARIABLE_ALIAS",
       "id": "VariableID:66:10181"
     },
-    "fontStyle": "normal"
+    "fontStyle": "normal",
+    "lineHeight": {
+      "unit": "PERCENT",
+      "value": 140
+    }
   },
   {
     "type": "TEXT",
@@ -116,7 +140,11 @@
       "type": "VARIABLE_ALIAS",
       "id": "VariableID:66:14844"
     },
-    "fontStyle": "normal"
+    "fontStyle": "normal",
+    "lineHeight": {
+      "unit": "PERCENT",
+      "value": 140
+    }
   },
   {
     "type": "TEXT",
@@ -132,6 +160,10 @@
     "fontStyle": {
       "type": "VARIABLE_ALIAS",
       "id": "VariableID:66:14846"
+    },
+    "lineHeight": {
+      "unit": "PERCENT",
+      "value": 140
     }
   },
   {
@@ -149,7 +181,11 @@
       "type": "VARIABLE_ALIAS",
       "id": "VariableID:66:10181"
     },
-    "fontStyle": "normal"
+    "fontStyle": "normal",
+    "lineHeight": {
+      "unit": "PERCENT",
+      "value": 140
+    }
   },
   {
     "type": "TEXT",
@@ -166,7 +202,11 @@
       "type": "VARIABLE_ALIAS",
       "id": "VariableID:66:10181"
     },
-    "fontStyle": "normal"
+    "fontStyle": "normal",
+    "lineHeight": {
+      "unit": "PERCENT",
+      "value": 140
+    }
   },
   {
     "type": "TEXT",
@@ -183,7 +223,11 @@
       "type": "VARIABLE_ALIAS",
       "id": "VariableID:66:14844"
     },
-    "fontStyle": "normal"
+    "fontStyle": "normal",
+    "lineHeight": {
+      "unit": "PERCENT",
+      "value": 140
+    }
   },
   {
     "type": "TEXT",
@@ -200,7 +244,11 @@
       "type": "VARIABLE_ALIAS",
       "id": "VariableID:66:10181"
     },
-    "fontStyle": "normal"
+    "fontStyle": "normal",
+    "lineHeight": {
+      "unit": "PERCENT",
+      "value": 100
+    }
   },
   {
     "type": "TEXT",
@@ -217,7 +265,11 @@
       "type": "VARIABLE_ALIAS",
       "id": "VariableID:66:10184"
     },
-    "fontStyle": "normal"
+    "fontStyle": "normal",
+    "lineHeight": {
+      "unit": "PERCENT",
+      "value": 130
+    }
   },
   {
     "type": "TEXT",
@@ -234,7 +286,11 @@
       "type": "VARIABLE_ALIAS",
       "id": "VariableID:66:14844"
     },
-    "fontStyle": "normal"
+    "fontStyle": "normal",
+    "lineHeight": {
+      "unit": "PERCENT",
+      "value": 100
+    }
   },
   {
     "type": "TEXT",
@@ -251,7 +307,11 @@
       "type": "VARIABLE_ALIAS",
       "id": "VariableID:9:11183"
     },
-    "fontStyle": "normal"
+    "fontStyle": "normal",
+    "lineHeight": {
+      "unit": "PERCENT",
+      "value": 140
+    }
   },
   {
     "type": "TEXT",
@@ -268,7 +328,11 @@
       "type": "VARIABLE_ALIAS",
       "id": "VariableID:9:11186"
     },
-    "fontStyle": "normal"
+    "fontStyle": "normal",
+    "lineHeight": {
+      "unit": "PERCENT",
+      "value": 140
+    }
   },
   {
     "key": "41bfc984ba768095400f8a022edd454968162c94",
