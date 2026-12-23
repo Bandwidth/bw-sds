@@ -34,6 +34,7 @@ function slotProp(name: string, snippet: unknown) {
 const state = instance.getEnum("State", {
   Default: undefined,
   Provisioning: "provisioning",
+  "Provisioning failed": "provisioning-failed",
   Loading: "loading",
   Error: "error",
 });
@@ -49,10 +50,14 @@ const hasActionBar = instance.getBoolean("Has action bar");
 const content = instance.getSlot("Content");
 
 // Loading shows a skeleton and Error an Empty state in place of the regions,
-// so only the Default and Provisioning states emit them.
-const hasRegions = !state || state === "provisioning";
-// The Provisioning variant always shows its notification.
-const showNotification = state === "provisioning" || hasNotification;
+// so only the Default state and the two Provisioning states emit them.
+const isProvisioning =
+  state === "provisioning" || state === "provisioning-failed";
+const hasRegions = !state || isProvisioning;
+// The Provisioning variants always show their notification. On Provisioning
+// failed it is the alert with the "Try again" button, printed by the
+// Notification's own file.
+const showNotification = isProvisioning || hasNotification;
 // Focused views: the Tabs, then the optional "more views" button and the
 // optional country view select.
 const hasViews = hasRegions && hasFocusedViews;

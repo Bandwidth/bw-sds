@@ -50,3 +50,70 @@
   flex-direction: column;
   gap: var(--sds-size-space-300);
 }
+
+/* Figma "State": Loading, Empty and Error take the room of the content. */
+.dashboard-widget-chart {
+  --dashboard-widget-state-height: 10rem;
+}
+.dashboard-widget-list {
+  --dashboard-widget-state-height: 12.5rem;
+}
+.dashboard-widget-content-loading {
+  box-sizing: border-box;
+  min-height: var(--dashboard-widget-state-height);
+
+  .skeleton-block {
+    flex: 1;
+    height: auto;
+  }
+}
+/* The lines of a list: one per row, each a different length. */
+.dashboard-widget-list .dashboard-widget-content-loading {
+  gap: 1.75rem;
+  padding-top: 0.875rem;
+
+  .skeleton:nth-child(2) {
+    width: 80%;
+  }
+  .skeleton:nth-child(3) {
+    width: 90%;
+  }
+  .skeleton:nth-child(4) {
+    width: 70%;
+  }
+  .skeleton:nth-child(5) {
+    width: 85%;
+  }
+}
+.dashboard-widget-content-message {
+  align-items: center;
+  gap: var(--sds-size-space-100);
+  justify-content: center;
+  min-height: var(--dashboard-widget-state-height);
+  text-align: center;
+}
+.dashboard-widget-retry {
+  margin-top: var(--sds-size-space-300);
+}
+/* Metric: a block where the value goes and a line where the change goes. */
+.dashboard-widget-metric-loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-200);
+
+  .skeleton-block {
+    height: 1.5rem;
+    margin-block: 0.15625rem;
+    width: 7.5rem;
+  }
+  .skeleton-text-line {
+    margin-block: var(--sds-size-space-100);
+    width: 9.375rem;
+  }
+}
+/* Metric, Error: the retry reads as a Text Link and is a button. */
+.dashboard-widget-retry-link {
+  background: none;
+  border: 0;
+  padding: 0;
+}

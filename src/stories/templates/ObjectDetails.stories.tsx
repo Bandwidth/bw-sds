@@ -17,6 +17,7 @@ import { Flex } from "layout";
 import {
   AccountPath,
   Button,
+  ButtonDanger,
   ButtonGroup,
   Country,
   IconButton,
@@ -84,7 +85,13 @@ type StoryArgs = {
 };
 type Story = StoryObj<StoryArgs>;
 
-const states: State[] = ["default", "provisioning", "loading", "error"];
+const states: State[] = [
+  "default",
+  "provisioning",
+  "provisioning-failed",
+  "loading",
+  "error",
+];
 const defaults: StoryArgs = {
   state: "default",
   showAnnotations: true,
@@ -106,6 +113,16 @@ export const ObjectDetails: Story = {
 export const ObjectDetailsProvisioning: Story = {
   name: "Object Details (provisioning)",
   args: { ...defaults, state: "provisioning" },
+  render: (args) => <ObjectDetailsExample {...args} />,
+};
+/**
+ * Provisioning did not finish. The status region shows Failed and the reason,
+ * an alert says what to do and holds the button that tries again, and the
+ * content stays dimmed and locked as it is while provisioning.
+ */
+export const ObjectDetailsProvisioningFailed: Story = {
+  name: "Object Details (provisioning failed)",
+  args: { ...defaults, state: "provisioning-failed" },
   render: (args) => <ObjectDetailsExample {...args} />,
 };
 export const ObjectDetailsLoading: Story = {
@@ -137,6 +154,8 @@ function ObjectDetailsExample({
   hasActionBar,
 }: StoryArgs) {
   const isProvisioning = state === "provisioning";
+  const isFailed = state === "provisioning-failed";
+  const isLocked = isProvisioning || isFailed;
   if (state === "error") {
     return (
       <TemplateObjectDetails
@@ -169,8 +188,10 @@ function ObjectDetailsExample({
           path={<AccountPath levels={["Parent account", "Account"]} />}
           actions={
             <ButtonGroup align="end">
-              <Button variant="neutral">Secondary action</Button>
-              <Button>Primary action</Button>
+              <Button variant="neutral" isDisabled={isLocked}>
+                Secondary action
+              </Button>
+              <Button isDisabled={isLocked}>Primary action</Button>
             </ButtonGroup>
           }
         >
@@ -198,21 +219,47 @@ function ObjectDetailsExample({
           <StatusRegion
             status={
               <StatusBadge
-                status={isProvisioning ? "provisioning" : "pending"}
+                status={
+                  isFailed
+                    ? "failed"
+                    : isProvisioning
+                      ? "provisioning"
+                      : "pending"
+                }
               />
             }
             action={<TextLink href="#">View history</TextLink>}
           >
-            <ProgressBar
-              aria-label="Progress"
-              value={25}
-              status="Provisioning messaging…"
-            />
+            {isFailed ? (
+              <ProgressBar
+                aria-label="Progress"
+                value={13}
+                state="failed"
+                status="Provisioning failed. Nothing was changed. Try again, or contact support if it keeps failing."
+              />
+            ) : (
+              <ProgressBar
+                aria-label="Progress"
+                value={25}
+                status="Provisioning messaging…"
+              />
+            )}
           </StatusRegion>
         )
       }
       notification={
-        isProvisioning ? (
+        isFailed ? (
+          <Notification variant="alert" icon={<IconInfo size="20" />}>
+            <TextStrong>Provisioning failed</TextStrong>
+            <Text>
+              Say why it failed and what to do next. Settings that depend on
+              this service stay locked until provisioning succeeds.
+            </Text>
+            <ButtonDanger size="small" onPress={() => {}}>
+              Try again
+            </ButtonDanger>
+          </Notification>
+        ) : isProvisioning ? (
           <Notification variant="message" icon={<IconInfo size="20" />}>
             <TextStrong>Some settings are unavailable</TextStrong>
             <Text>

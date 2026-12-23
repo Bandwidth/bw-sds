@@ -17,6 +17,10 @@ import {
   useEffect,
   useRef,
 } from "react";
+import {
+  DashboardWidgetStateContext,
+  type DashboardWidgetState,
+} from "./dashboardWidgetState";
 import "./lighthouse.css";
 import { OverlayPanel } from "./OverlayPanel";
 import {
@@ -190,6 +194,7 @@ export function TemplateObjectCollection({
 export type TemplateObjectDetailsState =
   | "default"
   | "provisioning"
+  | "provisioning-failed"
   | "loading"
   | "error";
 export type TemplateObjectDetailsProps = TemplateBase & {
@@ -199,7 +204,8 @@ export type TemplateObjectDetailsProps = TemplateBase & {
   status?: ReactNode;
   /**
    * Page-level message under the status region, usually a Notification, for
-   * example while the object is provisioning.
+   * example while the object is provisioning. When provisioning failed it is
+   * an alert that says why, with the button that tries again.
    */
   notification?: ReactNode;
   /** Focused views, usually Tabs. Region 3. */
@@ -213,7 +219,10 @@ export type TemplateObjectDetailsProps = TemplateBase & {
   /**
    * Which state the object is in. The page decides. In `loading` a skeleton
    * stands in for every region under the header. In `error` (bw-sds only)
-   * only the children show: an EmptyState that says what went wrong.
+   * only the children show: an EmptyState that says what went wrong. In
+   * `provisioning` and `provisioning-failed` (the second is bw-sds only) the
+   * widgets and the view content are dimmed and cannot be used until the
+   * object is ready; the status region and the notification say where it is.
    */
   state?: TemplateObjectDetailsState;
   /**
@@ -241,6 +250,10 @@ export function TemplateObjectDetails({
   className,
   ...shell
 }: TemplateObjectDetailsProps) {
+  // `inert` keeps pointer, keyboard and screen readers out of what is dimmed.
+  // React 18 has no type for it and passes the empty string through.
+  const isLocked = state === "provisioning" || state === "provisioning-failed";
+  const locked = isLocked ? { inert: "" } : undefined;
   const region = (name: keyof typeof objectDetailsNotes, content: ReactNode) =>
     isSlotFilled(content) && (
       <div
@@ -274,9 +287,11 @@ export function TemplateObjectDetails({
               {notification}
               {region("Focused views", views)}
               {isSlotFilled(widgets) && (
-                <div className="template-widgets">{widgets}</div>
+                <div className="template-widgets" {...locked}>
+                  {widgets}
+                </div>
               )}
-              <div className="template-view-content">
+              <div className="template-view-content" {...locked}>
                 <div
                   className="template-view-main template-region"
                   data-region="Main column"
@@ -343,7 +358,7 @@ function TemplateObjectDetailsSkeleton() {
  * Figma: "Template - Dashboard" (5036:5906). A page of widgets on a grid of
  * 12 columns that the customer can rearrange.
  */
-export type TemplateDashboardState = "view" | "customize";
+export type TemplateDashboardState = "view" | "customize" | "loading" | "empty";
 export type TemplateDashboardProps = TemplateBase & {
   /** PageHeader. */
   header: ReactNode;
@@ -362,7 +377,12 @@ export type TemplateDashboardProps = TemplateBase & {
    * the `customize` state.
    */
   customizePanel?: ReactNode;
-  /** Whether the dashboard is being viewed or customized. The page decides. */
+  /**
+   * Whether the dashboard is being viewed or customized. The page decides.
+   * `loading` and `empty` (both bw-sds only) are the view while its data is
+   * on the way, or when there is none yet: every DashboardWidget inside takes
+   * that state unless it sets its own.
+   */
   state?: TemplateDashboardState;
 };
 export function TemplateDashboard({
@@ -374,6 +394,8 @@ export function TemplateDashboard({
   className,
   ...shell
 }: TemplateDashboardProps) {
+  const widgetState: DashboardWidgetState | undefined =
+    state === "loading" || state === "empty" ? state : undefined;
   return (
     <AppShell
       {...shell}
@@ -383,7 +405,14 @@ export function TemplateDashboard({
     >
       {header}
       {notification}
-      <div className="template-dashboard-grid">{children}</div>
+      <div
+        className="template-dashboard-grid"
+        aria-busy={state === "loading" || undefined}
+      >
+        <DashboardWidgetStateContext.Provider value={widgetState}>
+          {children}
+        </DashboardWidgetStateContext.Provider>
+      </div>
     </AppShell>
   );
 }
