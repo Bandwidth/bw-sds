@@ -614,6 +614,15 @@
   }
 }
 
+/* Provisioning, and provisioning failed: what cannot be used yet is dimmed. */
+.template-object-details[data-state="provisioning"],
+.template-object-details[data-state="provisioning-failed"] {
+  .template-widgets,
+  .template-view-content {
+    opacity: 0.45;
+  }
+}
+
 /* Dashboard: 12 columns, 24px apart. */
 .template-dashboard-grid {
   display: grid;

@@ -1,0 +1,96 @@
+/* Figma: the "Table actions" row of "Data table" (5050:8781). */
+.data-table-actions {
+  align-items: center;
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--sds-size-space-200) var(--sds-size-space-300);
+}
+/* Drawn 52 high with a 36 by 36 button: Figma's small Icon Button holds a
+   20 icon, the repo's a 14 one. */
+.data-table-actions .icon-button > .icon {
+  --icon-diameter: var(--sds-typography-scale-04);
+}
+
+.table-actions-menu {
+  outline: none;
+}
+
+/* Figma: "Table action columns" (5806:19846). */
+.table-action-columns {
+  background: var(--sds-color-background-default-default);
+  border: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+  border-radius: var(--sds-size-radius-200);
+  box-shadow: var(--sds-effects-shadows-drop-shadow-300);
+  box-sizing: border-box;
+  color: var(--sds-color-text-default-default);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-size-space-200);
+  padding: var(--sds-size-space-300);
+  width: 17.5rem;
+}
+.table-action-columns-list {
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+.table-action-columns-item {
+  align-items: center;
+  border-radius: var(--sds-size-radius-100);
+  display: flex;
+  gap: var(--sds-size-space-200);
+  outline: none;
+  padding: var(--sds-size-space-150) 0;
+
+  &[data-focus-visible] {
+    box-shadow: 0 0 0 var(--global-focus-ring-size)
+      var(--global-focus-ring-color);
+  }
+  &[data-allows-dragging]:not([data-disabled]) {
+    cursor: grab;
+  }
+  &[data-dragging] {
+    opacity: 0.5;
+  }
+}
+.table-action-columns-handle {
+  background: none;
+  border: 0;
+  border-radius: var(--sds-size-radius-100);
+  display: flex;
+  flex: none;
+  height: var(--sds-typography-scale-04);
+  outline: none;
+  padding: 0;
+  width: var(--sds-typography-scale-04);
+
+  &[data-focus-visible] {
+    box-shadow: 0 0 0 var(--global-focus-ring-size)
+      var(--global-focus-ring-color);
+  }
+  /* A locked column has no handle, and keeps the handle's space. */
+  &[data-disabled] {
+    visibility: hidden;
+  }
+}
+.table-action-columns-handle .icon {
+  --icon-color: var(--sds-color-icon-default-default);
+}
+.table-action-columns-label {
+  font: var(--sds-font-body-base);
+}
+/* The heading and the labels are drawn 22 high (140% of 16, which Figma
+   rounds down), so the five rows and the heading make the menu 226 high. */
+.table-action-columns .text-body-strong,
+.table-action-columns .label,
+.table-action-columns-label {
+  line-height: 1.375;
+}
+.table-action-columns-drop-indicator {
+  outline: var(--sds-size-stroke-border) solid transparent;
+
+  &[data-drop-target] {
+    outline-color: var(--sds-color-border-brand-default);
+  }
+}

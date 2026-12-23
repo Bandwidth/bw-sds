@@ -35,6 +35,7 @@ export * from "./StepIndicator/StepIndicator";
 export * from "./Switch/Switch";
 export * from "./Tab/Tab";
 export * from "./Table/Table";
+export * from "./Table/TableColumnArranger";
 export * from "./Tag/Tag";
 export * from "./TagKeyValue/TagKeyValue";
 export * from "./Text/Text";

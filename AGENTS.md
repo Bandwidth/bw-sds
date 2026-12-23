@@ -125,7 +125,7 @@ Two rules the coverage check enforces on every `.figma.ts`:
 
 ### Current coverage
 
-Every component and component set on the Atomic page (163: atoms, molecules, organisms, the seven templates and the page) has a React export, a story at its Figma level and a `.figma.ts` whose reads match the Figma properties. `npm run coverage` prints the count and names anything that falls behind; do not keep a list here.
+Every component and component set on the Atomic page (164: atoms, molecules, organisms, the seven templates and the page) has a React export, a story at its Figma level and a `.figma.ts` whose reads match the Figma properties. `npm run coverage` prints the count and names anything that falls behind; do not keep a list here.
 
 `figma connect publish` sends the files to Figma. `.github/workflows/figma-publish.yml` runs it when `main` changes, if the repository has the `FIGMA_ACCESS_TOKEN` secret; otherwise it is run by hand. Don't create a mapping for a component that has no code. Build the code first.
 
