@@ -1,7 +1,8 @@
 .table {
   --table-cell-border-right-thickness: 0;
-  --table-cell-padding-x: var(--sds-size-space-200);
-  --table-cell-padding-y: var(--sds-size-space-400);
+  /* Figma: a Table cell (5132:15115) has 12 on every side. */
+  --table-cell-padding-x: var(--sds-size-space-300);
+  --table-cell-padding-y: var(--sds-size-space-300);
   border-collapse: collapse;
   border-spacing: 0;
   width: 100%;

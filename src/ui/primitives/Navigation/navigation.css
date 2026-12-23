@@ -25,6 +25,8 @@
   border-radius: var(--border-radius);
   color: var(--sds-color-text-default-default);
   cursor: pointer;
+  /* Figma: Navigation Pill is one line of 16, 32 high. */
+  font: var(--sds-font-single-line-body-base);
   padding: var(--sds-size-space-200);
   position: relative;
 
@@ -107,11 +109,12 @@
     flex-direction: row;
   }
 
+  /* Figma: the label of a Navigation Button is one line, 14 or 16 high. */
   &.navigation-button-size-small {
-    font: var(--sds-font-body-small-strong);
+    font: var(--sds-font-single-line-body-small-strong);
   }
 
   &.navigation-button-size-medium {
-    font: var(--sds-font-body-base);
+    font: var(--sds-font-single-line-body-base);
   }
 }

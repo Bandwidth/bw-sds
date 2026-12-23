@@ -1,11 +1,8 @@
+/* Each text style brings its Figma line height in its font token: 140% for
+   body, 120% for headings, 130% for code. `lineHeight="body"` is that, so it
+   needs no rule. */
 .text-body-base {
   font: var(--sds-font-body-base);
-}
-.text-line-height-single {
-  line-height: 1;
-}
-.text-line-height-body {
-  line-height: var(--global-line-height-body);
 }
 .text-body-small {
   font: var(--sds-font-body-small);
@@ -18,6 +15,11 @@
 }
 .text-body-emphasis {
   font: var(--sds-font-body-emphasis);
+}
+/* `lineHeight="single"`: after the styles above, because `font` sets the
+   line height too and the later rule wins. */
+.text-line-height-single {
+  line-height: 1;
 }
 
 .text-body-link {

@@ -55,6 +55,8 @@
 
   .accordion-item-indicator {
     --icon-fill: var(--sds-color-icon-default-default);
+    /* As tall as its icon, whatever the line height of the title. */
+    display: flex;
   }
 
   .accordion-item-content {

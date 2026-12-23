@@ -1,6 +1,8 @@
 .checkbox {
   --checkbox-background: var(--sds-color-background-default-default);
-  --checkbox-border: var(--sds-color-border-default-default);
+  /* Figma: Checkbox Field (9762:1441) draws the unchecked box with
+     Border/Brand/Tertiary. */
+  --checkbox-border: var(--sds-color-border-brand-tertiary);
   --checkbox-icon: var(--sds-color-icon-brand-on-brand);
   --checkbox-border-radius: var(--sds-size-radius-100);
   align-items: center;
@@ -77,7 +79,8 @@
   column-gap: var(--sds-size-space-400);
   display: grid;
   grid-template-columns: var(--sds-size-space-300) 1fr;
-  row-gap: var(--sds-size-space-100);
+  /* Figma: the description sits directly under the label, 22 and 22. */
+  row-gap: 0;
   width: 100%;
 
   > .checkbox {
@@ -98,12 +101,10 @@
   }
 }
 
-.checkbox-field[data-disabled] > .label {
-  --checkbox-field-label-color: var(--sds-color-text-disabled-default);
-}
-
+/* Figma: a disabled Checkbox Field (9762:1441) keeps the colour of its
+   label. Its description keeps its colour too and is drawn at half opacity. */
 .checkbox-field[data-disabled] > .description {
-  --checkbox-field-description-color: var(--sds-color-text-disabled-default);
+  opacity: 0.5;
 }
 
 .checkbox-field[data-disabled] {

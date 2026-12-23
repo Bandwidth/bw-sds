@@ -95,10 +95,6 @@
   display: flex;
   gap: var(--sds-size-space-200);
 }
-/* Figma puts a 20px icon in a small icon button; button.css sets 14px. */
-.ai-chat-box-footer .icon-button > .icon {
-  --icon-diameter: var(--sds-typography-scale-04);
-}
 
 /* AI Chat -> User message and AI Chat -> Chat Response */
 .ai-chat-user-message,
@@ -213,10 +209,6 @@
   position: absolute;
   right: var(--sds-size-space-200);
   top: var(--sds-size-space-200);
-
-  > .icon {
-    --icon-diameter: var(--sds-typography-scale-04);
-  }
 }
 
 /* AI -> Conversation */

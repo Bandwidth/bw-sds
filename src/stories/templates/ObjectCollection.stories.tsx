@@ -15,8 +15,10 @@ import {
   TemplateObjectCollection,
   type TemplateObjectCollectionProps,
 } from "compositions";
+import { IconMoreHorizontal } from "icons";
 import {
   Button,
+  IconButton,
   InputField,
   Pagination,
   PaginationGap,
@@ -32,6 +34,7 @@ import {
   TabList,
   TableBody,
   TableCell,
+  TableColumn,
   TableHead,
   TableRow,
   Tabs,
@@ -328,7 +331,6 @@ function ObjectCollectionExample({
           selectionMode="multiple"
           defaultSelectedKeys={hasSelection ? ["Item one", "Item two"] : []}
           isLoading={state === "loading"}
-          skeleton={{ cols: extraColumn ? 4 : 3 }}
           sortDescriptor={sort}
           onSortChange={setSort}
         >
@@ -347,6 +349,7 @@ function ObjectCollectionExample({
             <DataTableColumn id="three" allowsSorting>
               Column header
             </DataTableColumn>
+            <TableColumn id="more" textValue="More" />
           </TableHead>
           <TableBody>
             {rows.map((name) => (
@@ -356,6 +359,11 @@ function ObjectCollectionExample({
                 <TableCell>Value</TableCell>
                 <TableCell>
                   <StatusBadge status="active" />
+                </TableCell>
+                <TableCell>
+                  <IconButton aria-label="More" size="small" variant="subtle">
+                    <IconMoreHorizontal />
+                  </IconButton>
                 </TableCell>
               </TableRow>
             ))}

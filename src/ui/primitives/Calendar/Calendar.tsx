@@ -54,10 +54,12 @@ export function CalendarMonthField({
   isDisabled,
 }: CalendarMonthFieldProps) {
   const { locale } = useLocale();
-  const formatter = new Intl.DateTimeFormat(locale, { month: "long" });
+  const longName = new Intl.DateTimeFormat(locale, { month: "long" });
+  const shortName = new Intl.DateTimeFormat(locale, { month: "short" });
   const months = Array.from({ length: 12 }, (_, i) => ({
     id: i + 1,
-    name: formatter.format(new Date(2000, i, 1)),
+    name: longName.format(new Date(2000, i, 1)),
+    shortName: shortName.format(new Date(2000, i, 1)),
   }));
   return (
     <SelectField
@@ -68,7 +70,17 @@ export function CalendarMonthField({
       isDisabled={isDisabled}
       onSelectionChange={(key) => key != null && onChange(Number(key))}
     >
-      {(month) => <SelectItem id={month.id}>{month.name}</SelectItem>}
+      {/* Figma draws the short name in the field ("Sep"), which is what
+          fits in it. The list shows the full name, and the full name is what
+          a screen reader gets in both places. */}
+      {(month) => (
+        <SelectItem id={month.id} textValue={month.name}>
+          <span aria-hidden="true" className="calendar-month-short">
+            {month.shortName}
+          </span>
+          <span className="calendar-month-long">{month.name}</span>
+        </SelectItem>
+      )}
     </SelectField>
   );
 }

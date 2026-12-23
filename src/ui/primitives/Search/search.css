@@ -23,12 +23,18 @@
 
 .search-input {
   border-radius: var(--sds-size-radius-full);
-  padding-right: calc(var(--sds-size-space-800) + var(--sds-size-space-100));
+  padding-right: calc(var(--sds-size-space-800) + var(--sds-size-space-200));
 }
 
 .search-icon {
   position: absolute;
   top: 50%;
-  right: var(--sds-size-space-100);
+  right: var(--sds-size-space-200);
   transform: translateY(-50%);
+}
+/* The button in the field is not Figma's Icon Button: Search (2236:14989)
+   draws a bare 16 icon, 16 from the end of the field. The button around it
+   is 32, so it sits 8 from the end. */
+.search-icon > .icon-button > .icon {
+  --icon-diameter: var(--sds-typography-scale-03);
 }
