@@ -28,12 +28,9 @@ const state = instance.getEnum("State", {
 const content = instance.getSlot("Content");
 
 // The texts are nested instances, read by layer name. Chart and List have a
-// Title and a Time range; Metric has a Label, a Value and a Change. `path`
-// names a frame the layer must be inside.
-function textOf(layerName: string, path?: string[]) {
-  const layer = path
-    ? instance.findInstance(layerName, { path })
-    : instance.findInstance(layerName);
+// Title and a Time range; Metric has a Label, a Value and a Change.
+function textOf(layerName: string) {
+  const layer = instance.findInstance(layerName);
   if (layer.type !== "INSTANCE") return undefined;
   return layer.getString("Text");
 }
@@ -43,22 +40,40 @@ const timeRange = isMetric ? undefined : textOf("Time range");
 const value = isMetric && !state ? textOf("Value") : undefined;
 const change = isMetric && !state ? textOf("Change") : undefined;
 
-// Empty and Error say what happened in place of the content. On a Chart or a
-// List the two lines sit in the Content slot, in a frame named after the
-// state; on a Metric they are the Value and Change layers. Loading has no
+// Empty and Error say what happened in place of the content. Loading has no
 // text: the component draws its skeletons.
+// On a Metric the two lines are the Value and Change layers. On a Chart or a
+// List they sit in the Content slot, as a Title and a Description. A lookup
+// with a parent path finds nothing inside a slot, so the Description is read
+// by its name alone, and the Title is the second layer of that name (the
+// first is the widget's own title). The component has the drawn first line
+// as its default, so `message` is printed only when the text is another one.
 const hasMessage = state === "empty" || state === "error";
-const stateFrame = [state === "empty" ? "Empty content" : "Error content"];
+const defaultMessage =
+  state === "error"
+    ? "Could not load this widget"
+    : type === "list"
+      ? "No items yet"
+      : "No data yet";
+function slotMessage() {
+  const titles = instance.findLayers(
+    (node) => node.type === "INSTANCE" && node.name === "Title",
+  );
+  const second = titles[1];
+  if (!second || second.type !== "INSTANCE") return undefined;
+  const text = second.getString("Text");
+  return text === defaultMessage || text === title ? undefined : text;
+}
 const message = !hasMessage
   ? undefined
   : isMetric
     ? textOf("Value")
-    : textOf("Title", stateFrame);
+    : slotMessage();
 const details = !hasMessage
   ? undefined
   : isMetric
     ? textOf("Change")
-    : textOf("Description", stateFrame);
+    : textOf("Description");
 // Error: the "Try again" button (a link on a Metric) shows when onRetry is
 // passed.
 const retry = state === "error" ? instance.findInstance("Retry") : undefined;
