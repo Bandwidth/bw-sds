@@ -8,15 +8,18 @@ import {
   TemplateOverlay,
   type TemplateOverlayProps,
 } from "compositions";
+import { IconMoreHorizontal } from "icons";
 import { Flex } from "layout";
 import {
   Button,
+  IconButton,
   PropertyField,
   SelectField,
   SelectItem,
   StatusBadge,
   TableBody,
   TableCell,
+  TableColumn,
   TableHead,
   TableRow,
   Text,
@@ -150,6 +153,7 @@ function OverlaysExample({ type }: { type: OverlayType }) {
             </DataTableColumn>
             <DataTableColumn id="two">Column header</DataTableColumn>
             <DataTableColumn id="three">Column header</DataTableColumn>
+            <TableColumn id="more" textValue="More" />
           </TableHead>
           <TableBody>
             {["Item one", "Item two", "Item three", "Item four"].map((name) => (
@@ -158,6 +162,11 @@ function OverlaysExample({ type }: { type: OverlayType }) {
                 <TableCell>Value</TableCell>
                 <TableCell>
                   <StatusBadge status="active" />
+                </TableCell>
+                <TableCell>
+                  <IconButton aria-label="More" size="small" variant="subtle">
+                    <IconMoreHorizontal />
+                  </IconButton>
                 </TableCell>
               </TableRow>
             ))}

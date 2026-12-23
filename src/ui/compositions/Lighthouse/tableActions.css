@@ -5,11 +5,6 @@
   justify-content: flex-end;
   padding: var(--sds-size-space-200) var(--sds-size-space-300);
 }
-/* Drawn 52 high with a 36 by 36 button: Figma's small Icon Button holds a
-   20 icon, the repo's a 14 one. */
-.data-table-actions .icon-button > .icon {
-  --icon-diameter: var(--sds-typography-scale-04);
-}
 
 .table-actions-menu {
   outline: none;

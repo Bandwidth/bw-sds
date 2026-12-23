@@ -2,6 +2,7 @@
   gap: var(--sds-size-space-200);
   justify-content: space-between;
   padding-block: var(--sds-size-space-100);
+  padding-inline-end: var(--sds-size-space-200);
 
   &[data-focus-within] {
     --input-border-color: var(--sds-color-border-brand-secondary);
@@ -9,10 +10,10 @@
 }
 
 /* The trigger in the field is not Figma's Icon Button: Date Picker Field
-   (4300:6892) draws the field 40 high. It keeps the 14 icon it had, in a 30
-   box, so the field does not grow. */
+   (4300:6892) draws a bare 16 icon, 16 from the end of a field 40 high. The
+   button around it is 32, so it sits 8 from the end and 4 from the edges. */
 .date-picker-group .date-picker-trigger > .icon {
-  --icon-diameter: var(--sds-typography-scale-02);
+  --icon-diameter: var(--sds-typography-scale-03);
 }
 
 .date-picker-input {
@@ -22,13 +23,11 @@
   width: auto;
 }
 
+/* The Calendar inside is the card: it has the padding, the border and the
+   radius. The popover only lifts it off the page. */
 .date-picker-popover {
-  background-color: var(--sds-color-background-default-default);
   border-radius: var(--sds-size-radius-400);
-  box-shadow:
-    0 0 0 var(--sds-size-stroke-border) var(--sds-color-border-default-default),
-    0 8px 24px rgb(0 0 0 / 0.12);
-  padding: var(--sds-size-space-400);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
 }
 
 .date-picker-dialog {
