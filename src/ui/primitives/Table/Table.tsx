@@ -1,6 +1,7 @@
 import { clsx } from "clsx";
 import { IconChevronDown, IconChevronUp } from "icons";
 import { Checkbox } from "primitives";
+import { Children, useContext, type ReactNode } from "react";
 import {
   Button as RACButton,
   Cell as RACCell,
@@ -20,6 +21,7 @@ import {
   type TableProps as RACTableProps,
 } from "react-aria-components";
 import "./table.css";
+import { TableColumnArrangerContext } from "./TableColumnArranger";
 
 type TableAlign = "start" | "center" | "right";
 
@@ -58,6 +60,22 @@ function TableSelection() {
       <Checkbox />
     </RACCheckbox>
   );
+}
+
+/** The columns or cells of a header or row, as the arranger leaves them. */
+function useArrangedColumns<T, C>(
+  columns: Iterable<T> | undefined,
+  children: C,
+): { columns: Iterable<T> | undefined; children: C | ReactNode[] } {
+  const arrange = useContext(TableColumnArrangerContext);
+  if (!arrange) return { columns, children };
+  return {
+    columns: columns && arrange(Array.from(columns)),
+    children:
+      typeof children === "function"
+        ? children
+        : arrange(Children.toArray(children as ReactNode)),
+  };
 }
 
 export type TableColumnProps = RACColumnProps & {
@@ -109,6 +127,7 @@ export function TableHead<T extends object>({
   const { selectionBehavior, selectionMode, allowsDragging } =
     useTableOptions();
   const classNames = clsx(className, "table-head");
+  const arranged = useArrangedColumns(columns, children);
   return (
     <RACTableHeader className={classNames} {...props}>
       {/* Add extra columns for drag and drop and selection. */}
@@ -118,7 +137,9 @@ export function TableHead<T extends object>({
           {selectionMode === "multiple" && <TableSelection />}
         </TableColumn>
       )}
-      <RACCollection items={columns}>{children}</RACCollection>
+      <RACCollection items={arranged.columns}>
+        {arranged.children}
+      </RACCollection>
     </RACTableHeader>
   );
 }
@@ -133,6 +154,7 @@ export function TableRow<T extends object>({
 }: TableRowProps<T>) {
   const { selectionBehavior, allowsDragging } = useTableOptions();
   const classNames = clsx(className, "table-row");
+  const arranged = useArrangedColumns(columns, children);
   return (
     <RACRow id={id} {...otherProps} className={classNames}>
       {allowsDragging && (
@@ -145,7 +167,9 @@ export function TableRow<T extends object>({
           <TableSelection />
         </TableCell>
       )}
-      <RACCollection items={columns}>{children}</RACCollection>
+      <RACCollection items={arranged.columns}>
+        {arranged.children}
+      </RACCollection>
     </RACRow>
   );
 }
