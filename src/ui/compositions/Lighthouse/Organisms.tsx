@@ -13,7 +13,9 @@ import {
   Skeleton,
   Table,
   TableCell,
+  TableColumnArrangerContext,
   TableHead,
+  type TableColumnArranger,
   type TableProps,
 } from "primitives";
 import {
@@ -33,6 +35,12 @@ import {
 } from "react-aria-components";
 import "./lighthouse.css";
 import { ColumnHeader, SectionHeader } from "./Molecules";
+import { TableActions } from "./TableActions";
+import {
+  TableColumnsContext,
+  useTableColumns,
+  type TableColumnSource,
+} from "./TableColumns";
 
 type DivProps = ComponentPropsWithoutRef<"div">;
 
@@ -214,8 +222,16 @@ export function FilterBar({
  * `isLinked`: an embedded collection on a construct, e.g. the numbers linked
  * to a package, where each row shows a LinkedIndicator (linked or overridden).
  *
+ * Figma "Interactive columns" is `interactiveColumns`: a Table actions row
+ * above the table, whose More button opens the Columns menu
+ * (TableActionColumns) to show, hide and move columns. The header cells and
+ * the cells of each row must be written one per column, as direct children of
+ * TableHead and TableRow (or through their `columns` prop).
+ *
  * Alloy: Table. `cardFlush` is its prop, and `skeleton` is the prop of its
- * TableBody.
+ * TableBody. `interactiveColumns`, `disableColDragging` and `disableColHiding`
+ * are the props of Alloy's TableActions, which Alloy passes to Table's
+ * `heading`.
  */
 export type DataTableProps = Omit<TableProps, "bleed"> & {
   /** Figma State=Loading. `skeleton.loading` does the same. */
@@ -237,34 +253,52 @@ export type DataTableProps = Omit<TableProps, "bleed"> & {
    * "full" removes those too.
    */
   cardFlush?: boolean | "inline" | "full";
+  /**
+   * Figma "Interactive columns". Shows the Table actions row, whose More
+   * button opens the Columns menu: a checkbox per column to show or hide it
+   * and a handle to move it. `true` lets every column be hidden; an array
+   * limits hiding to the columns with these indexes (0 is the first column
+   * of the TableHead). The first column and any row header are locked: always
+   * shown, never moved. A column without a label, e.g. the row actions
+   * column, is not listed and keeps its place.
+   */
+  interactiveColumns?: boolean | number[];
+  /** With `interactiveColumns`: columns cannot be moved. */
+  disableColDragging?: boolean;
+  /** With `interactiveColumns`: columns cannot be hidden. */
+  disableColHiding?: boolean;
 };
 export function DataTable({
   isLoading: isLoadingProp,
   isLinked,
   skeleton,
   cardFlush,
+  interactiveColumns,
+  disableColDragging,
+  disableColHiding,
   className,
   children,
   ...props
 }: DataTableProps) {
   const isLoading = isLoadingProp || skeleton?.loading;
-  const head = isLoading ? findTableHead(children) : undefined;
+  const tableHead =
+    isLoading || interactiveColumns ? findTableHead(children) : undefined;
+  const head = isLoading ? tableHead : undefined;
+  const interactive = useTableColumns(
+    interactiveColumns ? columnSources(tableHead) : undefined,
+  );
+  const arrange = interactive?.arrange ?? null;
+  // An explicit `skeleton.cols` counts every column, hidden or not.
   const columns =
     skeleton?.cols !== undefined
-      ? Array.from({ length: skeleton.cols }, () => true)
-      : ((head && labelledColumns(head)) ?? [true, true, true]);
+      ? Array.from(
+          { length: skeleton.cols - (interactive?.hiddenCount ?? 0) },
+          () => true,
+        )
+      : ((head && labelledColumns(head, arrange)) ?? [true, true, true]);
   const rows = Array.from({ length: skeleton?.rows ?? 5 }, (_, i) => i);
-  return (
-    <div
-      className={clsx(
-        className,
-        "data-table",
-        isLinked && "data-table-linked",
-        cardFlush && "data-table-card-flush",
-        cardFlush === "full" && "data-table-card-flush-full",
-      )}
-      aria-busy={isLoading || undefined}
-    >
+  const table = (
+    <>
       {!isLoading && <Table {...props}>{children}</Table>}
       {isLoading && head && (
         <Table {...props}>
@@ -287,6 +321,35 @@ export function DataTable({
           ))}
         </div>
       )}
+    </>
+  );
+  return (
+    <div
+      className={clsx(
+        className,
+        "data-table",
+        isLinked && "data-table-linked",
+        cardFlush && "data-table-card-flush",
+        cardFlush === "full" && "data-table-card-flush-full",
+      )}
+      aria-busy={isLoading || undefined}
+    >
+      {interactive && (
+        <TableColumnsContext.Provider value={interactive.context}>
+          <div className="data-table-actions">
+            <TableActions
+              interactiveColumns={interactiveColumns}
+              disableColDragging={disableColDragging}
+              disableColHiding={disableColHiding}
+            />
+          </div>
+        </TableColumnsContext.Provider>
+      )}
+      {/* Always set, so a table inside a cell of an interactive table is
+          not arranged by the table around it. */}
+      <TableColumnArrangerContext.Provider value={arrange}>
+        {table}
+      </TableColumnArrangerContext.Provider>
     </div>
   );
 }
@@ -295,6 +358,7 @@ type TableHeadElement = ReactElement<{
   columns?: Iterable<object>;
   children?: ReactNode | ((item: object) => ReactNode);
 }>;
+type TableColumnElementProps = { children?: unknown; isRowHeader?: boolean };
 
 /** The TableHead among the DataTable's children, kept while loading. */
 function findTableHead(children: ReactNode) {
@@ -308,15 +372,49 @@ function findTableHead(children: ReactNode) {
  * One entry per column of the TableHead: true when the column has a label.
  * A column without one (e.g. the row actions column) gets no skeleton.
  */
-function labelledColumns(head: TableHeadElement) {
+function labelledColumns(
+  head: TableHeadElement,
+  arrange: TableColumnArranger | null,
+) {
   const { columns, children } = head.props;
-  if (columns) return Array.from(columns, () => true);
-  if (typeof children === "function") return undefined;
-  return Children.toArray(children).map(
-    (column) =>
-      !isValidElement<{ children?: ReactNode }>(column) ||
-      column.props.children != null,
-  );
+  const labelled = columns
+    ? Array.from(columns, () => true)
+    : typeof children === "function"
+      ? undefined
+      : Children.toArray(children).map(
+          (column) =>
+            !isValidElement<{ children?: ReactNode }>(column) ||
+            column.props.children != null,
+        );
+  return labelled && arrange ? arrange(labelled) : labelled;
+}
+
+/**
+ * One entry per column of the TableHead, for the Columns menu: its label, and
+ * whether it is locked (the first column and any row header). A column whose
+ * header cell has no children, or a render function, has no label.
+ */
+function columnSources(
+  head: TableHeadElement | undefined,
+): TableColumnSource[] {
+  if (!head) return [];
+  const { columns, children } = head.props;
+  const cells =
+    typeof children !== "function"
+      ? Children.toArray(children)
+      : columns
+        ? Array.from(columns, (item) => children(item))
+        : [];
+  return cells.map((cell, index) => {
+    const column = isValidElement<TableColumnElementProps>(cell)
+      ? cell.props
+      : {};
+    const label = column.children;
+    return {
+      label: typeof label === "function" ? null : (label as ReactNode),
+      locked: index === 0 || !!column.isRowHeader,
+    };
+  });
 }
 
 /** Figma: "Table row" (5049:8536), Type=Loading. One skeleton per column. */

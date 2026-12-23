@@ -18,4 +18,6 @@ export * from "./Lighthouse/OverlayPanel";
 export * from "./Lighthouse/FilterPanel";
 export * from "./Lighthouse/DashboardWidget";
 export * from "./Lighthouse/TaskActionBar";
+export * from "./Lighthouse/TableActions";
+export * from "./Lighthouse/TableColumns";
 export * from "./Lighthouse/Pages";
