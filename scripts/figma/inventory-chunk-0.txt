@@ -586,13 +586,17 @@ P|5050:8782|Actions|SLOT||
 C|5050:8781|SET|Data table|Organisms 5010:10674 > UX-714  Design data table (default, loading, linked) 5064:10959
 V|5050:8781|5050:8423,5050:8606,5050:8697
 P|5050:8781|Rows|SLOT||
+P|5050:8781|Interactive columns|BOOLEAN|false|
 P|5050:8781|State|VARIANT|Default|Default^Loading^Linked
+C|5806:19846|COMP|Table action columns|Organisms 5010:10674 > UX-714  Design data table (default, loading, linked) 5064:10959
+P|5806:19846|Columns|SLOT||
 C|5045:7954|SET|Dashboard widget|Organisms 5010:10674 > UX-716  Design dashboard widget 5064:10966
-V|5045:7954|5045:7861,5045:7876,5045:7896,5045:7911,5045:7931,5045:7938
+V|5045:7954|5045:7861,5045:7876,5803:18712,5803:18728,5803:18748,5045:7896,5045:7911,5803:18773,5803:18799,5803:18819,5045:7931,5045:7938,5803:18844,5803:18856,5803:18864
 P|5045:7954|Content|SLOT||
 P|5045:7954|Selected|BOOLEAN|false|
 P|5045:7954|Type|VARIANT|Chart|Chart^List^Metric
 P|5045:7954|Mode|VARIANT|View|View^Customize
+P|5045:7954|State|VARIANT|Default|Default^Loading^Empty^Error
 C|4333:9262|COMP|Calendar|Organisms 5010:10674 > Calendar 5015:1752
 C|5595:19754|COMP|Task action bar|Organisms 5010:10674
 P|5595:19754|Has stepper|BOOLEAN|true|
@@ -612,7 +616,7 @@ P|5041:6552|Has selection|BOOLEAN|true|
 P|5041:6552|Has tabs|BOOLEAN|false|
 P|5041:6552|State|VARIANT|Default|Default^Empty^Loading^No results^Error
 C|5026:16779|SET|Template - Object Details|Templates 5010:10675 > UX-708  Design details page template 5064:10829
-V|5026:16779|5026:16780,5041:6584,5041:6878,5266:19525
+V|5026:16779|5026:16780,5041:6584,5041:6878,5266:19525,5805:19187
 P|5026:16779|Has status region|BOOLEAN|true|
 P|5026:16779|Has focused views|BOOLEAN|true|
 P|5026:16779|Has right rail|BOOLEAN|true|
@@ -623,11 +627,11 @@ P|5026:16779|Has more views|BOOLEAN|true|
 P|5026:16779|Has country view|BOOLEAN|true|
 P|5026:16779|Has action bar|BOOLEAN|false|
 P|5026:16779|Has notification|BOOLEAN|false|
-P|5026:16779|State|VARIANT|Default|Default^Provisioning^Loading^Error
+P|5026:16779|State|VARIANT|Default|Default^Provisioning^Loading^Error^Provisioning failed
 C|5036:5906|SET|Template - Dashboard|Templates 5010:10675 > UX-710  Design dashboard page template 5064:10844
-V|5036:5906|5036:5311,5036:5509
+V|5036:5906|5036:5311,5036:5509,5803:19646,5803:19996
 P|5036:5906|Content|SLOT||
-P|5036:5906|State|VARIANT|View|View^Customize
+P|5036:5906|State|VARIANT|View|View^Customize^Loading^Empty
 C|5039:6364|SET|Template - Task flow|Templates 5010:10675 > UX-724  Design task flow template 5064:10851
 V|5039:6364|5039:5574,5039:5804,5039:6002,5039:6191
 P|5039:6364|Content|SLOT||

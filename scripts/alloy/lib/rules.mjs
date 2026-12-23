@@ -59,6 +59,7 @@ const LINE_GUESS = "the pairing is a guess";
 const LINE_REASONS = [
   ["attribute", "a DOM attribute"],
   ["different shape", "the value changes shape"],
+  ["different shape", "the target is on another Alloy component"],
   ["value not mapped", "the values differ and there is no value map"],
   ["value not mapped", "a value needs an instruction"],
 ];

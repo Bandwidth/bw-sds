@@ -28,10 +28,14 @@ function slotProp(name: string, snippet: unknown, isOn: boolean = true) {
 const state = instance.getEnum("State", {
   View: undefined,
   Customize: "customize",
+  Loading: "loading",
+  Empty: "empty",
 });
 // The Content slot holds the rows of Dashboard widgets and, while
 // customizing, the Drop zone. In code each widget sits in a DashboardGridItem
-// whose `size` is the number of the 12 columns it spans.
+// whose `size` is the number of the 12 columns it spans. In the Loading and
+// Empty states every widget in the slot is drawn in that state; in code the
+// widgets take it from the template, so their own `state` can be left out.
 const content = instance.getSlot("Content");
 const isCustomizing = state === "customize";
 

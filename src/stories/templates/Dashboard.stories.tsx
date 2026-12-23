@@ -43,13 +43,36 @@ type State = NonNullable<TemplateDashboardProps["state"]>;
 type Story = StoryObj<{ state: State }>;
 
 export const Dashboard: Story = {
-  argTypes: { state: { control: "select", options: ["view", "customize"] } },
+  argTypes: {
+    state: {
+      control: "select",
+      options: ["view", "customize", "loading", "empty"],
+    },
+  },
   args: { state: "view" },
   render: ({ state }) => <DashboardExample state={state} />,
 };
 export const DashboardCustomize: Story = {
   name: "Dashboard (customize)",
   args: { state: "customize" },
+  render: ({ state }) => <DashboardExample state={state} />,
+};
+
+/**
+ * The data is on its way. Every widget takes the template's state: skeletons
+ * in place of its content. The header stays as it is.
+ */
+export const DashboardLoading: Story = {
+  name: "Dashboard (loading)",
+  args: { state: "loading" },
+  render: ({ state }) => <DashboardExample state={state} />,
+};
+/**
+ * There is no data yet. Every widget says so, and what will appear there.
+ */
+export const DashboardEmpty: Story = {
+  name: "Dashboard (empty)",
+  args: { state: "empty" },
   render: ({ state }) => <DashboardExample state={state} />,
 };
 
@@ -79,6 +102,7 @@ const menu = (
 
 function DashboardExample({ state }: { state: State }) {
   const isCustomizing = state === "customize";
+  const mode = isCustomizing ? "customize" : "view";
   return (
     <TemplateDashboard
       topNav={<ShellTopNav />}
@@ -161,18 +185,20 @@ function DashboardExample({ state }: { state: State }) {
           {type === "metric" ? (
             <DashboardWidget
               type="metric"
-              mode={state}
+              mode={mode}
               title="Metric label"
               value="Value"
               change="Change vs. last period"
+              details="Nothing for this period yet"
               onRemove={() => {}}
             />
           ) : (
             <DashboardWidget
               type={type}
-              mode={state}
+              mode={mode}
               title="Widget title"
               timeRange="Time range"
+              details="Say what will appear here, and when"
               menu={menu}
               onRemove={() => {}}
             >

@@ -175,6 +175,8 @@ test("the by-hand reasons of the map", () => {
     "a DOM attribute; whether Alloy's component passes it through was not read":
       "attribute",
     "the value changes shape": "different shape",
+    "the target is on another Alloy component, or is several props":
+      "different shape",
     "the values differ and there is no value map": "value not mapped",
     "a value needs an instruction, not a plain value": "value not mapped",
     "something new": "by hand",
