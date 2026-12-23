@@ -8,6 +8,13 @@
   }
 }
 
+/* The trigger in the field is not Figma's Icon Button: Date Picker Field
+   (4300:6892) draws the field 40 high. It keeps the 14 icon it had, in a 30
+   box, so the field does not grow. */
+.date-picker-group .date-picker-trigger > .icon {
+  --icon-diameter: var(--sds-typography-scale-02);
+}
+
 .date-picker-input {
   box-shadow: none;
   display: flex;
