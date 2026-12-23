@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { expect, userEvent, waitFor, within } from "@storybook/test";
 import { DataTable, DataTableColumn } from "compositions";
 import { IconMoreHorizontal } from "icons";
 import { Flex } from "layout";
@@ -26,6 +27,9 @@ import type { Selection, SortDescriptor } from "react-aria-components";
  *   for the rows.
  * - **Linked** (`isLinked`): an embedded collection on another object, where
  *   each row says whether it is linked to, or overridden from, a package.
+ * - **Interactive columns** (`interactiveColumns`): a Table actions row above
+ *   the table. Its More button opens the Columns menu, where a checkbox shows
+ *   or hides a column and a handle moves it. The first column is locked.
  *
  * `DataTableColumn` is the header cell: it shows a Column header whose sort
  * arrow follows the table's sort.
@@ -40,11 +44,24 @@ export default meta;
 type StoryArgs = {
   state: "default" | "loading" | "linked";
   skeletonRows: number;
+  /** Figma "Interactive columns". An array limits which columns can hide. */
+  interactiveColumns?: boolean | number[];
+  disableColDragging?: boolean;
+  disableColHiding?: boolean;
 };
 
 const items = ["item-1", "item-2", "item-3", "item-4", "item-5"];
 
-function DataTableExample({ state, skeletonRows }: StoryArgs) {
+function DataTableExample({
+  state,
+  skeletonRows,
+  interactiveColumns,
+  disableColDragging,
+  disableColHiding,
+}: StoryArgs) {
+  // The Columns menu lists the columns by their label, so they need one each.
+  const label = (column: number) =>
+    interactiveColumns ? `Column ${column}` : "Column header";
   const [sort, setSort] = useState<SortDescriptor>({
     column: "name",
     direction: "descending",
@@ -62,22 +79,25 @@ function DataTableExample({ state, skeletonRows }: StoryArgs) {
       onSortChange={setSort}
       isLoading={state === "loading"}
       skeleton={{ rows: skeletonRows }}
+      interactiveColumns={interactiveColumns}
+      disableColDragging={disableColDragging}
+      disableColHiding={disableColHiding}
     >
       <TableHead>
         <DataTableColumn id="name" allowsSorting isRowHeader>
-          Column header
+          {label(1)}
         </DataTableColumn>
         <DataTableColumn id="value-1" allowsSorting>
-          Column header
+          {label(2)}
         </DataTableColumn>
         <DataTableColumn id="value-2" allowsSorting>
-          Column header
+          {label(3)}
         </DataTableColumn>
         <DataTableColumn id="status" allowsSorting>
-          Column header
+          {label(4)}
         </DataTableColumn>
         <DataTableColumn id="tags" allowsSorting>
-          Column header
+          {label(5)}
         </DataTableColumn>
         <TableColumn id="more" textValue="More" />
       </TableHead>
@@ -87,8 +107,8 @@ function DataTableExample({ state, skeletonRows }: StoryArgs) {
             <TableCell>
               <TextLink href="#">Item name</TextLink>
             </TableCell>
-            <TableCell>Value</TableCell>
-            <TableCell>Value</TableCell>
+            <TableCell>{interactiveColumns ? "Value 2" : "Value"}</TableCell>
+            <TableCell>{interactiveColumns ? "Value 3" : "Value"}</TableCell>
             <TableCell>
               <StatusBadge status="active" />
             </TableCell>
@@ -111,7 +131,15 @@ function DataTableExample({ state, skeletonRows }: StoryArgs) {
  * An embedded collection, e.g. the numbers linked to a package. The middle
  * column says where each row's setting comes from.
  */
-function LinkedTableExample({ isLoading }: { isLoading?: boolean }) {
+function LinkedTableExample({
+  isLoading,
+  interactiveColumns,
+}: {
+  isLoading?: boolean;
+  interactiveColumns?: boolean | number[];
+}) {
+  const label = (column: number) =>
+    interactiveColumns ? `Column ${column}` : "Column header";
   const [sort, setSort] = useState<SortDescriptor>({
     column: "name",
     direction: "descending",
@@ -122,19 +150,20 @@ function LinkedTableExample({ isLoading }: { isLoading?: boolean }) {
       isLinked
       isLoading={isLoading}
       skeleton={{ rows: 3 }}
+      interactiveColumns={interactiveColumns}
       selectionMode="multiple"
       sortDescriptor={sort}
       onSortChange={setSort}
     >
       <TableHead>
         <DataTableColumn id="name" allowsSorting isRowHeader>
-          Column header
+          {label(1)}
         </DataTableColumn>
         <DataTableColumn id="link" allowsSorting>
-          Column header
+          {label(2)}
         </DataTableColumn>
         <DataTableColumn id="status" allowsSorting>
-          Column header
+          {label(3)}
         </DataTableColumn>
       </TableHead>
       <TableBody>
@@ -158,14 +187,15 @@ function LinkedTableExample({ isLoading }: { isLoading?: boolean }) {
 
 export const StoryDataTable: StoryObj<StoryArgs> = {
   name: "Data Table",
-  args: { state: "default", skeletonRows: 5 },
+  args: { state: "default", skeletonRows: 5, interactiveColumns: false },
   argTypes: {
     state: { control: "select", options: ["default", "loading", "linked"] },
     skeletonRows: { control: { type: "number", min: 1, max: 10 } },
+    interactiveColumns: { control: "boolean" },
   },
   render: (args) =>
     args.state === "linked" ? (
-      <LinkedTableExample />
+      <LinkedTableExample interactiveColumns={args.interactiveColumns} />
     ) : (
       <DataTableExample {...args} />
     ),
@@ -185,4 +215,78 @@ export const StoryDataTableAll: StoryObj<typeof DataTable> = {
 export const StoryDataTableLinkedLoading: StoryObj<typeof DataTable> = {
   name: "Data Table (linked, loading)",
   render: () => <LinkedTableExample isLoading />,
+};
+
+const interactiveArgTypes = {
+  state: { control: "select", options: ["default", "loading", "linked"] },
+  skeletonRows: { control: { type: "number", min: 1, max: 10 } },
+  interactiveColumns: { control: "object" },
+  disableColDragging: { control: "boolean" },
+  disableColHiding: { control: "boolean" },
+} as const;
+const renderInteractive = (args: StoryArgs) =>
+  args.state === "linked" ? (
+    <LinkedTableExample interactiveColumns={args.interactiveColumns} />
+  ) : (
+    <DataTableExample {...args} />
+  );
+
+/**
+ * Figma "Interactive columns" on. The More button of the Table actions row
+ * opens the Columns menu. Set `interactiveColumns` to an array, e.g. `[2, 3]`,
+ * to limit which columns can be hidden.
+ */
+export const StoryDataTableInteractiveColumns: StoryObj<StoryArgs> = {
+  name: "Interactive columns",
+  args: {
+    state: "default",
+    skeletonRows: 5,
+    interactiveColumns: true,
+    disableColDragging: false,
+    disableColHiding: false,
+  },
+  argTypes: interactiveArgTypes,
+  render: renderInteractive,
+};
+
+/**
+ * The Figma example "Interactive columns on, Columns menu open, Column 4
+ * hidden" (5807:19813): the story opens the menu and clears Column 4.
+ */
+export const StoryDataTableColumnsMenu: StoryObj<StoryArgs> = {
+  name: "Interactive columns (menu open, Column 4 hidden)",
+  args: { ...StoryDataTableInteractiveColumns.args },
+  argTypes: interactiveArgTypes,
+  render: renderInteractive,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(
+      await canvas.findByRole("button", { name: "Table actions" }),
+    );
+    // The menu is a popover, rendered outside the story's root.
+    const body = within(canvasElement.ownerDocument.body);
+    const menu = within(await body.findByRole("dialog"));
+    await userEvent.click(
+      await menu.findByRole("checkbox", { name: "Column 4" }),
+    );
+    await waitFor(() =>
+      expect(
+        canvas.queryByRole("columnheader", { name: /Column 4/ }),
+      ).not.toBeInTheDocument(),
+    );
+  },
+};
+
+export const StoryDataTableInteractiveLoading: StoryObj<StoryArgs> = {
+  name: "Interactive columns (loading)",
+  args: { ...StoryDataTableInteractiveColumns.args, state: "loading" },
+  argTypes: interactiveArgTypes,
+  render: renderInteractive,
+};
+
+export const StoryDataTableInteractiveLinked: StoryObj<StoryArgs> = {
+  name: "Interactive columns (linked)",
+  args: { ...StoryDataTableInteractiveColumns.args, state: "linked" },
+  argTypes: interactiveArgTypes,
+  render: renderInteractive,
 };
