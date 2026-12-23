@@ -18,6 +18,9 @@
 }
 .dashboard-widget-metric {
   gap: var(--sds-size-space-200);
+  /* Drawn 119 high in every state, so a row of metrics does not jump when
+     one of them loads, is empty or fails. */
+  min-height: 7.4375rem;
   padding: var(--sds-size-space-400);
 }
 .dashboard-widget-customize {

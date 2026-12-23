@@ -5,6 +5,11 @@
   justify-content: flex-end;
   padding: var(--sds-size-space-200) var(--sds-size-space-300);
 }
+/* Drawn 52 high with a 36 by 36 button: Figma's small Icon Button holds a
+   20 icon, the repo's a 14 one. */
+.data-table-actions .icon-button > .icon {
+  --icon-diameter: var(--sds-typography-scale-04);
+}
 
 .table-actions-menu {
   outline: none;
@@ -75,11 +80,12 @@
 .table-action-columns-label {
   font: var(--sds-font-body-base);
 }
-/* The heading and the labels are drawn 22 high (140%). */
+/* The heading and the labels are drawn 22 high (140% of 16, which Figma
+   rounds down), so the five rows and the heading make the menu 226 high. */
 .table-action-columns .text-body-strong,
 .table-action-columns .label,
 .table-action-columns-label {
-  line-height: 1.4;
+  line-height: 1.375;
 }
 .table-action-columns-drop-indicator {
   outline: var(--sds-size-stroke-border) solid transparent;
